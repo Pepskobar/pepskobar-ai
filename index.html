@@ -417,16 +417,15 @@ section.page+section.page.on{border-top:1px solid var(--line)}
 @media(max-width:600px){.xp-bar{gap:6px;padding:10px}.xp-bar button{width:40px;height:40px}}
 </style>
 <div class="wrap">
-  <div class="xp-head"><h2>L(AB) in three short parts</h2><p class="note" style="margin:0;max-width:46ch">About two minutes. Part 1 is the arithmetic, part 2 is the Problem of Two, part 3 is what it makes possible. It plays by itself; tap a part or a segment to jump.</p></div>
-  <div class="xp-parts" id="xp-parts"><button type="button" data-p="0" aria-pressed="true"><b>Part 1</b> The arithmetic</button><button type="button" data-p="1" aria-pressed="false"><b>Part 2</b> The Problem of Two</button><button type="button" data-p="2" aria-pressed="false"><b>Part 3</b> What it can do</button></div>
+  <div class="xp-head"><h2>L(AB) in two short parts</h2><p class="note" style="margin:0;max-width:46ch">About a minute and a half. Part 1 is the arithmetic, part 2 is what it makes possible. The properties of numbers have <a href="#numbers-explainer">their own explainer</a>. It plays by itself; tap a part or a segment to jump.</p></div>
+  <div class="xp-parts" id="xp-parts"><button type="button" data-p="0" aria-pressed="true"><b>Part 1</b> The arithmetic</button><button type="button" data-p="1" aria-pressed="false"><b>Part 2</b> What it can do</button></div>
   <div class="xp" role="region" aria-label="Animated explainer of L(AB)">
     <svg id="xp-svg" viewBox="0 0 1600 900" role="img" aria-live="polite"></svg>
-    <div class="xp-bar"><button type="button" id="xp-prev" aria-label="Previous scene">‹</button><button type="button" class="pl" id="xp-play" aria-label="Pause">❚❚</button><button type="button" id="xp-next" aria-label="Next scene">›</button><div class="xp-seg" id="xp-seg"></div><span class="xp-n" id="xp-n">1 / 14</span></div>
+    <div class="xp-bar"><button type="button" id="xp-prev" aria-label="Previous scene">‹</button><button type="button" class="pl" id="xp-play" aria-label="Pause">❚❚</button><button type="button" id="xp-next" aria-label="Next scene">›</button><div class="xp-seg" id="xp-seg"></div><span class="xp-n" id="xp-n">1 / 8</span></div>
   </div>
 </div>
 <script>
 {
-const svg=document.getElementById('xp-svg'),seg=document.getElementById('xp-seg');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const C='var(--acc)',S='var(--s)',INK='var(--ink)',MU='var(--mute)',LN='var(--line)';
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,ph=(t,a,b)=>ease(cl((t-a)/(b-a)));
@@ -434,7 +433,7 @@ const step=(x,l,b)=>l==='C'?[x*b,(x===0||b===0)?'S':'C']:[x+b+x*b,(x===1||b===1)
 const tok=(x,y,v,l,r=70,o=1)=>`<g opacity="${o}" transform="translate(${x} ${y})"><circle r="${r}" fill="${l==='C'?C:S}" opacity=".18"/><circle r="${r}" fill="none" stroke="${l==='C'?C:S}" stroke-width="6"/><text class="mono" text-anchor="middle" y="${r*0.22}" style="font-size:${r*0.75}px">${v}</text><g transform="translate(${r*0.72} ${-r*0.72})"><circle r="${r*0.34}" fill="${l==='C'?C:S}"/><text text-anchor="middle" y="${r*0.13}" style="font-size:${r*0.38}px;fill:#fff" font-weight="700">${l}</text></g></g>`;
 const cap=(a,b)=>`<text class="cap" x="80" y="110">${a}</text><text class="sub" x="80" y="156">${b}</text>`;
 const dots=(x0,y0,cols,rows,size,col,shown,skip)=>{let o='',k=0;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){if(skip&&skip(c,r))continue;if(k++>=shown)continue;o+=`<circle cx="${x0+c*size}" cy="${y0+r*size}" r="${size*0.34}" fill="${col}"/>`}return o};
-const SC=[
+const ALL=[
 {p:0,d:6500,t:'Every number has a hidden layer',f:t=>{const a=ph(t,0,.15),b=ph(t,.18,.35),c=ph(t,.45,.65);return cap('Every number has a hidden layer','A value you can see, and a layer you cannot: C or S.')+tok(560,480,4,'C',130*a,a)+tok(1040,480,4,'S',130*b,b)+`<text text-anchor="middle" x="560" y="670" class="mono" style="font-size:40px" opacity="${a}">(4, C)</text><text text-anchor="middle" x="1040" y="670" class="mono" style="font-size:40px" opacity="${b}">(4, S)</text><text text-anchor="middle" x="800" y="790" style="font-size:42px" opacity="${c}">same value, two different numbers</text>`}},
 {p:0,d:6000,t:'Layer C multiplies',f:t=>{const n=Math.round(12*ph(t,.1,.55)),e=ph(t,.6,.8);return cap('Layer C multiplies','x · b, the way you learned at school.')+dots(520,330,4,3,110,C,n)+`<text class="mono" x="1060" y="470" style="font-size:96px">4 · 3</text><text class="mono" x="1060" y="600" style="font-size:120px;fill:${C}" opacity="${e}">= 12</text>`}},
 {p:0,d:7000,t:'Layer S uses the circle operation',f:t=>{const n=Math.round(20*ph(t,.08,.45)),cut=ph(t,.5,.65),e=ph(t,.68,.85);return cap('Layer S uses the circle operation','x ⊗ b = xb + x + b. Picture (x+1)(b+1) dots, minus one.')+dots(470,300,5,4,105,S,n,(c,r)=>cut>.5&&c===4&&r===3)+(cut>0&&cut<=.5?`<circle cx="${470+4*105}" cy="${300+3*105}" r="${36*(1-cut*2)}" fill="${S}"/>`:'')+`<text class="mono" x="1060" y="470" style="font-size:96px">4 ⊗ 3</text><text class="mono" x="1060" y="600" style="font-size:120px;fill:${S}" opacity="${e}">= 19</text><text class="sub" x="1060" y="660" opacity="${e}">5 × 4 − 1</text>`}},
@@ -463,17 +462,24 @@ return cap('A run that proves it will stop','Even: halve. Odd: subtract 2. The v
 {p:2,d:9000,t:'Every answer can carry its proof',f:t=>{const a=ph(t,.05,.25),b=ph(t,.3,.5),c=ph(t,.55,.72),d=ph(t,.78,.92);const box=(x,y,w,lab,col,o)=>`<g opacity="${o}"><rect x="${x}" y="${y}" width="${w}" height="130" rx="22" fill="var(--panel)" stroke="${col}" stroke-width="4"/><text text-anchor="middle" x="${x+w/2}" y="${y+78}" style="font-size:40px" font-weight="700">${lab}</text></g>`;
 return cap('Every answer can carry its proof','A short certificate comes with the answer. Anyone can check it, without trusting the system.')+box(90,300,500,'answer + certificate',C,a)+`<line x1="590" x2="${590+130*b}" y1="365" y2="365" stroke="${INK}" stroke-width="6" opacity="${b}"/>`+box(720,300,300,'checker',INK,b)+`<g opacity="${c}"><text x="1070" y="340" style="font-size:44px;fill:${C}" font-weight="700">✓ 600 / 600</text><text x="1070" y="382" class="sub">real certificates accepted</text><text x="1070" y="460" style="font-size:44px;fill:${S}" font-weight="700">✗ 2,400 / 2,400</text><text x="1070" y="502" class="sub">forged certificates rejected</text></g><g opacity="${d}"><rect x="120" y="560" width="1360" height="170" rx="28" fill="none" stroke="${C}" stroke-width="4"/><text x="170" y="635" style="font-size:46px" font-weight="700">The laws themselves are checked by the Lean kernel</text><text x="170" y="690" class="sub">1,131 statements, every one re-checked from source, 0 uses of sorry</text></g>`}}
 ];
+function XP(P,SC){const svg=document.getElementById(P+'-svg'),seg=document.getElementById(P+'-seg');if(!svg)return;
+seg.style.gridTemplateColumns=SC.map((s,i)=>(i>0&&s.p!==SC[i-1].p?'10px ':'')+'minmax(0,1fr)').join(' ');
 seg.innerHTML=SC.map((s,i)=>(i>0&&s.p!==SC[i-1].p?'<span class="gap"></span>':'')+`<button type="button" aria-label="Scene ${i+1}: ${s.t}"><i></i></button>`).join('');
-const bs=[...seg.querySelectorAll('button')];const parts=document.getElementById('xp-parts');parts.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(SC.findIndex(s=>s.p===+b.dataset.p))});let cur=0,t0=performance.now(),paused=false,el=0,vis=true;
-const playB=document.getElementById('xp-play');
-function draw(t){svg.innerHTML=SC[cur].f(t);svg.setAttribute('aria-label',SC[cur].t);bs.forEach((b,i)=>{b.classList.toggle('done',i<cur);b.firstChild.style.width=i===cur?(t*100)+'%':''});document.getElementById('xp-n').textContent=(cur+1)+' / '+SC.length;parts.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===SC[cur].p))}
+const bs=[...seg.querySelectorAll('button')];const parts=document.getElementById(P+'-parts');parts&&parts.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(SC.findIndex(s=>s.p===+b.dataset.p))});let cur=0,t0=performance.now(),paused=false,el=0,vis=true;
+const playB=document.getElementById(P+'-play');
+function draw(t){svg.innerHTML=SC[cur].f(t);svg.setAttribute('aria-label',SC[cur].t);bs.forEach((b,i)=>{b.classList.toggle('done',i<cur);b.firstChild.style.width=i===cur?(t*100)+'%':''});document.getElementById(P+'-n').textContent=(cur+1)+' / '+SC.length;parts&&parts.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===SC[cur].p))}
 function go(i){cur=(i+SC.length)%SC.length;el=0;t0=performance.now();draw(RM||paused?1:0)}
 function loop(now){if(!paused&&vis&&!RM){el=now-t0;const d=SC[cur].d;if(el>=d){cur=(cur+1)%SC.length;t0=now;el=0}draw(cl(el/SC[cur].d))}requestAnimationFrame(loop)}
 playB.addEventListener('click',()=>{paused=!paused;playB.textContent=paused?'▶':'❚❚';playB.setAttribute('aria-label',paused?'Play':'Pause');if(paused)draw(1);else t0=performance.now()-el});
-document.getElementById('xp-prev').addEventListener('click',()=>go(cur-1));document.getElementById('xp-next').addEventListener('click',()=>go(cur+1));
+document.getElementById(P+'-prev').addEventListener('click',()=>go(cur-1));document.getElementById(P+'-next').addEventListener('click',()=>go(cur+1));
 seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(bs.indexOf(b))});
 const xpIO=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)t0=performance.now()-el});xpIO.observe(svg);
 if(RM){paused=true;playB.textContent='▶';draw(1)}else{draw(0);requestAnimationFrame(loop)}
+
+window[P+'Go']=i=>{paused=true;go(i);draw(1)};
+}
+XP('xp',ALL.filter(s=>s.p!==1).map(s=>({...s,p:s.p===2?1:0})));
+const xqRun=()=>XP('xq',ALL.filter(s=>s.p===1).map(s=>({...s,p:0})));if(document.readyState==='loading')addEventListener('DOMContentLoaded',xqRun);else xqRun();
 }
 </script>
 </div>
@@ -987,6 +993,14 @@ x∘b = x + b + xb = (x+1)(b+1) − 1</pre>
 </section>
 
 <section class="page" data-page="numbers" data-group="learn" id="pg-numbers">
+<div class="band xp-band" id="numbers-explainer"><div class="wrap">
+  <div class="xp-head"><h2>Properties of numbers in L(AB)</h2><p class="note" style="margin:0;max-width:46ch">About a minute. Why the same number can be two different mathematical states, starting from the Problem of Two. Tap a segment to jump.</p></div>
+  <div class="xp" role="region" aria-label="Animated explainer of number properties in L(AB)">
+    <svg id="xq-svg" viewBox="0 0 1600 900" role="img" aria-live="polite"></svg>
+    <div class="xp-bar"><button type="button" id="xq-prev" aria-label="Previous scene">‹</button><button type="button" class="pl" id="xq-play" aria-label="Pause">❚❚</button><button type="button" id="xq-next" aria-label="Next scene">›</button><div class="xp-seg" id="xq-seg"></div><span class="xp-n" id="xq-n">1 / 6</span></div>
+  </div>
+  <p class="note" style="margin-top:12px">Read it step by step in <a href="#algebra-two">The Problem of Two</a>, or try it yourself in the <a href="#home-two">demo</a>.</p>
+</div></div>
 <div class="band fieldband" id="numbers-decompose">
   <div class="wrap two">
     <div>
