@@ -284,6 +284,17 @@ section.page:not(.on) .bt i{animation:none}
 @media(min-width:861px){.more{display:none}}
 section.page+section.page.on{border-top:1px solid var(--line)}
 </style>
+<style id="compact">
+h1{font-size:clamp(32px,3.6vw,48px)!important}
+section.page h2,.hero h2{font-size:clamp(26px,2.7vw,36px)!important;line-height:1.1!important}
+.band{padding:clamp(34px,4.2vw,64px) max(5vw,16px)}
+.lead{font-size:clamp(16px,1.25vw,18px)!important}
+.xp-band .wrap{max-width:1000px}
+.astep h3{font-size:clamp(22px,2.2vw,28px)!important}
+h3{font-size:clamp(18px,1.6vw,22px)}
+.emb{max-width:440px;margin-inline:auto}
+.hstats b,.up-stats b,.up-card .big{font-size:clamp(24px,2.4vw,32px)!important}
+</style>
 </head>
 <body>
 <nav aria-label="Main menu">
@@ -391,6 +402,14 @@ section.page+section.page.on{border-top:1px solid var(--line)}
     </ul></div>
   </div>
 </div>
+  <div class="wrap" id="home-papers" style="margin-top:28px">
+    <h3 style="width:100%;margin:0 0 12px;font:600 20px Lexend">Papers</h3>
+    <div class="grid3" style="width:100%">
+      <a class="card" href="https://zenodo.org/records/24979973" target="_blank" rel="noopener"><span class="k" style="color:var(--acc)">Published · Zenodo · 2026</span><b style="display:block;font:600 16px Lexend;margin-bottom:6px">Growth, capacity and ambiguity in a guarded switching arithmetic</b><p>Three exact theorems about how rich L(AB) is. DOI 10.5281/zenodo.24979973.</p></a>
+      <a class="card" href="#publications"><span class="k" style="color:var(--mute)">Preprint · not yet public</span><b style="display:block;font:600 16px Lexend;margin-bottom:6px">LAB v1.5: structural laws</b><p>Same value two futures, the probe, the reset word and which states can be reached.</p></a>
+      <a class="card" href="#programs"><span class="k" style="color:var(--s)">In preparation</span><b style="display:block;font:600 16px Lexend;margin-bottom:6px">The next paper</b><p>The integrated foundation, from hidden states to transparent reasoning. Results appear here once it is out.</p></a>
+    </div>
+  </div>
 </div>
 
 <div class="band xp-band" id="home-explainer">
@@ -505,49 +524,15 @@ const xqRun=()=>XP('xq',ALL.filter(s=>s.p===1).map(s=>({...s,p:0})));if(document
 <section class="page" data-page="algebra" data-group="learn" id="pg-algebra">
 <header class="band fieldband">
   <div class="wrap">
-    <span class="kicker">Start here · no background needed</span>
+    <span class="kicker">Level 1 · the basics · no background needed</span>
     <h2>The algebra of L(AB), step by step</h2>
-    <p class="lead"><a href="#home-explainer">Watch the 90-second animated explainer first</a>, or read on. If you can multiply, you can follow this page. Eight short steps take you from ordinary multiplication to the laws in the paper. Every step has a worked example and something to try yourself.</p>
+    <p class="lead"><a href="#home-explainer">Watch the 90-second animated explainer first</a>, or read on. If you can multiply, you can follow this page. It has three levels: <b>the basics</b> (short steps with an example and something to try), <b>the formal version</b>, and <b>the research</b>. Stop wherever you like.</p>
     <ol class="aidx">
       <li><a href="#algebra-1">Multiplication</a></li><li><a href="#algebra-2">The shifted operation</a></li><li><a href="#algebra-3">The hidden layer</a></li><li><a href="#algebra-4">Switching on 0 and 1</a></li><li><a href="#algebra-5">Same value, two futures</a></li><li><a href="#algebra-two">The Problem of Two</a></li><li><a href="#algebra-6">The probe</a></li><li><a href="#algebra-7">The reset</a></li><li><a href="#algebra-8">The bigger laws</a></li>
     </ol>
   </div>
 </header>
 
-<div class="band" id="algebra-dynamic">
-<style>
-.dyn-head h2{font:700 clamp(28px,3.4vw,44px)/1.06 Lexend;letter-spacing:-.02em;margin:0 0 10px}
-.dyn-lay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px}
-.dyn-lay div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
-.dyn-lay div.s{border-color:color-mix(in srgb,var(--s) 55%,transparent)}
-.dyn-lay b{display:block;font:600 15px Lexend;margin-bottom:6px}
-.dyn-lay code{font:600 clamp(15px,1.5vw,19px) "JetBrains Mono";white-space:nowrap}
-.dyn-t td:first-child,.dyn-t td:last-child{font-weight:600}
-@media(max-width:600px){.dyn-lay{grid-template-columns:minmax(0,1fr)}}
-</style>
-  <div class="wrap">
-    <div class="dyn-head"><p class="kicker">The idea in words</p><h2>Arithmetic with dynamic algebraic states</h2>
-    <p class="lead">L(AB) combines two established arithmetic operations through a specific system of conditional transition laws.</p></div>
-    <div class="grid2">
-      <div class="panel">
-        <div class="dyn-lay"><div><b style="color:var(--acc)">Layer C · classical multiplication</b><code>x × b = xb</code></div><div class="s"><b style="color:var(--s)">Layer S · circle multiplication</b><code>x ⊗ b = xb + x + b</code></div></div>
-        <p class="note">Neither operation is new in itself. The defining feature of L(AB) is the mechanism that governs the transitions between them.</p>
-        <h3 style="margin-top:20px">Why this matters</h3>
-        <p class="note">The same numerical inputs can produce different results and different next algebraic states. In L(AB), arithmetic is therefore not merely an operation on numbers. It is a dynamic system in which numbers help decide which mathematical law becomes active next.</p>
-        <p class="note">The contribution of L(AB) lies in these transition laws and the mathematics that follows from them, not in the individual operations.</p>
-      </div>
-      <div class="panel">
-        <h3>The transition laws</h3>
-        <table class="dyn-t"><thead><tr><th>Active layer</th><th>Condition</th><th>Next layer</th></tr></thead><tbody>
-        <tr><td style="color:var(--acc)">C</td><td>x = 0 or b = 0</td><td style="color:var(--s)">S</td></tr>
-        <tr><td style="color:var(--acc)">C</td><td>otherwise</td><td style="color:var(--acc)">C</td></tr>
-        <tr><td style="color:var(--s)">S</td><td>x = 1 or b = 1</td><td style="color:var(--acc)">C</td></tr>
-        <tr><td style="color:var(--s)">S</td><td>otherwise</td><td style="color:var(--s)">S</td></tr></tbody></table>
-        <p class="note" style="margin-top:14px">The value is computed with the current layer. The condition is checked on the original operands. The state is the pair of both: a value and an active layer.</p>
-      </div>
-    </div>
-  </div>
-</div>
 <div class="band astep" id="algebra-1"><div class="wrap two">
   <div>
     <span class="anum">1</span><h3>Start with ordinary multiplication</h3>
@@ -567,12 +552,12 @@ const xqRun=()=>XP('xq',ALL.filter(s=>s.p===1).map(s=>({...s,p:0})));if(document
   <div>
     <span class="anum">2</span><h3>A second way to combine numbers</h3>
     <p>L(AB) uses a second operation, written with a small circle:</p>
-    <div class="formula">x ∘ b = x + b + x·b</div>
+    <div class="formula">x ⊗ b = x + b + x·b</div>
     <p>It looks new, but it is ordinary multiplication in disguise. Add 1 to both numbers, multiply, then take 1 away:</p>
-    <div class="ex"><b>Why it works</b><span>(x + 1)(b + 1) = x·b + x + b + 1<br>so (x + 1)(b + 1) − 1 = x + b + x·b = x ∘ b</span></div>
+    <div class="ex"><b>Why it works</b><span>(x + 1)(b + 1) = x·b + x + b + 1<br>so (x + 1)(b + 1) − 1 = x + b + x·b = x ⊗ b</span></div>
     <p>In the picture, the rectangle grows by one column and one row. The old block is x·b, the new column has b dots, the new row has x dots, and the corner dot is taken away.</p>
-    <p>The special numbers swap roles. Now <b>0</b> is the neutral one: x ∘ 0 = x. And <b>1</b> doubles and adds one: x ∘ 1 = 2x + 1.</p>
-    <div class="ex"><b>Worked example</b><span>4 ∘ 3 = 4 + 3 + 12 = 19, and (4+1)(3+1) − 1 = 20 − 1 = 19</span></div>
+    <p>The special numbers swap roles. Now <b>0</b> is the neutral one: x ⊗ 0 = x. And <b>1</b> doubles and adds one: x ⊗ 1 = 2x + 1.</p>
+    <div class="ex"><b>Worked example</b><span>4 ⊗ 3 = 4 + 3 + 12 = 19, and (4+1)(3+1) − 1 = 20 − 1 = 19</span></div>
   </div>
   <div class="panel"><b class="try">Try it</b>
     <div class="ctrl2"><div><label for="a2x">x</label><input id="a2x" inputmode="numeric" value="4"></div><div><label for="a2b">b</label><input id="a2b" inputmode="numeric" value="3"></div></div>
@@ -586,7 +571,7 @@ const xqRun=()=>XP('xq',ALL.filter(s=>s.p===1).map(s=>({...s,p:0})));if(document
   <div>
     <span class="anum">3</span><h3>Every number carries a hidden layer</h3>
     <p>In L(AB) a number never travels alone. It carries a label, its <i>layer</i>, which says which of the two operations to use next:</p>
-    <div class="rules"><div class="rule"><b>Layer C</b><div class="f">x → x · b</div><small>classical: multiply</small></div><div class="rule s"><b>Layer S</b><div class="f">x → x ∘ b</div><small>shifted: the circle operation</small></div></div>
+    <div class="rules"><div class="rule"><b>Layer C</b><div class="f">x → x · b</div><small>classical: multiply</small></div><div class="rule s"><b>Layer S</b><div class="f">x → x ⊗ b</div><small>shifted: the circle operation</small></div></div>
     <p>We write a state as a pair, for example (3, C): the value 3 in layer C. The operand b is the next number that comes along.</p>
     <div class="ex"><b>Worked example</b><span>(3, C) with b = 2 gives 3 · 2 = 6<br>(3, S) with b = 2 gives 3 + 2 + 6 = 11</span></div>
   </div>
@@ -603,7 +588,7 @@ const xqRun=()=>XP('xq',ALL.filter(s=>s.p===1).map(s=>({...s,p:0})));if(document
     <p>The layer is not fixed. It changes at exactly the special numbers from steps 1 and 2:</p>
     <div class="rules"><div class="rule"><b>In layer C</b><div class="f">a 0 sends you to S</div><small>if the value or the operand is 0</small></div><div class="rule s"><b>In layer S</b><div class="f">a 1 sends you to C</div><small>if the value or the operand is 1</small></div></div>
     <p>Otherwise the state stays in its layer. That is the whole definition. A row of operands, read from left to right, is called a <i>word</i>.</p>
-    <div class="ex"><b>Worked example</b><span>Start at (0, S) and read the word 2, 3, 1, 0:<br>(0, S) → 0∘2 = 2 → (2, S)<br>(2, S) → 2∘3 = 11 → (11, S)<br>(11, S) → 11∘1 = 23, operand 1 → (23, C)<br>(23, C) → 23·0 = 0, operand 0 → (0, S)</span></div>
+    <div class="ex"><b>Worked example</b><span>Start at (0, S) and read the word 2, 3, 1, 0:<br>(0, S) → 0⊗2 = 2 → (2, S)<br>(2, S) → 2⊗3 = 11 → (11, S)<br>(11, S) → 11⊗1 = 23, operand 1 → (23, C)<br>(23, C) → 23·0 = 0, operand 0 → (0, S)</span></div>
   </div>
   <div class="panel"><b class="try">Try it: walk through a word</b>
     <div class="ctrl2"><div><label for="a4x">start value</label><input id="a4x" inputmode="numeric" value="0"></div><div><label for="a4w">word (operands)</label><input id="a4w" value="2, 3, 1, 0"></div></div>
@@ -613,6 +598,40 @@ const xqRun=()=>XP('xq',ALL.filter(s=>s.p===1).map(s=>({...s,p:0})));if(document
   </div>
 </div><div class="wrap"><a class="anext" href="#algebra-5">Next: same value, two futures</a></div></div>
 
+<div class="band" id="algebra-dynamic">
+<style>
+.dyn-head h2{font:700 clamp(28px,3.4vw,44px)/1.06 Lexend;letter-spacing:-.02em;margin:0 0 10px}
+.dyn-lay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.dyn-lay div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.dyn-lay div.s{border-color:color-mix(in srgb,var(--s) 55%,transparent)}
+.dyn-lay b{display:block;font:600 15px Lexend;margin-bottom:6px}
+.dyn-lay code{font:600 clamp(15px,1.5vw,19px) "JetBrains Mono";white-space:nowrap}
+.dyn-t td:first-child,.dyn-t td:last-child{font-weight:600}
+@media(max-width:600px){.dyn-lay{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <div class="wrap">
+    <div class="dyn-head"><p class="kicker">Steps 1 to 4 on one card</p><h2>The whole rule of L(AB)</h2>
+    <p class="lead">Two ways to multiply, and a rule for when to switch between them. That is all of it.</p></div>
+    <div class="grid2">
+      <div class="panel">
+        <div class="dyn-lay"><div><b style="color:var(--acc)">Layer C · classical multiplication</b><code>x × b = xb</code></div><div class="s"><b style="color:var(--s)">Layer S · circle multiplication</b><code>x ⊗ b = xb + x + b</code></div></div>
+        <p class="note">Both operations were already known. What is new in L(AB) is the rule that switches between them.</p>
+        <h3 style="margin-top:20px">Why this matters</h3>
+        <p class="note">The same two numbers can give different answers, depending on the layer. And the numbers themselves decide, through 0 and 1, which rule comes next.</p>
+        
+      </div>
+      <div class="panel">
+        <h3>The transition laws</h3>
+        <table class="dyn-t"><thead><tr><th>Active layer</th><th>Condition</th><th>Next layer</th></tr></thead><tbody>
+        <tr><td style="color:var(--acc)">C</td><td>x = 0 or b = 0</td><td style="color:var(--s)">S</td></tr>
+        <tr><td style="color:var(--acc)">C</td><td>otherwise</td><td style="color:var(--acc)">C</td></tr>
+        <tr><td style="color:var(--s)">S</td><td>x = 1 or b = 1</td><td style="color:var(--acc)">C</td></tr>
+        <tr><td style="color:var(--s)">S</td><td>otherwise</td><td style="color:var(--s)">S</td></tr></tbody></table>
+        <p class="note" style="margin-top:14px">Compute with the layer you are in, check the two numbers you started with, then switch if the rule says so. A state is the pair: a value and its layer.</p>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="band astep" id="algebra-5"><div class="wrap two">
   <div>
     <span class="anum">5</span><h3>Same value, two futures</h3>
@@ -634,18 +653,17 @@ const xqRun=()=>XP('xq',ALL.filter(s=>s.p===1).map(s=>({...s,p:0})));if(document
     <p>Start at (1, C). Apply operand 2: nothing fires a guard, so you land on <b>(2, C)</b>. Now start again at (1, C) and apply 0 first: b = 0 fires the guard, so you land on (0, S). Apply 2 there: 0 ⊗ 2 = 2, and no guard fires, so you land on <b>(2, S)</b>.</p>
     <p>Both roads end at the number 2, but they are not the same state. Give both the same next operand:</p>
     <div class="ex"><table><thead><tr><th>operand</th><th>from (2, C)</th><th>from (2, S)</th></tr></thead><tbody><tr><td>1</td><td>2 × 1 = 2</td><td>2 ⊗ 1 = 5</td></tr><tr><td>2</td><td>2 × 2 = 4</td><td>2 ⊗ 2 = 8</td></tr><tr><td>3</td><td>2 × 3 = 6</td><td>2 ⊗ 3 = 11</td></tr></tbody></table></div>
-    <p>The gap is always exactly 2 + b, so every operand shows the difference. Layer C multiplies 2 itself; layer S works on the shifted number 3, because 2 ⊗ b + 1 = 3 · (b + 1). The value 2 does not tell you which number line you are on.</p>
-    <p class="note">The circle operation itself was already known (Jacobson). What makes this happen are the guarded transitions C → S and S → C of L(AB).</p>
+    <p>Layer S always comes out 2 + b higher, so every operand shows the difference. The number 2 alone does not tell you which of the two you have.</p>
+    
   </div>
   <div>
     <h3>What it means</h3>
     <ul class="clean">
-      <li><b>Numerical equality is not enough.</b> Both states show 2. The full states (2, C) and (2, S) differ, and so do their futures.</li>
-      <li><b>One extra bit is needed, and enough.</b> No rule that only sees the value can predict the next value. The value plus the layer always can, and one probe with operand 1 reveals the layer: C keeps the value, S gives 2x + 1.</li>
-      <li><b>It holds for every n ≥ 2.</b> From (1, C), the road [n] gives (n, C) and the road [0, n] gives (n, S). Only 0 and 1 have one state each.</li>
-      <li><b>The bit can also be erased.</b> Operand 1 then 0 sends every state to (0, S), and the difference is gone for good.</li>
+      <li><b>Same number, different state.</b> Both show 2, but they are not the same, and their futures differ.</li>
+      <li><b>One bit is enough.</b> Knowing the number and its layer always tells you what comes next. Operand 1 reveals the layer: C keeps 2, S gives 5.</li>
+      <li><b>Every number from 2 up has this.</b> Only 0 and 1 have a single state.</li>
     </ul>
-    <p class="note">Lean, kernel-checked: <code>no_value_only_rule</code>, <code>two_states_per_value</code>, <code>states_over_value</code>, <code>one_probe_identifies</code>, <code>reset_word</code>, <code>laagverschil</code>, <code>coordinaat_S</code>. <a href="#numbers-two">Try it in the demo</a>.</p>
+    <p class="note">Lean, kernel-checked: <code>no_value_only_rule</code>, <code>two_states_per_value</code>, <code>one_probe_identifies</code>. <a href="#numbers-two">Try it in the demo</a>.</p>
   </div>
 </div></div>
 <div class="band astep alt" id="algebra-6"><div class="wrap two">
@@ -668,8 +686,8 @@ const xqRun=()=>XP('xq',ALL.filter(s=>s.p===1).map(s=>({...s,p:0})));if(document
   <div>
     <span class="anum">7</span><h3>The reset: one word that erases everything</h3>
     <p>The short word <b>1, 0</b> sends every state, whatever its value and layer, to the same place: (0, S). Here is why.</p>
-    <div class="ex"><b>After the 1</b><span>In C: x · 1 = x. If x was 0, the guard sends it to S, so you have (0, S). Otherwise you stay in C with a positive value.<br>In S: x ∘ 1 = 2x + 1, which is positive, and the operand 1 sends it to C.</span></div>
-    <div class="ex"><b>After the 0</b><span>(0, S): 0 ∘ 0 = 0, no 1 involved, so it stays (0, S).<br>(positive, C): times 0 gives 0, and the guard sends it to S, so (0, S).</span></div>
+    <div class="ex"><b>After the 1</b><span>In C: x · 1 = x. If x was 0, the guard sends it to S, so you have (0, S). Otherwise you stay in C with a positive value.<br>In S: x ⊗ 1 = 2x + 1, which is positive, and the operand 1 sends it to C.</span></div>
+    <div class="ex"><b>After the 0</b><span>(0, S): 0 ⊗ 0 = 0, no 1 involved, so it stays (0, S).<br>(positive, C): times 0 gives 0, and the guard sends it to S, so (0, S).</span></div>
     <p>So after 1, 0 every state is at (0, S). That is why the paper always starts from (0, S): it is the state you can always return to.</p>
   </div>
   <div class="panel"><b class="try">Try it</b>
@@ -680,181 +698,6 @@ const xqRun=()=>XP('xq',ALL.filter(s=>s.p===1).map(s=>({...s,p:0})));if(document
   </div>
 </div><div class="wrap"><a class="anext" href="#algebra-8">Next: the bigger laws</a></div></div>
 
-<div class="band astep alt" id="algebra-8"><div class="wrap">
-  <span class="anum">8</span><h3>The bigger laws</h3>
-  <p style="max-width:70ch">With steps 1 to 7 you know the whole machine. The research asks what this machine can do as a whole. Three results, in plain words:</p>
-  <div class="grid3" style="margin-top:20px">
-    <div class="panel"><span class="k" style="color:var(--c)">Which numbers can you reach?</span><h3>n = u(2v − 1)</h3><p class="note">Pick a set A of operands, start at (0, S) and use operands from A, plus 0 and 1. Every value you can reach in layer C has the form u(2v − 1): u is a product of numbers from A, v a product of numbers from A + 1.</p><div class="ex"><b>Example, A = {2, 3}</b><span>(0, S) → 2 → 3 → 1 gives (23, C).<br>v = 3 · 4 = 12, u = 1, and 1 · (2·12 − 1) = 23.</span></div><a href="#numbers-decompose">Decompose your own number</a></div>
-    <div class="panel"><span class="k" style="color:var(--acc)">How fast does it grow?</span><h3>N(L) = Θ(L<sup>D</sup>)</h3><p class="note">Count how many different transformations you get from all words of length at most L. That count grows like a polynomial in L. Its degree D depends on how the numbers in A and A + 1 are built from primes.</p><a href="#numbers-capacity">Open the capacity explorer</a></div>
-    <div class="panel"><span class="k" style="color:var(--s)">When do two words collide?</span><h3>Ambiguity</h3><p class="note">Different words can still end in the same state. The paper gives the asymptotics of these collisions and a criterion for when they happen.</p><a href="#publications">Read the paper</a></div>
-  </div>
-  <div class="panel" style="margin-top:22px"><h3>Ready for the formal version?</h3><p class="note">Everything on this page is the same definition written out in symbols on the Mathematics page, with a full calculator, the probe and the reset as animations.</p><div class="cta"><a class="btn pri" href="#math-definition">Formal definitions</a><a class="btn" href="#lab">Interactive lab</a><a class="btn" href="#proofs">What is proven</a></div></div>
-</div></div>
-</section>
-
-<section class="page" data-page="math" data-group="learn" id="pg-math">
-<div class="band">
-  <div class="wrap">
-    <h2>L(AB): definition and laws</h2>
-    <div class="sub"><a href="#math-definition">Definition</a><a href="#math-calculator">Calculator</a><a href="#math-probe">Probe</a><a href="#math-reset">Reset word</a><a href="#math-origin">Origin</a></div>
-    <div class="machine" role="img" aria-label="Animation: a number travels along two rails, C (multiplication) and S (circle operation), and switches rail at a 0 or a 1."><canvas id="mach"></canvas></div>
-    <div class="legend"><span><i class="dot" style="background:var(--c)"></i>Layer C: x · b</span><span><i class="dot" style="background:var(--s)"></i>Layer S: x + b + xb</span><span><i class="dot" style="background:var(--acc)"></i>Guard: a 0 in C switches to S, a 1 in S switches to C</span></div>
-    <div class="two" id="math-definition">
-      <div>
-        <p>A state is a pair (x, ℓ): a value x ∈ ℕ₀ and a layer ℓ ∈ {C, S}. An operand b ∈ ℕ₀ acts on the state by the rules shown here. Words act from left to right.</p>
-        <div class="rules">
-          <div class="rule"><b>Layer C</b><div class="f">x → x · b</div><small>If x = 0 or b = 0, the state moves to S.</small></div>
-          <div class="rule s"><b>Layer S</b><div class="f">x → x + b + xb</div><small>If x = 1 or b = 1, the state moves to C.</small></div>
-        </div>
-        <p>The S operation is the circle operation of ring theory: x ∘ b = (x+1)(b+1) − 1. The shift x ↦ x + 1 turns it into ordinary multiplication.</p>
-      </div>
-      <div>
-<pre class="defn">T_b(x, C) = (x·b, S)   if x = 0 or b = 0
-T_b(x, C) = (x·b, C)   otherwise
-
-T_b(x, S) = (x∘b, C)   if x = 1 or b = 1
-T_b(x, S) = (x∘b, S)   otherwise
-
-x∘b = x + b + xb = (x+1)(b+1) − 1</pre>
-        <p class="note">In Lean: <code>LAB.step</code> in <code>LABKernel/Core.lean</code>. Every law on this page is kernel-checked there; see <a href="#proofs">Proofs</a>.</p>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="band alt" id="math-calculator">
-  <div class="wrap two">
-    <div>
-      <h2>Two laws, one number</h2>
-      <p>In general the value alone does not determine the next result. From 2, operand 3 gives <b>6</b> in layer C but <b>11</b> in layer S. Two histories that reach the same value can also diverge afterwards.</p>
-      <p class="note">Set a start value, a layer and up to twenty operands. The calculator uses exact integers of any size.</p>
-      <p class="note">Lean: <code>no_value_only_rule</code>, <code>two_states_per_value</code>.</p>
-    </div>
-    <div class="panel">
-      <div class="ctrl">
-        <div><label for="x0">Start value</label><input id="x0" type="text" value="2" inputmode="numeric" autocomplete="off"></div>
-        <div><label id="layl">Layer</label><div class="seg" role="group" aria-labelledby="layl"><button class="c" id="lc" aria-pressed="true">C</button><button class="s" id="ls" aria-pressed="false">S</button></div></div>
-        <div><label for="seq">Operands</label><input id="seq" value="3 0 2 1 3 4" inputmode="numeric" autocomplete="off"></div>
-      </div>
-      <p class="err" id="terr"></p>
-      <div class="fig" style="min-height:270px"><svg id="trace" aria-label="Course of the computation across layers C and S"></svg></div>
-      <div class="out" id="tout"></div>
-    </div>
-  </div>
-</div>
-<div class="band" id="math-probe">
-  <div class="wrap two">
-    <div>
-      <h2>One probe reveals the layer</h2>
-      <p>Two states share the value x, with the layer hidden. Send one operand and look at the new value. With a known value, every positive operand b separates the layers: C gives xb, S gives xb + x + b, and these differ by x + b ≥ 1. Operand 0 also works as long as x &gt; 0.</p>
-      <p>Operand 1 is special: in C it leaves the value unchanged, in S it gives 2x + 1 and moves the state to C. The pair (value, value after operand 1) determines the state completely.</p>
-      <p class="note">Lean: <code>one_probe_identifies</code>.</p>
-    </div>
-    <div class="panel">
-      <div class="ctrl" style="grid-template-columns:minmax(0,1fr)"><div><label for="pv">Shared value x</label><input id="pv" type="text" value="2" inputmode="numeric"></div></div>
-      <div class="twins" id="twins"></div>
-      <div class="ops" id="tops"></div>
-      <p class="out" id="pout"></p>
-    </div>
-  </div>
-</div>
-<div class="band alt" id="math-reset">
-  <div class="wrap two">
-    <div>
-      <h2>The reset word (1, 0)</h2>
-      <p>The word 1 followed by 0 sends every state to (0, S). After the 1, every state with a positive value is in layer C; only (0, C) jumps straight to (0, S). The 0 then sends everything to (0, S).</p>
-      <p>No word of length 0 or 1 does this, and (1, 0) is the only word of length 2 that does. In automata theory such a word is called synchronising.</p>
-      <p class="note">Lean: <code>reset_word</code>, <code>no_reset_length_one</code>, <code>reset_length_two_iff</code>.</p>
-      <div class="ops"><button class="btn pri" id="rgo">Send 1, then 0</button><button class="btn" id="rnew">New states</button></div>
-    </div>
-    <div class="panel"><div class="fig" style="min-height:300px"><canvas id="rcv" aria-label="Forty states on two rails that the reset word sends to one point"></canvas></div><p class="out" id="rout"></p></div>
-  </div>
-</div>
-<div class="band" id="math-origin">
-  <div class="wrap two">
-    <div>
-      <h2>Origin and related operations</h2>
-      <p>The idea behind L(AB) is a number that knows two arithmetic laws and remembers which one is active. The classical layer is multiplication. The shifted layer is multiplication after a shift by 1, which is exactly the circle operation.</p>
-      <p>More generally, ab + λ(a + b) + k is associative exactly when k = λ² − λ; that is multiplication after the shift x ↦ x + λ. L(AB) takes λ = 1. The two layers share the same operand, which is what makes the system different from two separate laws.</p>
-      <p class="note">Lean: <code>assoc_iff</code>, <code>shift_iso</code>. The associativity classification is a known result; see <a href="#publications">originality</a>.</p>
-    </div>
-    <div class="panel">
-      <h3>Atoms in both layers</h3>
-      <p class="note">In C the indivisible numbers are the primes. In S they are the numbers n for which n + 1 is prime. Only 2 is an atom in both layers.</p>
-      <div class="chips" id="atoms"></div>
-      <p class="note" style="margin-top:12px">Lean: <code>catom_iff_prime</code>, <code>satom_iff_prime</code>, <code>shared_atom</code>.</p>
-    </div>
-  </div>
-</div>
-</section>
-
-<section class="page" data-page="lab" data-group="learn" id="pg-lab">
-<div class="band" id="lab-root">
-  <div class="wrap">
-    <h2>The root with a filter</h2>
-    <div class="sub"><a href="#lab-root">Root</a><a href="#lab-v">V geometry</a><a href="#lab-atom">Atom network and connector</a></div>
-    <div class="two w48">
-      <div>
-        <p>From one central point, the reset state (0, S), grows the network of everything five operands from {0, 1, 2, 3} can reach. The question acts as a filter: only what matters lights up.</p>
-        <label id="ml">View</label>
-        <div class="seg" role="group" aria-labelledby="ml" id="wmode"><button data-m="full" aria-pressed="true">Full</button><button data-m="struct" aria-pressed="false">Structural</button><button data-m="query" aria-pressed="false">Question-driven</button></div>
-        <p class="note" id="wmodeinfo" style="margin-top:10px"></p>
-        <label style="margin-top:14px">Question</label>
-        <div class="ops" id="qbtn" style="flex-direction:column;align-items:stretch;margin-top:0"></div>
-        <div style="margin-top:12px"><label for="qn">Or: which routes end at value … in layer C?</label><input id="qn" type="text" placeholder="for example 17" inputmode="numeric"></div>
-      </div>
-      <div class="panel" style="padding:12px">
-        <div class="stats" id="wstats"></div>
-        <div class="fig" style="min-height:clamp(320px,50vw,560px)"><canvas id="wcv" aria-label="Root network branching from one point; a question lights up only the relevant routes"></canvas></div>
-        <p class="out" id="wout" style="padding:0 8px"></p>
-      </div>
-    </div>
-    <p class="note" style="margin-top:18px;max-width:none"><b style="color:var(--ink)">Research concept.</b> The network is computed for real: 1024 routes, 1365 nodes in the full tree, 182 distinct states per depth and 91 distinct end states. Merging states is a known technique, and computing backwards from the answer is not always cheaper (try value 0). That this idea saves computation or lifts context limits in general has not been proven.</p>
-  </div>
-</div>
-<div class="band alt" id="lab-v">
-  <div class="wrap two">
-    <div>
-      <h2>The V geometry</h2>
-      <p>A V with width W and height H has opening angle θ = 2·arctan(W / 2H). Conversely the width follows from the angle: W = 2H·tan(θ/2). Turn the V and it becomes a &gt; or &lt;: the same shape with a different direction.</p>
-      <div class="ctrl" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
-        <div><label for="vw">Width W: <b id="vwv"></b></label><input id="vw" type="range" min="0" max="10" step="0.1" value="4"></div>
-        <div><label for="vh">Height H: <b id="vhv"></b></label><input id="vh" type="range" min="0.2" max="8" step="0.1" value="3"></div>
-      </div>
-      <label id="vdl">Direction</label>
-      <div class="seg" role="group" aria-labelledby="vdl" id="vdir"><button data-d="0" aria-pressed="true">∨</button><button data-d="180" aria-pressed="false">∧</button><button data-d="270" aria-pressed="false">&gt;</button><button data-d="90" aria-pressed="false">&lt;</button></div>
-      <div class="stats" id="vstats"></div>
-      <p class="note">A mathematical model, not a demonstrated law of nature. In the archive the V is linked to the opening of a spectral envelope, Θ = π − 2·arctan(a/w); that link is a reformulation, not a proof. See <a href="#programs-riemann">Riemann</a>.</p>
-    </div>
-    <div class="panel"><div class="fig" style="min-height:clamp(320px,42vw,460px)"><svg id="vsv" aria-label="Interactive V with width, height, direction and opening angle"></svg></div></div>
-  </div>
-</div>
-<div class="band" id="lab-atom">
-  <div class="wrap two">
-    <div>
-      <h2>Atom network and connector</h2>
-      <p>An abstract model: the unit disc is the reach of an atom, the small point is the question and the blue zone is the active connector with radius r. A question at offset a, scale b and height difference h lands at distance d from the centre, with</p>
-      <div class="formula">d² = ((b − a)² + h²) / ((b + a)² + h²)</div>
-      <p>The connector function is what remains:</p>
-      <div class="formula">P(a, b, h) = 1 − d² = 4ab / ((a + b)² + h²)</div>
-      <div class="ctrl" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
-        <div><label for="aa">a: <b id="aav"></b></label><input id="aa" type="range" min="0" max="2" step="0.01" value="0.4"></div>
-        <div><label for="ab">b: <b id="abv"></b></label><input id="ab" type="range" min="0.05" max="2" step="0.01" value="0.75"></div>
-        <div><label for="ah">h: <b id="ahv"></b></label><input id="ah" type="range" min="-2" max="2" step="0.01" value="0.2"></div>
-        <div><label for="ar">r: <b id="arv"></b></label><input id="ar" type="range" min="0.05" max="0.99" step="0.01" value="0.6"></div>
-      </div>
-      <div class="stats" id="astats"></div>
-      <p class="out" id="aout"></p>
-    </div>
-    <div class="panel">
-      <div class="fig" style="min-height:clamp(320px,40vw,440px)"><svg id="asv" aria-label="Unit disc with question point and connector zone"></svg></div>
-      <div class="proof"><b>Why 0 &lt; P ≤ 1.</b> For a, b &gt; 0, (a + b)² − 4ab = (a − b)² ≥ 0, so the denominator is at least 4ab and P ≤ 1. Equality holds exactly when a = b and h = 0: the question then sits at the centre of the atom. At a = 0, P = 0 and the question lies on the boundary.</div>
-      <p class="note">Classical Cayley geometry; worked out in the archive in the modules AtomNetwork and ConnectorOptimization (kernel-checked again 11 Dec).</p>
-    </div>
-  </div>
-</div>
-</section>
-
-<section class="page" data-page="numbers" data-group="learn" id="pg-numbers">
 <div class="band xp-band" id="numbers-explainer"><div class="wrap">
   <div class="xp-head"><h2>Properties of numbers in L(AB)</h2><p class="note" style="margin:0;max-width:46ch">About a minute and a half. What each number is in layer C and in layer S, and why the same number can be two different mathematical states. Tap a segment to jump.</p></div><p class="lead" style="max-width:62ch;margin:-6px 0 18px"><b>In one sentence:</b> L(AB) reads every number in two ways. In layer C a number is just itself; in layer S it behaves like one more than itself. So the same number can split differently, and the same number can be two different states.</p>
   <div class="xp" role="region" aria-label="Animated explainer of number properties in L(AB)">
@@ -944,7 +787,7 @@ x∘b = x + b + xb = (x+1)(b+1) − 1</pre>
   <div class="wrap">
     <div class="tw-head">
       <div><p class="kicker">Try it · The Problem of Two</p><h2>Same number, different mathematical state</h2></div>
-      <p class="note">The circle operation x ⊗ b = xb + x + b was already known (Jacobson). What L(AB) adds are the guarded transitions C → S and S → C. Because of them, one start state can reach the same value along two paths, and the two copies of that value behave differently from then on.</p>
+      <p class="note">Two roads from the same start both end at the number n. Give both the same operands and watch them split.</p>
     </div>
     <div class="tw-ctl"><label>Target value n <select id="tw-n"></select></label><span class="note" style="margin:0">Both histories start at <code>(1, C)</code>.</span></div>
     <div class="tw-hist">
@@ -957,29 +800,7 @@ x∘b = x + b + xb = (x+1)(b+1) − 1</pre>
       <div class="tw-col"><h3>B from here</h3><div id="tw-rb"></div></div>
     </div>
     <div class="tw-verdict" id="tw-verdict" aria-live="polite"></div>
-    <h3 style="margin:26px 0 4px">What the hidden bit decides, for one next step from n</h3><p class="note" style="margin:0 0 12px">These four laws are about the value of a single step, which does not depend on the guard rule. Claims about longer futures, where the layer can switch, are still being proven for the original transition laws.</p>
-    <div class="tw-three tw-four">
-      <div><b>The gap is exactly n + b</b>Layer S gives n·b + n + b, layer C gives n·b. For every natural operand and n ≥ 2 that gap is at least 2, so any operand shows the difference. <code>laagverschil</code></div>
-      <div><b>Two shifted number lines</b>C multiplies n itself. S multiplies n + 1: n ⊗ b + 1 = (n + 1)(b + 1). The value 2 does not say whether you stand at coordinate 2 or 3. <code>coordinaat_C</code>, <code>coordinaat_S</code></div>
-      <div><b>A divisibility fingerprint</b>From (n, C) the next value is a multiple of n. From (n, S) it is one less than a multiple of n + 1. From 2, one step in C gives an even number and one step in S a number that is 2 mod 3. After a layer switch this no longer holds: (2, C) with 0 gives (0, S), and then 3 gives (3, S). <code>signatuur_C</code>, <code>signatuur_S</code>, <code>signatuur_gebroken_C</code></div>
-      <div><b>One bit, read back exactly</b>When the operand b is known, one step gives the layer back as (y − n·b) / (n + b). With two layers, exactly one bit is needed and enough. From the result alone it is not always possible: from 2, C with 4 and S with 2 both give 8. <code>decoder</code>, <code>laag_uniek</code></div>
-    </div>
-    <div class="tw-three">
-      <div><b>Numerical equality</b>Both states show the same number n.</div>
-      <div><b>Structural equality</b>The full states (n, C) and (n, S) are different: the layer differs.</div>
-      <div><b>Operational equivalence</b>Two histories behave the same under every future operand only if they reach the same full state. Here they do not.</div>
-    </div>
-    <div class="tw-lean">
-      <pre>theorem no_value_only_rule :
-  ¬ ∃ f : ℕ → ℕ → ℕ, ∀ (w : List ℕ) (b : ℕ),
-    f (F (2, C) w) b = F (2, C) (w ++ [b])</pre>
-      <div><h3 style="margin-top:0">What is already proven in Lean</h3><ul>
-        <li><code>no_value_only_rule</code>: no rule that only looks at the value can predict the next value. Both histories read 2, but the same operand 2 then gives 4 and 8.</li>
-        <li><code>two_states_per_value</code> and <code>states_over_value</code>: from a positive start in C, every n ≥ 2 is reached as both (n, C) and (n, S). The exceptions are 0, only reached as (0, S), and 1, only reached as (1, C).</li>
-        <li><code>one_probe_identifies</code>: one extra bit, the layer, is enough. A single operand 1 reveals it: C keeps n, S gives 2n + 1.</li>
-        <li><code>operational_equivalence</code>: two histories have the same future for every operand exactly when they reach the same value and layer.</li>
-      <li>New this round: <code>laagverschil</code>, <code>coordinaat_S</code>, <code>signatuur_C</code>, <code>signatuur_S</code>, <code>decoder</code> and <code>laag_uniek</code> make the gap, the shifted number line and the one-bit decoder exact.</li></ul><p class="note" style="margin-top:10px">All kernel-checked, 0 sorry; see <a href="#proofs">Proofs</a>.</p></div>
-    </div>
+    <p class="note" style="margin-top:18px">What this shows: the number alone is not enough to predict what happens next. The number plus its layer always is, and one extra bit holds the layer. Lean, kernel-checked: <code>no_value_only_rule</code>, <code>two_states_per_value</code>, <code>one_probe_identifies</code>, <code>reset_word</code>.</p>
   </div>
 <script>
 {
@@ -1001,9 +822,187 @@ sel.onchange=reset;document.getElementById('tw-reset').onclick=reset;reset();
 }
 </script>
 </div>
+<div class="band astep alt" id="algebra-8"><div class="wrap">
+  <span class="anum">8</span><h3>The bigger laws</h3>
+  <p style="max-width:70ch">With steps 1 to 7 you know the whole machine. The research asks what this machine can do as a whole. Three results, in plain words:</p>
+  <div class="grid3" style="margin-top:20px">
+    <div class="panel"><span class="k" style="color:var(--c)">Which numbers can you reach?</span><h3>n = u(2v − 1)</h3><p class="note">Pick a set A of operands, start at (0, S) and use operands from A, plus 0 and 1. Every value you can reach in layer C has the form u(2v − 1): u is a product of numbers from A, v a product of numbers from A + 1.</p><div class="ex"><b>Example, A = {2, 3}</b><span>(0, S) → 2 → 3 → 1 gives (23, C).<br>v = 3 · 4 = 12, u = 1, and 1 · (2·12 − 1) = 23.</span></div><a href="#numbers-decompose">Decompose your own number</a></div>
+    <div class="panel"><span class="k" style="color:var(--acc)">How fast does it grow?</span><h3>N(L) = Θ(L<sup>D</sup>)</h3><p class="note">Count how many different transformations you get from all words of length at most L. That count grows like a polynomial in L. Its degree D depends on how the numbers in A and A + 1 are built from primes.</p><a href="#numbers-capacity">Open the capacity explorer</a></div>
+    <div class="panel"><span class="k" style="color:var(--s)">When do two words collide?</span><h3>Ambiguity</h3><p class="note">Different words can still end in the same state. The paper gives the asymptotics of these collisions and a criterion for when they happen.</p><a href="#publications">Read the paper</a></div>
+  </div>
+  <div class="panel" style="margin-top:22px"><h3>Ready for the formal version?</h3><p class="note">Everything on this page is the same definition written out in symbols on the Mathematics page, with a full calculator, the probe and the reset as animations.</p><div class="cta"><a class="btn pri" href="#math-definition">Formal definitions</a><a class="btn" href="#lab">Interactive lab</a><a class="btn" href="#proofs">What is proven</a></div></div>
+</div></div>
+</section>
+
+<section class="page" data-page="math" data-group="learn" id="pg-math">
+<div class="band">
+  <div class="wrap">
+    <span class="kicker">Level 2 · the formal version</span>
+    <h2>L(AB): definition and laws</h2>
+    <div class="sub"><a href="#math-definition">Definition</a><a href="#math-calculator">Calculator</a><a href="#math-probe">Probe</a><a href="#math-reset">Reset word</a><a href="#math-origin">Origin</a></div>
+    <div class="machine" role="img" aria-label="Animation: a number travels along two rails, C (multiplication) and S (circle operation), and switches rail at a 0 or a 1."><canvas id="mach"></canvas></div>
+    <div class="legend"><span><i class="dot" style="background:var(--c)"></i>Layer C: x · b</span><span><i class="dot" style="background:var(--s)"></i>Layer S: x + b + xb</span><span><i class="dot" style="background:var(--acc)"></i>Guard: a 0 in C switches to S, a 1 in S switches to C</span></div>
+    <div class="two" id="math-definition">
+      <div>
+        <p>A state is a pair (x, ℓ): a value x ∈ ℕ₀ and a layer ℓ ∈ {C, S}. An operand b ∈ ℕ₀ acts on the state by the rules shown here. Words act from left to right.</p>
+        <div class="rules">
+          <div class="rule"><b>Layer C</b><div class="f">x → x · b</div><small>If x = 0 or b = 0, the state moves to S.</small></div>
+          <div class="rule s"><b>Layer S</b><div class="f">x → x + b + xb</div><small>If x = 1 or b = 1, the state moves to C.</small></div>
+        </div>
+        <p>The S operation is the circle operation of ring theory: x ⊗ b = (x+1)(b+1) − 1. The shift x ↦ x + 1 turns it into ordinary multiplication.</p>
+      </div>
+      <div>
+<pre class="defn">T_b(x, C) = (x·b, S)   if x = 0 or b = 0
+T_b(x, C) = (x·b, C)   otherwise
+
+T_b(x, S) = (x⊗b, C)   if x = 1 or b = 1
+T_b(x, S) = (x⊗b, S)   otherwise
+
+x⊗b = x + b + xb = (x+1)(b+1) − 1</pre>
+        <p class="note">In Lean: <code>LAB.step</code> in <code>LABKernel/Core.lean</code>. Every law on this page is kernel-checked there; see <a href="#proofs">Proofs</a>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="band alt" id="math-calculator">
+  <div class="wrap two">
+    <div>
+      <h2>Two laws, one number</h2>
+      <p>In general the value alone does not determine the next result. From 2, operand 3 gives <b>6</b> in layer C but <b>11</b> in layer S. Two histories that reach the same value can also diverge afterwards.</p>
+      <p class="note">Set a start value, a layer and up to twenty operands. The calculator uses exact integers of any size.</p>
+      <p class="note">Lean: <code>no_value_only_rule</code>, <code>two_states_per_value</code>.</p>
+    </div>
+    <div class="panel">
+      <div class="ctrl">
+        <div><label for="x0">Start value</label><input id="x0" type="text" value="2" inputmode="numeric" autocomplete="off"></div>
+        <div><label id="layl">Layer</label><div class="seg" role="group" aria-labelledby="layl"><button class="c" id="lc" aria-pressed="true">C</button><button class="s" id="ls" aria-pressed="false">S</button></div></div>
+        <div><label for="seq">Operands</label><input id="seq" value="3 0 2 1 3 4" inputmode="numeric" autocomplete="off"></div>
+      </div>
+      <p class="err" id="terr"></p>
+      <div class="fig" style="min-height:270px"><svg id="trace" aria-label="Course of the computation across layers C and S"></svg></div>
+      <div class="out" id="tout"></div>
+    </div>
+  </div>
+</div>
+<div class="band" id="math-probe">
+  <div class="wrap two">
+    <div>
+      <h2>One probe reveals the layer</h2>
+      <p>Two states share the value x, with the layer hidden. Send one operand and look at the new value. With a known value, every positive operand b separates the layers: C gives xb, S gives xb + x + b, and these differ by x + b ≥ 1. Operand 0 also works as long as x &gt; 0.</p>
+      <p>Operand 1 is special: in C it leaves the value unchanged, in S it gives 2x + 1 and moves the state to C. The pair (value, value after operand 1) determines the state completely.</p>
+      <p class="note">Lean: <code>one_probe_identifies</code>.</p>
+    </div>
+    <div class="panel">
+      <div class="ctrl" style="grid-template-columns:minmax(0,1fr)"><div><label for="pv">Shared value x</label><input id="pv" type="text" value="2" inputmode="numeric"></div></div>
+      <div class="twins" id="twins"></div>
+      <div class="ops" id="tops"></div>
+      <p class="out" id="pout"></p>
+    </div>
+  </div>
+</div>
+<div class="band alt" id="math-reset">
+  <div class="wrap two">
+    <div>
+      <h2>The reset word (1, 0)</h2>
+      <p>The word 1 followed by 0 sends every state to (0, S). After the 1, every state with a positive value is in layer C; only (0, C) jumps straight to (0, S). The 0 then sends everything to (0, S).</p>
+      <p>No word of length 0 or 1 does this, and (1, 0) is the only word of length 2 that does. In automata theory such a word is called synchronising.</p>
+      <p class="note">Lean: <code>reset_word</code>, <code>no_reset_length_one</code>, <code>reset_length_two_iff</code>.</p>
+      <div class="ops"><button class="btn pri" id="rgo">Send 1, then 0</button><button class="btn" id="rnew">New states</button></div>
+    </div>
+    <div class="panel"><div class="fig" style="min-height:300px"><canvas id="rcv" aria-label="Forty states on two rails that the reset word sends to one point"></canvas></div><p class="out" id="rout"></p></div>
+  </div>
+</div>
+<div class="band" id="math-origin">
+  <div class="wrap two">
+    <div>
+      <h2>Origin and related operations</h2>
+      <p>The idea behind L(AB) is a number that knows two arithmetic laws and remembers which one is active. The classical layer is multiplication. The shifted layer is multiplication after a shift by 1, which is exactly the circle operation.</p>
+      <p>More generally, ab + λ(a + b) + k is associative exactly when k = λ² − λ; that is multiplication after the shift x ↦ x + λ. L(AB) takes λ = 1. The two layers share the same operand, which is what makes the system different from two separate laws.</p>
+      <p class="note">Lean: <code>assoc_iff</code>, <code>shift_iso</code>. The associativity classification is a known result; see <a href="#publications">originality</a>.</p>
+    </div>
+    <div class="panel">
+      <h3>Atoms in both layers</h3>
+      <p class="note">In C the indivisible numbers are the primes. In S they are the numbers n for which n + 1 is prime. Only 2 is an atom in both layers.</p>
+      <div class="chips" id="atoms"></div>
+      <p class="note" style="margin-top:12px">Lean: <code>catom_iff_prime</code>, <code>satom_iff_prime</code>, <code>shared_atom</code>.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="page" data-page="lab" data-group="learn" id="pg-lab">
+<div class="band" id="lab-root">
+  <div class="wrap">
+    <span class="kicker">Level 3 · research concepts</span>
+    <h2>The root with a filter</h2>
+    <div class="sub"><a href="#lab-root">Root</a><a href="#lab-v">V geometry</a><a href="#lab-atom">Atom network and connector</a></div>
+    <div class="two w48">
+      <div>
+        <p>From one central point, the reset state (0, S), grows the network of everything five operands from {0, 1, 2, 3} can reach. The question acts as a filter: only what matters lights up.</p>
+        <label id="ml">View</label>
+        <div class="seg" role="group" aria-labelledby="ml" id="wmode"><button data-m="full" aria-pressed="true">Full</button><button data-m="struct" aria-pressed="false">Structural</button><button data-m="query" aria-pressed="false">Question-driven</button></div>
+        <p class="note" id="wmodeinfo" style="margin-top:10px"></p>
+        <label style="margin-top:14px">Question</label>
+        <div class="ops" id="qbtn" style="flex-direction:column;align-items:stretch;margin-top:0"></div>
+        <div style="margin-top:12px"><label for="qn">Or: which routes end at value … in layer C?</label><input id="qn" type="text" placeholder="for example 17" inputmode="numeric"></div>
+      </div>
+      <div class="panel" style="padding:12px">
+        <div class="stats" id="wstats"></div>
+        <div class="fig" style="min-height:clamp(320px,50vw,560px)"><canvas id="wcv" aria-label="Root network branching from one point; a question lights up only the relevant routes"></canvas></div>
+        <p class="out" id="wout" style="padding:0 8px"></p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:18px;max-width:none"><b style="color:var(--ink)">Research concept.</b> The network is computed for real: 1024 routes, 1365 nodes in the full tree, 182 distinct states per depth and 91 distinct end states. Merging states is a known technique, and computing backwards from the answer is not always cheaper (try value 0). That this idea saves computation or lifts context limits in general has not been proven.</p>
+  </div>
+</div>
+<div class="band alt" id="lab-v">
+  <div class="wrap two">
+    <div>
+      <h2>The V geometry</h2>
+      <p>A V with width W and height H has opening angle θ = 2·arctan(W / 2H). Conversely the width follows from the angle: W = 2H·tan(θ/2). Turn the V and it becomes a &gt; or &lt;: the same shape with a different direction.</p>
+      <div class="ctrl" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+        <div><label for="vw">Width W: <b id="vwv"></b></label><input id="vw" type="range" min="0" max="10" step="0.1" value="4"></div>
+        <div><label for="vh">Height H: <b id="vhv"></b></label><input id="vh" type="range" min="0.2" max="8" step="0.1" value="3"></div>
+      </div>
+      <label id="vdl">Direction</label>
+      <div class="seg" role="group" aria-labelledby="vdl" id="vdir"><button data-d="0" aria-pressed="true">∨</button><button data-d="180" aria-pressed="false">∧</button><button data-d="270" aria-pressed="false">&gt;</button><button data-d="90" aria-pressed="false">&lt;</button></div>
+      <div class="stats" id="vstats"></div>
+      <p class="note">A mathematical model, not a demonstrated law of nature. In the archive the V is linked to the opening of a spectral envelope, Θ = π − 2·arctan(a/w); that link is a reformulation, not a proof. See <a href="#programs-riemann">Riemann</a>.</p>
+    </div>
+    <div class="panel"><div class="fig" style="min-height:clamp(320px,42vw,460px)"><svg id="vsv" aria-label="Interactive V with width, height, direction and opening angle"></svg></div></div>
+  </div>
+</div>
+<div class="band" id="lab-atom">
+  <div class="wrap two">
+    <div>
+      <h2>Atom network and connector</h2>
+      <p>An abstract model: the unit disc is the reach of an atom, the small point is the question and the blue zone is the active connector with radius r. A question at offset a, scale b and height difference h lands at distance d from the centre, with</p>
+      <div class="formula">d² = ((b − a)² + h²) / ((b + a)² + h²)</div>
+      <p>The connector function is what remains:</p>
+      <div class="formula">P(a, b, h) = 1 − d² = 4ab / ((a + b)² + h²)</div>
+      <div class="ctrl" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+        <div><label for="aa">a: <b id="aav"></b></label><input id="aa" type="range" min="0" max="2" step="0.01" value="0.4"></div>
+        <div><label for="ab">b: <b id="abv"></b></label><input id="ab" type="range" min="0.05" max="2" step="0.01" value="0.75"></div>
+        <div><label for="ah">h: <b id="ahv"></b></label><input id="ah" type="range" min="-2" max="2" step="0.01" value="0.2"></div>
+        <div><label for="ar">r: <b id="arv"></b></label><input id="ar" type="range" min="0.05" max="0.99" step="0.01" value="0.6"></div>
+      </div>
+      <div class="stats" id="astats"></div>
+      <p class="out" id="aout"></p>
+    </div>
+    <div class="panel">
+      <div class="fig" style="min-height:clamp(320px,40vw,440px)"><svg id="asv" aria-label="Unit disc with question point and connector zone"></svg></div>
+      <div class="proof"><b>Why 0 &lt; P ≤ 1.</b> For a, b &gt; 0, (a + b)² − 4ab = (a − b)² ≥ 0, so the denominator is at least 4ab and P ≤ 1. Equality holds exactly when a = b and h = 0: the question then sits at the centre of the atom. At a = 0, P = 0 and the question lies on the boundary.</div>
+      <p class="note">Classical Cayley geometry; worked out in the archive in the modules AtomNetwork and ConnectorOptimization (kernel-checked again 11 Dec).</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="page" data-page="numbers" data-group="learn" id="pg-numbers">
 <div class="band fieldband" id="numbers-decompose">
   <div class="wrap two">
     <div>
+      <span class="kicker">Level 3 · research results</span>
       <h2>Every reachable classical number is u(2v − 1)</h2>
       <div class="sub"><a href="#numbers-decompose">Decompose</a><a href="#numbers-unique">Uniqueness for {2, 3}</a><a href="#numbers-capacity">Capacity explorer</a><a href="#numbers-theorems">Theorems</a></div>
       <p>Choose an alphabet A. Start in (0, S) and use operands from {0, 1} ∪ A. The states in layer C that you can reach are exactly (u(2v − 1), C), where u is a product of elements of A and v is a product of elements of A + 1. These values are always positive.</p>
