@@ -560,12 +560,12 @@ if(RM){paused=true;playB.textContent='▶';draw(1)}else{draw(0);requestAnimation
       <div class="tw-col"><h3>B from here</h3><div id="tw-rb"></div></div>
     </div>
     <div class="tw-verdict" id="tw-verdict" aria-live="polite"></div>
-    <h3 style="margin:26px 0 10px">What the hidden bit decides, for one next step from n</h3>
+    <h3 style="margin:26px 0 4px">What the hidden bit decides, for one next step from n</h3><p class="note" style="margin:0 0 12px">These four laws are about the value of a single step, which does not depend on the guard rule. Claims about longer futures, where the layer can switch, are still being proven for the original transition laws.</p>
     <div class="tw-three tw-four">
       <div><b>The gap is exactly n + b</b>Layer S gives n·b + n + b, layer C gives n·b. For every natural operand and n ≥ 2 that gap is at least 2, so any operand shows the difference. <code>laagverschil</code></div>
       <div><b>Two shifted number lines</b>C multiplies n itself. S multiplies n + 1: n ⊗ b + 1 = (n + 1)(b + 1). The value 2 does not say whether you stand at coordinate 2 or 3. <code>coordinaat_C</code>, <code>coordinaat_S</code></div>
-      <div><b>A divisibility fingerprint</b>From (n, C) the next value is a multiple of n. From (n, S) it is one less than a multiple of n + 1. From 2: C gives even numbers, S gives numbers that are 2 mod 3. <code>signatuur_C</code>, <code>signatuur_S</code></div>
-      <div><b>One bit, read back exactly</b>From one step the layer is decoded as (y − n·b) / (n + b). With two layers, exactly one bit is needed and enough. <code>decoder</code>, <code>laag_uniek</code></div>
+      <div><b>A divisibility fingerprint</b>From (n, C) the next value is a multiple of n. From (n, S) it is one less than a multiple of n + 1. From 2, one step in C gives an even number and one step in S a number that is 2 mod 3. After a layer switch this no longer has to hold. <code>signatuur_C</code>, <code>signatuur_S</code></div>
+      <div><b>One bit, read back exactly</b>When the operand b is known, one step gives the layer back as (y − n·b) / (n + b). With two layers, exactly one bit is needed and enough. From the result alone it is not always possible: from 2, C with 4 and S with 2 both give 8. <code>decoder</code>, <code>laag_uniek</code></div>
     </div>
     <div class="tw-three">
       <div><b>Numerical equality</b>Both states show the same number n.</div>
