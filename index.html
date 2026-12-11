@@ -185,6 +185,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
 .themes b{display:flex;justify-content:space-between;gap:8px;font:600 15px Lexend}
 .themes b i{font:500 13px "JetBrains Mono";color:var(--acc);font-style:normal}
 .themes span{display:block;font-size:13px;color:var(--mute);margin-top:4px;line-height:1.4}
+.pr-scroll{max-height:560px;overflow-y:auto;border:1px solid var(--line);border-radius:14px}.pr-scroll thead th{position:sticky;top:0;background:var(--panel);z-index:1}
+.pr-more{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:0 16px;background:var(--panel)}.pr-more>summary{cursor:pointer;padding:12px 0;font:600 15px Lexend;list-style:none}.pr-more>summary::-webkit-details-marker{display:none}.pr-more>summary::before{content:"+ ";color:var(--acc)}.pr-more[open]>summary::before{content:"− "}.pr-more>.panel{margin-top:0!important}
 .rlist{max-height:620px;overflow-y:auto;border:1px solid var(--line);border-radius:14px;margin-top:6px}
 .rrow{display:grid;grid-template-columns:96px 28px minmax(0,1fr) minmax(0,auto);gap:10px;align-items:baseline;padding:8px 12px;border-bottom:1px solid var(--line);font-size:14px}
 .rrow:last-child{border-bottom:0}
@@ -343,10 +345,10 @@ h3{font-size:clamp(18px,1.6vw,22px)}
       <div class="pp3">
         <div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="var(--acc)" stroke-width="2.5"/><path d="M20 6v28" stroke="var(--ink)" stroke-width="2.5"/><circle cx="20" cy="9" r="3.5" fill="var(--ink)"/><circle cx="20" cy="31" r="3.5" fill="var(--s)"/></svg><b>The mathematics</b><p>Laws of layered arithmetic: growth, capacity, ambiguity, reset and probe, published and machine-checked.</p></div>
         <div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 30h8l6-14 6 8 6-16h6" fill="none" stroke="var(--s)" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 12h32" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 3"/></svg><b>The engine</b><p>A system that steers itself from its own values and proves in advance that it will stop, and how soon.</p></div>
-        <div><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="7" width="30" height="26" rx="5" fill="none" stroke="var(--acc)" stroke-width="2.5"/><path d="M12 20l5 5 11-11" fill="none" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>The proofs</b><p>1,131 Lean-verified statements across the project, every one kernel-checked from source, with no sorry.</p></div>
+        <div><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="7" width="30" height="26" rx="5" fill="none" stroke="var(--acc)" stroke-width="2.5"/><path d="M12 20l5 5 11-11" fill="none" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>The proofs</b><p>1,239 Lean-verified statements across the project, every one kernel-checked from source, with no sorry.</p></div>
       </div>
       <div class="hstats">
-        <a href="#update"><b data-count="275">275</b><span>new theorems this month, all kernel-checked</span></a>
+        <a href="#update"><b data-count="383">383</b><span>new theorems this month, all kernel-checked</span></a>
         <a href="#results"><b>500 / 500</b><span>systems decided by the stop certificate</span></a>
         <a href="#results"><b>2,400 / 2,400</b><span>forged proofs rejected</span></a>
         <a href="#results"><b>99.4%</b><span>multi-step answers after 30,000 edits</span></a>
@@ -385,7 +387,7 @@ h3{font-size:clamp(18px,1.6vw,22px)}
       <li><strong>Arithmetic core</strong><span>Two layers, guards on 0 and 1; growth, capacity and ambiguity published on Zenodo; 856 verified statements</span></li>
       <li><strong>Structure laws</strong><span>What a state remembers: normal form, one-bit control, selective information, order decoder</span></li>
       <li><strong>Control and certificates</strong><span>Self-steering, the edge of universality, stop certificates, proof-carrying answers</span></li>
-      <li><strong>Every Lean statement re-checked</strong><span>All 1,131 passed the kernel again from source, 8 to 11 December</span></li>
+      <li><strong>Every Lean statement re-checked</strong><span>All 1,239 passed the kernel again from source, 8 to 11 December</span></li>
       <li><strong>Paper II published on Zenodo</strong><span>State law, layer defect and a divisor normal form; 108 kernel-checked theorems, 0 sorry</span></li>
       <li><strong>Structural learning</strong><span>Facts learned without changing weights; multi-step answers by composition</span></li>
     </ul></div>
@@ -435,7 +437,7 @@ h3{font-size:clamp(18px,1.6vw,22px)}
 
 <div class="band alt">
   <div class="wrap grid3">
-    <div class="panel"><span class="tag t-k">Kernel-checked</span><h3 style="margin-top:10px">1,131 Lean-verified statements</h3><p class="note">All 1,131 kernel-checked in fresh runs between 8 and 11 December 2026, 998 of them again on 11 December. No sorry anywhere.</p><a href="#proofs">Go to the proof register</a></div>
+    <div class="panel"><span class="tag t-k">Kernel-checked</span><h3 style="margin-top:10px">1,239 Lean-verified statements</h3><p class="note">All 1,239 kernel-checked in fresh runs between 8 and 11 December 2026, 1,106 of them again on 11 December. No sorry anywhere.</p><a href="#proofs">Go to the proof register</a></div>
     <div class="panel"><span class="tag t-p">Learn</span><h3 style="margin-top:10px">L(AB) in 90 seconds</h3><p class="note">The animated explainer, then the basics step by step, with something to try at every step.</p><a href="#algebra-explainer">Go to Learn L(AB)</a></div>
     <div class="panel"><span class="tag t-o">Measured honestly</span><h3 style="margin-top:10px">5 wins, 3 losses, 0 of 4 outside</h3><p class="note">Against existing methods on our own tasks: 5 wins and 3 losses. On outside data no advantage over the best existing method yet. Every caveat is listed.</p><a href="#benchmarks">Go to the benchmarks</a></div>
   </div>
@@ -530,7 +532,7 @@ return cap('Two numbers remember a whole run','In layer ℓ the step is x ⊗ b 
 return cap('A run that proves it will stop','Even: halve. Odd: subtract 2. The value itself steers, and it falls at every step.')+g+`<text x="80" y="870" style="font-size:34px" opacity="${f}">So before it starts, the system knows: at most V(x₀) = 22 steps. It took 6.</text>`}},
 {p:2,d:9000,t:'One stored fact answers many questions',f:t=>{const a=ph(t,.05,.2),q=[['Where was Ada born?','paraphrase'],['Who was born in London?','reversed'],['In which country was Ada born?','composed with London → UK']];return cap('One stored fact answers many questions','Learning by structure: the fact is stored once, as a relation. No weights change.')+`<g opacity="${a}"><rect x="420" y="230" width="760" height="120" rx="60" fill="var(--panel)" stroke="${C}" stroke-width="5"/><text text-anchor="middle" x="800" y="305" style="font-size:46px" font-weight="700">Ada — born in → London</text></g>`+q.map((r,i)=>{const e=ph(t,.25+i*.2,.4+i*.2);return`<g opacity="${e}"><line x1="800" y1="350" x2="${300+i*500}" y2="500" stroke="${LN}" stroke-width="4"/><rect x="${80+i*500}" y="500" width="440" height="190" rx="24" fill="var(--panel)" stroke="${LN}" stroke-width="2"/><text x="${110+i*500}" y="570" style="font-size:30px" font-weight="600">${r[0]}</text><text x="${110+i*500}" y="620" class="sub">${r[1]}</text><text x="${110+i*500}" y="668" style="font-size:30px;fill:${C}" font-weight="700">✓ answered</text></g>`}).join('')+`<text x="80" y="800" class="sub" opacity="${ph(t,.85,.95)}">After 10,000 changed facts it still knows 95% of them; weight-editing methods keep 3 to 32%.</text>`}},
 {p:2,d:9000,t:'Every answer can carry its proof',f:t=>{const a=ph(t,.05,.25),b=ph(t,.3,.5),c=ph(t,.55,.72),d=ph(t,.78,.92);const box=(x,y,w,lab,col,o)=>`<g opacity="${o}"><rect x="${x}" y="${y}" width="${w}" height="130" rx="22" fill="var(--panel)" stroke="${col}" stroke-width="4"/><text text-anchor="middle" x="${x+w/2}" y="${y+78}" style="font-size:40px" font-weight="700">${lab}</text></g>`;
-return cap('Every answer can carry its proof','A short certificate comes with the answer. Anyone can check it, without trusting the system.')+box(90,300,500,'answer + certificate',C,a)+`<line x1="590" x2="${590+130*b}" y1="365" y2="365" stroke="${INK}" stroke-width="6" opacity="${b}"/>`+box(720,300,300,'checker',INK,b)+`<g opacity="${c}"><text x="1070" y="340" style="font-size:44px;fill:${C}" font-weight="700">✓ 600 / 600</text><text x="1070" y="382" class="sub">real certificates accepted</text><text x="1070" y="460" style="font-size:44px;fill:${S}" font-weight="700">✗ 2,400 / 2,400</text><text x="1070" y="502" class="sub">forged certificates rejected</text></g><g opacity="${d}"><rect x="120" y="560" width="1360" height="170" rx="28" fill="none" stroke="${C}" stroke-width="4"/><text x="170" y="635" style="font-size:46px" font-weight="700">The laws themselves are checked by the Lean kernel</text><text x="170" y="690" class="sub">1,131 statements, every one re-checked from source, 0 uses of sorry</text></g>`}}
+return cap('Every answer can carry its proof','A short certificate comes with the answer. Anyone can check it, without trusting the system.')+box(90,300,500,'answer + certificate',C,a)+`<line x1="590" x2="${590+130*b}" y1="365" y2="365" stroke="${INK}" stroke-width="6" opacity="${b}"/>`+box(720,300,300,'checker',INK,b)+`<g opacity="${c}"><text x="1070" y="340" style="font-size:44px;fill:${C}" font-weight="700">✓ 600 / 600</text><text x="1070" y="382" class="sub">real certificates accepted</text><text x="1070" y="460" style="font-size:44px;fill:${S}" font-weight="700">✗ 2,400 / 2,400</text><text x="1070" y="502" class="sub">forged certificates rejected</text></g><g opacity="${d}"><rect x="120" y="560" width="1360" height="170" rx="28" fill="none" stroke="${C}" stroke-width="4"/><text x="170" y="635" style="font-size:46px" font-weight="700">The laws themselves are checked by the Lean kernel</text><text x="170" y="690" class="sub">1,239 statements, every one re-checked from source, 0 uses of sorry</text></g>`}}
 ];
 function XP(P,SC){const svg=document.getElementById(P+'-svg'),seg=document.getElementById(P+'-seg');if(!svg)return;
 seg.style.gridTemplateColumns=SC.map((s,i)=>(i>0&&s.p!==SC[i-1].p?'10px ':'')+'minmax(0,1fr)').join(' ');
@@ -1245,7 +1247,7 @@ x⊗b = x + b + xb = (x+1)(b+1) − 1</pre>
     <h2>Can one arithmetic carry what an AI needs?</h2>
     <p class="lead">This month we tested whether L(AB) can carry four things a reasoning system needs: structure, control, knowledge and learning. It can do all four on its own tasks, every law is checked by Lean, and it is measured against the methods people use today. On outside data it has no advantage yet, and the page says where it lost.</p>
     <div class="up-stats">
-      <div><b>1,131</b><span>Lean statements, every one checked again by the kernel, 8 to 11 Dec</span></div>
+      <div><b>1,239</b><span>Lean statements, every one checked again by the kernel, 8 to 11 Dec</span></div>
       <div><b>0</b><span>uses of sorry in anything we checked</span></div>
       <div><b>5 – 3</b><span>wins and losses against existing methods on our own tasks</span></div>
       <div><b>0 of 4</b><span>outside benchmarks where it beat the best existing method</span></div>
@@ -1418,35 +1420,36 @@ x⊗b = x + b + xb = (x+1)(b+1) − 1</pre>
     <h2>Proof register</h2>
     <p>The status of every theorem, kept strictly apart. Only what has passed the Lean kernel again is called kernel-checked.</p>
     <div class="panel" id="proofs-total" style="margin:18px 0 8px">
-      <h3 style="margin-top:0">All Lean work in one number: 1,131 statements, every one checked again</h3>
+      <h3 style="margin-top:0">All Lean work in one number: 1,239 statements, every one checked again</h3>
       <p class="note" style="max-width:80ch">What is counted: a named statement (a theorem or lemma) checked by Lean, counted once by name across every Lean source in the project. <b>Kernel-checked</b> means the Lean kernel accepted it in a fresh run from source between 8 and 11 December 2026, and the axiom audit found only Lean's standard axioms (propext, Classical.choice, Quot.sound). Nothing on this page rests on an old report any more.</p>
       <div class="stats">
-        <div class="stat"><b>1,131</b><span>Lean-verified statements in total</span></div>
-        <div class="stat"><b>1,131</b><span>kernel-checked from source, 8 to 11 Dec</span></div>
-        <div class="stat"><b>998</b><span>of them checked again on 11 Dec</span></div>
+        <div class="stat"><b>1,239</b><span>Lean-verified statements in total</span></div>
+        <div class="stat"><b>1,239</b><span>kernel-checked from source, 8 to 11 Dec</span></div>
+        <div class="stat"><b>1,106</b><span>of them checked again on 11 Dec</span></div>
         <div class="stat"><b>0</b><span>with sorry or sorryAx</span></div>
       </div>
       <div class="scroll"><table class="stack"><thead><tr><th>Set</th><th>Counted once</th><th>Status</th></tr></thead><tbody>
         <tr><td data-l="Set">Core theorems (LABKernel)</td><td data-l="Counted once">49</td><td data-l="Status">Kernel-checked 8 Dec with Lean 4.36 and Mathlib; one is conditional on the stated hypothesis BSHyp</td></tr>
         <tr><td data-l="Set">Riemann-line correspondences (LABRiemann)</td><td data-l="Counted once">47</td><td data-l="Status">Kernel-checked 8 Dec. 53 in the file; 6 not counted again (2 equal register entries C406 and C410, 1 equals a core theorem, 1 duplicate, 1 Mathlib alias, 1 adapted from the Alpöge archive)</td></tr>
         <tr><td data-l="Set">L(AB) advantage proofs</td><td data-l="Counted once">37</td><td data-l="Status">Kernel-checked 9 Dec; the core-Lean files again on 11 Dec</td></tr>
-        <tr><td data-l="Set">December research (see <a href="#update">Update</a>)</td><td data-l="Counted once">275</td><td data-l="Status">Kernel-checked again 11 Dec, Lean 4.19.0 core, every theorem audited: axioms only propext and Quot.sound. Results reserved for the next paper are not counted here yet</td></tr>
+        <tr><td data-l="Set">December research (see <a href="#update">Update</a>)</td><td data-l="Counted once">275</td><td data-l="Status">Kernel-checked again 11 Dec, Lean 4.19.0 core, every theorem audited: axioms only propext and Quot.sound. Results reserved for paper II are counted in their own row below</td></tr>
         <tr><td data-l="Set">Historical register (dossier, p. 50 to 65)</td><td data-l="Counted once">723</td><td data-l="Status">All 723 kernel-checked again 11 Dec with Lean 4.19.0 and Mathlib, from the sources in the archive and on the research Mac. 75 of them on a corrected copy, see below</td></tr>
-        <tr><td data-l="Set"><b>Total</b></td><td data-l="Counted once"><b>1,131</b></td><td data-l="Status"><b>1,131 kernel-checked, 0 sorry</b></td></tr>
+        <tr><td data-l="Set">Paper II, L(AB) II v2.0 (see <a href="#publications-paper2">Papers</a>)</td><td data-l="Counted once">108</td><td data-l="Status">Kernel-checked 11 Dec, rebuilt from scratch, Lean 4.19.0 core, 0 errors, 0 sorry; axioms propext, Quot.sound and in some theorems Classical.choice. These were held back from the December set above, which left out results reserved for this paper</td></tr>
+        <tr><td data-l="Set"><b>Total</b></td><td data-l="Counted once"><b>1,239</b></td><td data-l="Status"><b>1,239 kernel-checked, 0 sorry</b></td></tr>
       </tbody></table></div>
-      <div class="panel" style="margin-top:14px;border-color:color-mix(in srgb,var(--s) 55%,transparent)"><b>What the 11 December check found.</b> <span class="note">
+      <details class="pr-more"><summary>What the 11 December re-check found, and how duplicates were removed</summary><div class="panel" style="margin-top:14px;border-color:color-mix(in srgb,var(--s) 55%,transparent)"><b>What the 11 December check found.</b> <span class="note">
       <b>C078 and C079</b> (<code>LAB.CompactMinimum.minimal_universal</code> and <code>least_universal_modulus</code>), recorded with sorryAx in the old ledgers v9.8 to v10.10, are clean: all 73 stages of the staged split (55 CompactMinimum, 18 CompactRebuild) were compiled from source, and all 1,220 theorems in them use only standard axioms. The original single file still needs more than 18 GB of memory, so it was checked in its staged form, with the same statements and proof bodies.
-      <b>75 entries were checked on a corrected copy</b>, because the archived copy no longer parses or one proof step fails under Lean 4.19: the 66 reconstructions (group R; two proof bodies rewritten), 4 MappedCompression entries (a variable named <code>prefix</code> renamed) and 5 LayerResistance entries (spaces added in <code>|a|*</code>). Only the proofs changed in those copies.
+      <b>75 entries were checked on a corrected copy</b>, because the archived copy no longer parses or one proof step fails under Lean 4.19: the 66 reconstructions (group R; four proof bodies rewritten, two in RecoveredClaims and two in RecoveryRemaining), 4 MappedCompression entries (a variable named <code>prefix</code> renamed) and 5 LayerResistance entries (spaces added in <code>|a|*</code>). The changed lines touch only proofs; a full comparison of every statement with the archived copy has not been done yet.
       <b>Not counted:</b> one native-model file, LabText, does not compile; it was never part of this count.</span></div>
-      <p class="note" style="max-width:80ch;margin-top:12px">How duplicates were removed: by Lean name, plus a statement-level comparison for the Riemann line. Four short names (associator, reset_word, one_collision, run_append) appear both in a fresh set and in the register under another module; they are counted separately until compared statement by statement, so the total is between 1,127 and 1,131. All 723 register names were found in a source file and checked by name in the Lean audit.</p>
+      <p class="note" style="max-width:80ch;margin-top:12px">How duplicates were removed: by Lean name, plus a statement-level comparison for the Riemann line. Four short names (associator, reset_word, one_collision, run_append) appear both in a fresh set and in the register under another module; they are counted separately until compared statement by statement, so the total is between 1,235 and 1,239. All 723 register names were found in a source file and checked by name in the Lean audit.</p></details>
     </div>
-    <div class="panel" style="margin:14px 0;border-color:color-mix(in srgb,var(--s) 55%,transparent)"><span class="tag t-k">Kernel-checked 11 Dec</span> <b>Paper II, version 2.0:</b> <span class="note">108 theorems in 8 files, Lean 4.19.0 without external libraries, rebuilt from scratch with 0 errors and 0 sorry; axioms only propext, Quot.sound and Classical.choice. Not yet added to the 1,131 above, because part of it overlaps with the December research set. Statement by statement: <a href="#publications-paper2">paper II</a>.</span></div>
+    
     <div class="stats" id="pstats"></div>
     <div class="ctrl" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
       <div><label for="pq">Search by name or meaning</label><input id="pq" placeholder="for example reset, atom, ambiguity"></div>
       <div><label for="pf">Status</label><select id="pf"><option value="">All</option><option value="k">Kernel-checked</option><option value="c">Kernel, conditional</option><option value="p">Proof on paper</option><option value="h">Historically reported</option></select></div>
     </div>
-    <div class="scroll"><table class="stack"><thead><tr><th>Theorem</th><th>Meaning</th><th>Source</th><th>Status</th></tr></thead><tbody id="ptab"></tbody></table></div>
+    <div class="scroll pr-scroll"><table class="stack"><thead><tr><th>Theorem</th><th>Meaning</th><th>Source</th><th>Status</th></tr></thead><tbody id="ptab"></tbody></table></div>
     <div class="panel" id="proofs-723" style="margin-top:24px">
       <span class="tag t-k">Kernel-checked 11 Dec</span>
       <h3 style="margin-top:10px">The historical register: all 723 Lean declarations</h3>
@@ -1602,7 +1605,7 @@ const sync=()=>{const h=location.hash.slice(1);if(panels.some(p=>p.id===h)){show
       <h2>An AI that can prove what it knows</h2>
       <p class="lead">Today's AI can't show why an answer is right, or promise that it will stop. Pepskobar AI is built the other way round: every reasoning step is an exact L(AB) operation that can be checked, reversed and certified.</p>
       <div class="ai-nums">
-        <div><b data-count="275">275</b><span>new theorems checked by the Lean kernel this month</span></div>
+        <div><b data-count="383">383</b><span>new theorems checked by the Lean kernel this month</span></div>
         <div><b>500 / 500</b><span>systems decided by the stop certificate; simulation decided 424</span></div>
         <div><b>2 numbers</b><span>are all a fixed layer remembers of any input</span></div>
         <div><b>10²⁴</b><span>histories decoded in 0.08 s per question</span></div>
@@ -2150,7 +2153,7 @@ const PR=[
 ['VAngle (12 candidates)','Angle transfer and pair kernel of the V','Archive v6.2','h'],['VJensen (6)','Jensen lower bound per atom','Archive v6.4','h'],['AtomNetwork (6)','Coordinates, transitions, coverage','Archive v6.4','h'],['ConnectorOptimization (5)','Coverage and minimax scale of the connector','Archive v6.5','h']];
 const TAG={k:['t-k','Kernel-checked'],c:['t-c','Kernel, conditional'],p:['t-p','Proof on paper'],h:['t-h','Historically reported']};
 const cnt=t=>PR.filter(p=>p[3]===t).length;
-document.getElementById('pstats').innerHTML=st(cnt('k')+cnt('c'),'kernel-checked, 8 Dec 2026')+st(cnt('c'),'of which conditional')+st(cnt('p'),'proof on paper')+st('723','register entries, all kernel-checked 11 Dec, <a href="#proofs-723">full register</a>');
+document.getElementById('pstats').innerHTML=st(cnt('k')+cnt('c'),'kernel-checked statements in this list, 8 to 11 Dec')+st(cnt('c'),'of which conditional')+st(cnt('p'),'proof on paper')+st('723','register entries, all kernel-checked 11 Dec, <a href="#proofs-723">full register</a>');
 const pq=document.getElementById('pq'),pf=document.getElementById('pf');
 const drawP=()=>{const q=pq.value.trim().toLowerCase(),f=pf.value;document.getElementById('ptab').innerHTML=PR.filter(p=>(!f||p[3]===f)&&(!q||(p[0]+' '+p[1]+' '+p[2]).toLowerCase().includes(q))).map(p=>`<tr><td><code>${esc(p[0])}</code></td><td>${esc(p[1])}</td><td>${esc(p[2])}</td><td><span class="tag ${TAG[p[3]][0]}">${TAG[p[3]][1]}</span></td></tr>`).join('')||'<tr><td colspan="4">Nothing found.</td></tr>'};
 pq.oninput=drawP;pf.onchange=drawP;drawP();
