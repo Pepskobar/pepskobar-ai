@@ -432,7 +432,6 @@ h3{font-size:clamp(18px,1.6vw,22px)}
 </div>
 
 <div class="band alt">
-  <div class="wrap" style="margin-bottom:18px"><a class="card" href="#solutions-demo" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:16px 20px;border-color:color-mix(in srgb,var(--acc) 50%,transparent)"><span><span class="k" style="color:var(--acc)">New · preview · runs in your browser</span><b style="display:block;font:600 18px Lexend;margin:4px 0 2px">Try the first transparent L(AB) AI</b><span class="note">Ask a question about a hidden rule. You see every step, the answer or a refusal with its reason, and a certificate you can check.</span></span><span style="font:600 15px Lexend;color:var(--acc);white-space:nowrap">Open the demo →</span></a></div>
   <div class="wrap grid3">
     <div class="panel"><span class="tag t-k">Kernel-checked</span><h3 style="margin-top:10px">1,131 Lean-verified statements</h3><p class="note">All 1,131 kernel-checked in fresh runs between 8 and 11 December 2026, 998 of them again on 11 December. No sorry anywhere.</p><a href="#proofs">Go to the proof register</a></div>
     <div class="panel"><span class="tag t-p">Learn</span><h3 style="margin-top:10px">L(AB) in 90 seconds</h3><p class="note">The animated explainer, then the basics step by step, with something to try at every step.</p><a href="#algebra-explainer">Go to Learn L(AB)</a></div>
@@ -1404,131 +1403,6 @@ x⊗b = x + b + xb = (x+1)(b+1) − 1</pre>
 </section>
 
 <section class="page" data-page="solutions" data-group="about" id="pg-solutions">
-<div class="band" id="solutions-demo">
-<style>
-#solutions-demo h2{margin:6px 0 8px}
-.ad-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start;margin-top:18px}
-.ad-step{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:14px 16px;margin-bottom:12px}
-.ad-step h3{margin:0 0 8px;font:600 16px Lexend}.ad-step h3 i{font-style:normal;color:var(--acc);margin-right:6px}
-.ad-step select,.ad-step input[type=text],.ad-step input[type=number]{font:500 14.5px "JetBrains Mono";padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
-.ad-step button{font:600 14px Inter;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--ink);color:var(--bg);cursor:pointer;min-height:40px}
-.ad-step button.gh{background:var(--bg);color:var(--ink)}
-.ad-step button:disabled{opacity:.4;cursor:default}
-.ad-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
-.ad-cb{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
-.ad-cb label{display:flex;gap:6px;align-items:center;white-space:nowrap;margin:0;line-height:1.35;color:var(--ink)}
-.ad-cb input[type=checkbox]{width:18px;height:18px;min-height:0;min-width:0;padding:0;margin:0;flex:none;accent-color:var(--acc)}
-.ad-trace{list-style:none;margin:0;padding:0;font-size:14px}
-.ad-trace li{padding:7px 0 7px 26px;border-top:1px dashed var(--line);position:relative;color:var(--mute)}
-.ad-trace li:first-child{border-top:0}
-.ad-trace li::before{content:attr(data-n);position:absolute;left:0;top:7px;font:600 12px "JetBrains Mono";color:var(--acc)}
-.ad-trace b{color:var(--ink)}
-.ad-ans{border-radius:14px;padding:12px 14px;margin:10px 0;border:1px solid var(--line);background:var(--bg);font-size:15px}
-.ad-ans.ok{border-color:var(--acc)}.ad-ans.no{border-color:var(--s)}
-.ad-ans b{font-family:Lexend}
-.ad-cert{margin:8px 0 0;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font:500 12.5px/1.5 "JetBrains Mono";white-space:pre-wrap;word-break:break-all;max-height:180px;overflow:auto}
-.ad-chk{font-size:14px;margin-top:8px}
-.ad-scope{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
-.ad-scope div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel);font-size:14px;color:var(--mute)}
-.ad-scope b{display:block;color:var(--ink);font:600 15px Lexend;margin-bottom:4px}
-@media(max-width:900px){.ad-grid,.ad-scope{grid-template-columns:minmax(0,1fr)}}
-</style>
-<div class="wrap" style="display:block">
-  <span class="kicker">Working prototype · runs in your browser</span>
-  <h2>Ask the first transparent L(AB) AI</h2>
-  <p class="lead" style="max-width:70ch">It learns a hidden law from observations, decides for itself what it must remember for the questions you will ask, and then answers, or refuses and says why. Every answer comes with the steps it really took and a certificate anyone can check.</p>
-  <div class="ad-grid">
-    <div>
-      <div class="ad-step"><h3><i>1</i>A hidden law</h3>
-        <p class="note" style="margin:0 0 8px">Pick a law. The AI never sees the formula, only 121 input and output pairs.</p>
-        <div class="ad-row"><select id="ad-law"></select><button type="button" id="ad-obs">Let it observe</button></div></div>
-      <div class="ad-step"><h3><i>2</i>What will you ask later?</h3>
-        <div class="ad-cb" id="ad-cls"></div>
-        <div class="ad-row"><label class="note" style="margin:0">start value x₀ <input type="number" id="ad-x0" value="3" style="width:6ch"></label><button type="button" id="ad-mem" disabled>Choose memory</button></div></div>
-      <div class="ad-step"><h3><i>3</i>Feed it a stream of numbers</h3>
-        <div class="ad-row"><input type="text" id="ad-ops" value="2, 5, 4, 2" style="flex:1;min-width:10ch" aria-label="Operands"><button type="button" id="ad-feed" disabled>Feed</button></div></div>
-      <div class="ad-step"><h3><i>4</i>Ask a question</h3>
-        <div class="ad-row"><select id="ad-q"></select><input type="number" id="ad-arg" value="1" style="width:7ch" aria-label="Argument"><button type="button" id="ad-ask" disabled>Ask</button></div></div>
-    </div>
-    <div>
-      <div class="ad-step"><h3>What it did, step by step</h3><ol class="ad-trace" id="ad-trace"><li data-n="·">Start with step 1 on the left.</li></ol></div>
-      <div id="ad-out"></div>
-    </div>
-  </div>
-  <div class="ad-scope">
-    <div><b>What runs here</b>Observing the law, choosing the memory, answering or refusing, the trace and the independent check all run live in your browser, in exact integer arithmetic.</div>
-    <div><b>What the Lean kernel checked</b>Not live on this page. In the research runs the same kind of certificate was given to the Lean kernel: 12 of 12 answers accepted and a forged one rejected; 24 certificates (72 theorems) accepted in 0.7 s and all 7 forgeries rejected.</div>
-    <div><b>How far it goes</b>It only handles laws of the form x·b + ℓ(x + b) and laws that turn into one under a change of coordinate. No language, images or noise. It is not better than keeping the full history: of 1,680 test questions it answered 788 correctly, got 0 wrong and refused 892. The gain is that every answer and every refusal can be checked.</div>
-  </div>
-</div>
-<script>
-{
-const $=id=>document.getElementById(id);
-const LAWS=[
- ['L(AB) layer C: a·b',(a,b)=>a*b],
- ['L(AB) layer S: a·b + a + b',(a,b)=>a*b+a+b],
- ['L(AB) layer 2: a·b + 2a + 2b',(a,b)=>a*b+2n*a+2n*b],
- ['L(AB) layer 3: a·b + 3a + 3b',(a,b)=>a*b+3n*a+3n*b],
- ['outside L(AB): a·b + 2a + 2b + 1',(a,b)=>a*b+2n*a+2n*b+1n],
- ['outside L(AB): 2a·b + 3a + 3b + 3',(a,b)=>2n*a*b+3n*a+3n*b+3n],
- ['outside L(AB): a + b − a·b',(a,b)=>a+b-a*b],
- ['outside L(AB): max(a, b)',(a,b)=>a>b?a:b],
- ['outside L(AB): a·b + a',(a,b)=>a*b+a]];
-const Q=[['sum','sum of all numbers','tellingen'],['count','how often a number occurred (give it)','tellingen'],['first','the first number','eerste'],['now','the value now, from x₀','toestand'],['other','the value from another start (give it)','transformatie'],['kth','the k-th number (give k)','pad']];
-const MODE={tellingen:'counts per number',eerste:'the first number',toestand:'the running value',transformatie:'the pair (P, H)',pad:'the full list'};
-const DERIV={tellingen:['pad'],eerste:['pad'],toestand:['transformatie','pad'],transformatie:['pad'],pad:[]};
-LAWS.forEach((l,i)=>$('ad-law').add(new Option(l[0],i)));
-Q.forEach(q=>{const l=document.createElement('label');l.innerHTML=`<input type="checkbox" value="${q[0]}" ${q[0]==='sum'||q[0]==='other'?'checked':''}>${q[1].replace(/ \(give.*\)/,'')}`;$('ad-cls').appendChild(l);$('ad-q').add(new Option(q[1],q[0]))});
-let A=null,trace=[],log=[],x0=3n;
-const bl=v=>{v=v<0n?-v:v;return Math.max(1,v.toString(2).length)};
-function tr(h){trace.push(h);$('ad-trace').innerHTML=trace.map((t,i)=>`<li data-n="${i+1}">${t}</li>`).join('')}
-function reset(){A=null;trace=[];log=[];$('ad-out').innerHTML='';$('ad-mem').disabled=$('ad-feed').disabled=$('ad-ask').disabled=true;$('ad-trace').innerHTML='<li data-n="·">Start with step 1 on the left.</li>'}
-$('ad-law').onchange=reset;
-$('ad-obs').onclick=()=>{reset();const f=LAWS[+$('ad-law').value][1];let n=0;
-  for(const al of [1n,-1n,2n,-2n,3n,-3n]){for(let be=-6n;be<=6n;be++){const vals=new Set();for(let a=-5n;a<=5n;a++)for(let b=-5n;b<=5n;b++){vals.add((al*f(a,b)+be-(al*a+be)*(al*b+be)).toString())}
-    if(vals.size===1){const c=BigInt([...vals][0]);A={f,al,be,c,layer:(al===1n&&c===-(be*(be-1n)))?be:null};break}} if(A)break}
-  if(!A){tr('<b>Observed 121 pairs.</b> No coordinate u = αx + β turns this law into u′ = u·v + c. <b>It refuses</b> to go on: its laws do not apply here.');return}
-  const u=`u = ${A.al===1n?'':A.al===-1n?'−':A.al}x ${A.be<0n?'− '+(-A.be):'+ '+A.be}`;
-  tr(`<b>Observed 121 pairs</b> and found a coordinate: ${u}, in which every step is u′ = u·v ${A.c<0n?'− '+(-A.c):'+ '+A.c}. `+(A.layer!==null?`That is <b>L(AB) layer ${A.layer}${A.layer===0n||A.layer===0?' (layer C)':A.layer===1n||A.layer===1?' (layer S)':''}</b>.`:'Not an L(AB) layer, but the same laws apply through this coordinate.'));
-  $('ad-mem').disabled=false};
-let modes=[],M={};
-$('ad-mem').onclick=()=>{const cls=[...$('ad-cls').querySelectorAll('input:checked')].map(i=>i.value);if(!cls.length){tr('Tick at least one kind of question.');return}
-  x0=BigInt(Math.trunc(+$('ad-x0').value||0));modes=[...new Set(cls.map(c=>Q.find(q=>q[0]===c)[2]))];M={tel:new Map(),first:null,uu:A.al*x0+A.be,P:1n,H:0n,pad:[]};log=[];
-  tr(`<b>Memory chosen</b> for your questions: ${modes.map(m=>MODE[m]).join(', ')}. Everything else is not stored.`);$('ad-feed').disabled=false;$('ad-ask').disabled=true};
-$('ad-feed').onclick=()=>{const ops=$('ad-ops').value.split(/[,\s]+/).filter(Boolean).map(v=>BigInt(Math.trunc(+v)));if(!ops.length)return;
-  for(const b of ops){log.push(b);const v=A.al*b+A.be;
-    if(modes.includes('tellingen'))M.tel.set(b.toString(),(M.tel.get(b.toString())||0)+1);
-    if(modes.includes('eerste')&&M.first===null)M.first=b;
-    if(modes.includes('toestand'))M.uu=M.uu*v+A.c;
-    if(modes.includes('transformatie')){M.P=M.P*v;M.H=v*M.H+1n}
-    if(modes.includes('pad'))M.pad.push(b)}
-  let bits=0;if(modes.includes('tellingen'))for(const[k,c]of M.tel)bits+=bl(BigInt(k))+bl(BigInt(c));if(modes.includes('eerste'))bits+=bl(M.first??0n);if(modes.includes('toestand'))bits+=bl(M.uu);if(modes.includes('transformatie'))bits+=bl(M.P)+bl(M.H);if(modes.includes('pad'))M.pad.forEach(b=>bits+=bl(b)+1);
-  tr(`<b>Read ${ops.length} numbers</b> and kept only ${bits} bits`+(modes.includes('transformatie')?` (P = ${M.P}, H = ${M.H}`+(M.P===0n?'; P = 0 means a reset: the start no longer matters':'')+')':'')+'.');$('ad-ask').disabled=false};
-const xv=u=>(u-A.be)/A.al;
-function truth(q,arg){const L=log;if(q==='sum')return L.reduce((s,b)=>s+b,0n);if(q==='count')return BigInt(L.filter(b=>b===arg).length);if(q==='first')return L[0];if(q==='kth')return L[Number(arg)-1];let x=q==='now'?x0:arg;for(const b of L)x=A.f(x,b);return x}
-$('ad-ask').onclick=()=>{const q=$('ad-q').value,arg=BigInt(Math.trunc(+$('ad-arg').value||0)),need=Q.find(z=>z[0]===q)[2];
-  const src=modes.includes(need)?need:DERIV[need].find(m=>modes.includes(m));let ans=null,how='';
-  if(!src){tr(`<b>Question:</b> ${Q.find(z=>z[0]===q)[1].replace(/ \(give.*\)/,'')}. It needs ${MODE[need]}${DERIV[need].length?' or '+DERIV[need].map(m=>MODE[m]).join(' or '):''}, and that was not kept. <b>It refuses</b>.`);
-    $('ad-out').innerHTML=`<div class="ad-ans no"><b>No answer.</b> This needs ${MODE[need]}, which it chose not to keep for the questions you announced. Refusing is the correct outcome, not a failure.</div>`;return}
-  if(q==='kth'&&(arg<1n||arg>BigInt(log.length))){$('ad-out').innerHTML=`<div class="ad-ans no"><b>No answer.</b> There is no number ${arg} in a stream of ${log.length}.</div>`;return}
-  if(src==='pad'){ans=truth(q,arg);how='read from the full list'}
-  else if(q==='sum'){ans=[...M.tel].reduce((s,[k,c])=>s+BigInt(k)*BigInt(c),0n);how='sum of number × count'}
-  else if(q==='count'){ans=BigInt(M.tel.get(arg.toString())||0);how='read from the counts'}
-  else if(q==='first'){ans=M.first;how='read from the first-number register'}
-  else if(q==='now'&&src==='toestand'){ans=xv(M.uu);how=`running state u = ${M.uu}, value x = (u − β) / α`}
-  else{const x=q==='now'?x0:arg;const u0=A.al*x+A.be;ans=xv(M.P*u0+A.c*M.H);how=`u = P·u₀ + c·H = ${M.P}·${u0} ${A.c<0n?'− '+(-A.c):'+ '+A.c}·${M.H}`+(src!==need?' (derived from (P, H))':'')}
-  tr(`<b>Question:</b> ${Q.find(z=>z[0]===q)[1].replace(/ \(give.*\)/,'')}${['count','other','kth'].includes(q)?' ('+arg+')':''}. Answer <b>${ans}</b>, ${how}.`);
-  let cert;const isVal=q==='now'||q==='other';
-  if(isVal&&A.layer!==null){let t=`(${q==='now'?x0:arg} : Int)`;for(const b of log)t=`(T 0 1 0 0 ${t} (${b}) (${A.layer}))`;cert=`import R52\nopen LAB52\n-- the answer as a Lean theorem about the real stream\ntheorem antwoord : ${t} = (${ans}) := by decide`}
-  else cert=`claim: ${q}${['count','other','kth'].includes(q)?'('+arg+')':''} = ${ans}\nlaw: ${LAWS[+$('ad-law').value][0].replace(/^.*?: /,'')}\nstream (audit log): ${log.join(', ')}\nstart: ${x0}`;
-  $('ad-out').innerHTML=`<div class="ad-ans ok"><b>Answer: ${ans}</b><div class="note" style="margin:4px 0 0">How: ${how}.</div><pre class="ad-cert" id="ad-c">${cert}</pre><div class="ad-row"><button type="button" class="gh" id="ad-chk">Check it independently</button><button type="button" class="gh" id="ad-forge">Try a forged answer</button></div><div class="ad-chk" id="ad-res" aria-live="polite"></div>`+(isVal&&A.layer!==null?'<p class="note" style="margin:6px 0 0">This is the exact form the Lean kernel accepted in the research runs. It is not run by Lean on this page.</p>':'')+`</div>`;
-  const check=v=>{const t=truth(q,arg);return t===v};
-  $('ad-chk').onclick=()=>{$('ad-res').innerHTML=check(ans)?`✓ Accepted. A separate checker replayed the logged stream with the hidden law itself and got ${truth(q,arg)}.`:'✗ Rejected.'};
-  $('ad-forge').onclick=()=>{const f=ans+1n;$('ad-res').innerHTML=check(f)?'✓ accepted':`✗ Forged answer ${f} rejected: replaying the stream gives ${truth(q,arg)}.`}};
-}
-</script>
-</div>
-
 <style>
 /* VOICE occasion inside a work site: the programme page of a research lab, confident and exact
    IDEA a certified computation: the page behaves like a proof plate where every step is drawn and its bound is printed
