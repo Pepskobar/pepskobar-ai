@@ -327,7 +327,7 @@ h3{font-size:clamp(18px,1.6vw,22px)}
         <li data-i="2"><b>The filter</b><span>The V and its mirror image light up: only the relevant structure becomes active.</span></li>
         <li data-i="3"><b>The reach</b><span>The orbit around the sphere stays whole: the full network remains available, including what is not needed right now.</span></li>
       </ol>
-      <div class="cta"><a class="btn pri" href="#home-explainer">Watch L(AB) in 90 seconds</a><a class="btn" href="#results">See the results</a><a class="btn" href="#solutions">The AI programme</a><a class="btn" href="#algebra">Learn L(AB) step by step</a></div>
+      <div class="cta"><a class="btn pri" href="#algebra-explainer">Watch L(AB) in 90 seconds</a><a class="btn" href="#results">See the results</a><a class="btn" href="#solutions">The AI programme</a><a class="btn" href="#algebra">Learn L(AB) step by step</a></div>
     </div>
   </div>
 </header>
@@ -353,33 +353,6 @@ h3{font-size:clamp(18px,1.6vw,22px)}
       </div>
     </div>
   </div>
-</div>
-<div class="band alt" id="home-rules">
-<style>
-.hr-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);align-items:center}
-.hr-lay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.hr-lay div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}
-.hr-lay div.s{border-color:color-mix(in srgb,var(--s) 55%,transparent)}
-.hr-lay b{display:block;font:600 14px Lexend;margin-bottom:4px}.hr-lay code{font:600 16px "JetBrains Mono";white-space:nowrap}
-.hr-t td,.hr-t th{padding:9px 10px}.hr-t td:first-child,.hr-t td:last-child{font-weight:700}
-@media(max-width:860px){.hr-grid{grid-template-columns:minmax(0,1fr)}}
-</style>
-  <div class="wrap"><div class="hr-grid">
-    <div>
-      <span class="kicker">The transition laws</span>
-      <h2 style="margin:6px 0 8px">Two ways to multiply, one rule to switch</h2>
-      <p class="note" style="margin:0">Both operations were already known. What is new in L(AB) is when it switches: the value is computed in the current layer, and the guard checks the two numbers you started with.</p>
-      <div class="hr-lay"><div><b style="color:var(--acc)">Layer C</b><code>x × b = xb</code></div><div class="s"><b style="color:var(--s)">Layer S</b><code>x ⊗ b = xb + x + b</code></div></div>
-    </div>
-    <div class="panel">
-      <table class="hr-t"><thead><tr><th>Active layer</th><th>Condition</th><th>Next layer</th></tr></thead><tbody>
-      <tr><td style="color:var(--acc)">C</td><td>x = 0 or b = 0</td><td style="color:var(--s)">S</td></tr>
-      <tr><td style="color:var(--acc)">C</td><td>otherwise</td><td style="color:var(--acc)">C</td></tr>
-      <tr><td style="color:var(--s)">S</td><td>x = 1 or b = 1</td><td style="color:var(--acc)">C</td></tr>
-      <tr><td style="color:var(--s)">S</td><td>otherwise</td><td style="color:var(--s)">S</td></tr></tbody></table>
-      <p class="note" style="margin:10px 0 0">Step by step with examples: <a href="#algebra-4">Learn L(AB)</a>.</p>
-    </div>
-  </div></div>
 </div>
 <div class="band" id="home-progress">
 <style>
@@ -430,16 +403,56 @@ h3{font-size:clamp(18px,1.6vw,22px)}
   </div>
 </div>
   <div class="wrap" id="home-papers" style="margin-top:28px">
-    <h3 style="width:100%;margin:0 0 12px;font:600 20px Lexend">Papers</h3>
-    <div class="grid3" style="width:100%">
-      <a class="card" href="https://zenodo.org/records/24979973" target="_blank" rel="noopener"><span class="k" style="color:var(--acc)">Published · Zenodo · 2026</span><b style="display:block;font:600 16px Lexend;margin-bottom:6px">Growth, capacity and ambiguity in a guarded switching arithmetic</b><p>Three exact theorems about how rich L(AB) is. DOI 10.5281/zenodo.24979973.</p></a>
+    <style>
+    .hp-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;width:100%;align-items:start}
+    .hp-papers{display:grid;gap:10px}.hp-papers .card{padding:14px 16px}
+    .hr-lay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 12px}
+    .hr-lay div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+    .hr-lay div.s{border-color:color-mix(in srgb,var(--s) 55%,transparent)}
+    .hr-lay b{display:block;font:600 13.5px Lexend;margin-bottom:3px}.hr-lay code{font:600 15px "JetBrains Mono";white-space:nowrap}
+    .hr-t td,.hr-t th{padding:7px 10px}.hr-t td:first-child,.hr-t td:last-child{font-weight:700}
+    @media(max-width:900px){.hp-grid{grid-template-columns:minmax(0,1fr)}}
+    </style>
+    <div class="hp-grid">
+      <div><h3 style="margin:0 0 12px;font:600 20px Lexend">Papers</h3><div class="hp-papers"><a class="card" href="https://zenodo.org/records/24979973" target="_blank" rel="noopener"><span class="k" style="color:var(--acc)">Published · Zenodo · 2026</span><b style="display:block;font:600 16px Lexend;margin-bottom:6px">Growth, capacity and ambiguity in a guarded switching arithmetic</b><p>Three exact theorems about how rich L(AB) is. DOI 10.5281/zenodo.24979973.</p></a>
       <a class="card" href="#publications"><span class="k" style="color:var(--mute)">Preprint · not yet public</span><b style="display:block;font:600 16px Lexend;margin-bottom:6px">LAB v1.5: structural laws</b><p>Same value two futures, the probe, the reset word and which states can be reached.</p></a>
-      <a class="card" href="#programs"><span class="k" style="color:var(--s)">In preparation</span><b style="display:block;font:600 16px Lexend;margin-bottom:6px">The next paper</b><p>The integrated foundation, from hidden states to transparent reasoning. Results appear here once it is out.</p></a>
+      <a class="card" href="#programs"><span class="k" style="color:var(--s)">In preparation</span><b style="display:block;font:600 16px Lexend;margin-bottom:6px">The next paper</b><p>The integrated foundation, from hidden states to transparent reasoning. Results appear here once it is out.</p></a></div></div>
+      <div class="panel"><span class="kicker">What the papers are about · in short</span>
+        <h3 style="margin:6px 0 4px;font:600 20px Lexend">Two ways to multiply, one rule to switch</h3>
+        <div class="hr-lay"><div><b style="color:var(--acc)">Layer C</b><code>x × b = xb</code></div><div class="s"><b style="color:var(--s)">Layer S</b><code>x ⊗ b = xb + x + b</code></div></div>
+        <table class="hr-t"><thead><tr><th>Active layer</th><th>Condition</th><th>Next layer</th></tr></thead><tbody>
+        <tr><td style="color:var(--acc)">C</td><td>x = 0 or b = 0</td><td style="color:var(--s)">S</td></tr>
+        <tr><td style="color:var(--acc)">C</td><td>otherwise</td><td style="color:var(--acc)">C</td></tr>
+        <tr><td style="color:var(--s)">S</td><td>x = 1 or b = 1</td><td style="color:var(--acc)">C</td></tr>
+        <tr><td style="color:var(--s)">S</td><td>otherwise</td><td style="color:var(--s)">S</td></tr></tbody></table>
+        <p class="note" style="margin:10px 0 0">Both operations were already known; what is new is when L(AB) switches. The value is computed in the current layer, the guard checks the two numbers you started with. <a href="#algebra-explainer">Watch the explainer</a> or <a href="#algebra">learn it step by step</a>.</p>
+      </div>
     </div>
   </div>
 </div>
 
-<div class="band xp-band" id="home-explainer">
+<div class="band alt">
+  <div class="wrap grid3">
+    <div class="panel"><span class="tag t-k">Kernel-checked</span><h3 style="margin-top:10px">1,131 Lean-verified statements</h3><p class="note">All 1,131 kernel-checked in fresh runs between 8 and 11 December 2026, 998 of them again on 11 December. No sorry anywhere.</p><a href="#proofs">Go to the proof register</a></div>
+    <div class="panel"><span class="tag t-p">Learn</span><h3 style="margin-top:10px">L(AB) in 90 seconds</h3><p class="note">The animated explainer, then the basics step by step, with something to try at every step.</p><a href="#algebra-explainer">Go to Learn L(AB)</a></div>
+    <div class="panel"><span class="tag t-o">Measured honestly</span><h3 style="margin-top:10px">5 wins, 3 losses, 0 of 4 outside</h3><p class="note">Against existing methods on our own tasks: 5 wins and 3 losses. On outside data no advantage over the best existing method yet. Every caveat is listed.</p><a href="#benchmarks">Go to the benchmarks</a></div>
+  </div>
+</div>
+</section>
+
+<section class="page" data-page="algebra" data-group="learn" id="pg-algebra">
+<header class="band fieldband">
+  <div class="wrap">
+    <span class="kicker">Level 1 · the basics · no background needed</span>
+    <h2>The algebra of L(AB), step by step</h2>
+    <p class="lead">Start with the 90-second animated explainer below, or skip to the steps. If you can multiply, you can follow this page. It has three levels: <b>the basics</b> (short steps with an example and something to try), <b>the formal version</b>, and <b>the research</b>. Stop wherever you like.</p>
+    <ol class="aidx">
+      <li><a href="#algebra-1">Multiplication</a></li><li><a href="#algebra-2">The shifted operation</a></li><li><a href="#algebra-3">The hidden layer</a></li><li><a href="#algebra-4">Switching on 0 and 1</a></li><li><a href="#algebra-5">Same value, two futures</a></li><li><a href="#algebra-two">The Problem of Two</a></li><li><a href="#algebra-6">The probe</a></li><li><a href="#algebra-7">The reset</a></li><li><a href="#algebra-8">The bigger laws</a></li>
+    </ol>
+  </div>
+</header>
+
+<div class="band xp-band" id="algebra-explainer">
 <style>
 .xp-band{background:var(--bg2)}
 .xp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:18px}
@@ -463,7 +476,7 @@ h3{font-size:clamp(18px,1.6vw,22px)}
 @media(max-width:600px){.xp-bar{gap:6px;padding:10px}.xp-bar button{width:40px;height:40px}}
 </style>
 <div class="wrap">
-  <div class="xp-head"><h2>L(AB) in two short parts</h2><p class="note" style="margin:0;max-width:46ch">About a minute and a half. Part 1 is the arithmetic, part 2 is what it makes possible. The properties of numbers have <a href="#numbers-explainer">their own explainer</a>. It plays by itself; tap a part or a segment to jump.</p></div>
+  <div class="xp-head"><h2>L(AB) in two short parts</h2><p class="note" style="margin:0;max-width:46ch">About a minute and a half. Part 1 is the arithmetic, part 2 is what it makes possible. The properties of numbers have <a href="#numbers-explainer">their own explainer</a> further down. It plays by itself; tap a part or a segment to jump.</p></div>
   <div class="xp-parts" id="xp-parts"><button type="button" data-p="0" aria-pressed="true"><b>Part 1</b> The arithmetic</button><button type="button" data-p="1" aria-pressed="false"><b>Part 2</b> What it can do</button></div>
   <div class="xp" role="region" aria-label="Animated explainer of L(AB)">
     <svg id="xp-svg" viewBox="0 0 1600 900" role="img" aria-live="polite"></svg>
@@ -538,27 +551,6 @@ const xqRun=()=>XP('xq',ALL.filter(s=>s.p===1).map(s=>({...s,p:0})));if(document
 }
 </script>
 </div>
-
-<div class="band alt">
-  <div class="wrap grid3">
-    <div class="panel"><span class="tag t-k">Kernel-checked</span><h3 style="margin-top:10px">1,131 Lean-verified statements</h3><p class="note">All 1,131 kernel-checked in fresh runs between 8 and 11 December 2026, 998 of them again on 11 December. No sorry anywhere.</p><a href="#proofs">Go to the proof register</a></div>
-    <div class="panel"><span class="tag t-p">Published</span><h3 style="margin-top:10px">Growth, capacity, ambiguity</h3><p class="note">Three exact theorems about the richness of the system, on Zenodo with a DOI.</p><a href="#publications">Go to the publication</a></div>
-    <div class="panel"><span class="tag t-o">Measured honestly</span><h3 style="margin-top:10px">5 wins, 3 losses, 0 of 4 outside</h3><p class="note">Against existing methods on our own tasks: 5 wins and 3 losses. On outside data no advantage over the best existing method yet. Every caveat is listed.</p><a href="#benchmarks">Go to the benchmarks</a></div>
-  </div>
-</div>
-</section>
-
-<section class="page" data-page="algebra" data-group="learn" id="pg-algebra">
-<header class="band fieldband">
-  <div class="wrap">
-    <span class="kicker">Level 1 · the basics · no background needed</span>
-    <h2>The algebra of L(AB), step by step</h2>
-    <p class="lead"><a href="#home-explainer">Watch the 90-second animated explainer first</a>, or read on. If you can multiply, you can follow this page. It has three levels: <b>the basics</b> (short steps with an example and something to try), <b>the formal version</b>, and <b>the research</b>. Stop wherever you like.</p>
-    <ol class="aidx">
-      <li><a href="#algebra-1">Multiplication</a></li><li><a href="#algebra-2">The shifted operation</a></li><li><a href="#algebra-3">The hidden layer</a></li><li><a href="#algebra-4">Switching on 0 and 1</a></li><li><a href="#algebra-5">Same value, two futures</a></li><li><a href="#algebra-two">The Problem of Two</a></li><li><a href="#algebra-6">The probe</a></li><li><a href="#algebra-7">The reset</a></li><li><a href="#algebra-8">The bigger laws</a></li>
-    </ol>
-  </div>
-</header>
 
 <div class="band astep" id="algebra-1"><div class="wrap two">
   <div>
