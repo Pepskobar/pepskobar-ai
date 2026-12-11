@@ -386,14 +386,13 @@ h3{font-size:clamp(18px,1.6vw,22px)}
       <li><strong>Structure laws</strong><span>What a state remembers: normal form, one-bit control, selective information, order decoder</span></li>
       <li><strong>Control and certificates</strong><span>Self-steering, the edge of universality, stop certificates, proof-carrying answers</span></li>
       <li><strong>Every Lean statement re-checked</strong><span>All 1,131 passed the kernel again from source, 8 to 11 December</span></li>
+      <li><strong>Paper II, version 2.0</strong><span>State law, layer defect and a divisor normal form; 108 kernel-checked theorems, 0 sorry</span></li>
       <li><strong>Structural learning</strong><span>Facts learned without changing weights; multi-step answers by composition</span></li>
     </ul></div>
     <div class="pg-col now" style="--k:var(--s)"><h3>In progress <b>now</b></h3><ul>
       <li><strong>Question compiler</strong><span>Prototype runs; it now decodes 10²⁴ histories in 0.08 s per question</span></li>
-      <li><strong>Foundation, dynamic layers and defect theory</strong><span>Running now; results go into the next paper first</span></li>
+      <li><strong>Paper II on Zenodo</strong><span>Version 2.0 is finished; the upload is the next step</span></li>
       <li><strong>Transparent L(AB) AI</strong><span>A prototype answers on its own domain and shows the laws it used</span></li>
-      <li><strong>Paper update</strong><span>All proven discoveries, including results held back from this site</span></li>
-      
     </ul></div>
     <div class="pg-col next" style="--k:var(--mute)"><h3>Next <b>planned</b></h3><ul>
       <li><strong>Native language layer</strong><span>Trained from zero on the same algebra; hands the compiler a structured question</span></li>
@@ -416,7 +415,7 @@ h3{font-size:clamp(18px,1.6vw,22px)}
     <div class="hp-grid">
       <div><h3 style="margin:0 0 12px;font:600 20px Lexend">Papers</h3><div class="hp-papers"><a class="card" href="https://zenodo.org/records/24979973" target="_blank" rel="noopener"><span class="k" style="color:var(--acc)">Published · Zenodo · 2026</span><b style="display:block;font:600 16px Lexend;margin-bottom:6px">Growth, capacity and ambiguity in a guarded switching arithmetic</b><p>Three exact theorems about how rich L(AB) is. DOI 10.5281/zenodo.24979973.</p></a>
       <a class="card" href="#publications"><span class="k" style="color:var(--mute)">Preprint · not yet public</span><b style="display:block;font:600 16px Lexend;margin-bottom:6px">LAB v1.5: structural laws</b><p>Same value two futures, the probe, the reset word and which states can be reached.</p></a>
-      <a class="card" href="#programs"><span class="k" style="color:var(--s)">In preparation</span><b style="display:block;font:600 16px Lexend;margin-bottom:6px">The next paper</b><p>The integrated foundation, from hidden states to transparent reasoning. Results appear here once it is out.</p></a></div></div>
+      <a class="card" href="#publications-two" style="border-color:color-mix(in srgb,var(--s) 55%,transparent)"><span class="k" style="color:var(--s)">New · preprint v2.0 · Zenodo upload pending</span><b style="display:block;font:600 16px Lexend;margin-bottom:6px">L(AB) II: state law, layer defect and a divisor normal form</b><p>Any path of any length behaves like one simple formula, except at exactly five starting states. 108 theorems, kernel-checked in Lean.</p></a></div></div>
       <div class="panel"><span class="kicker">What the papers are about · in short</span>
         <h3 style="margin:6px 0 4px;font:600 20px Lexend">Two ways to multiply, one rule to switch</h3>
         <div class="hr-lay"><div><b style="color:var(--acc)">Layer C</b><code>x × b = xb</code></div><div class="s"><b style="color:var(--s)">Layer S</b><code>x ⊗ b = xb + x + b</code></div></div>
@@ -426,6 +425,7 @@ h3{font-size:clamp(18px,1.6vw,22px)}
         <tr><td style="color:var(--s)">S</td><td>x = 1 or b = 1</td><td style="color:var(--acc)">C</td></tr>
         <tr><td style="color:var(--s)">S</td><td>otherwise</td><td style="color:var(--s)">S</td></tr></tbody></table>
         <p class="note" style="margin:10px 0 0">Both operations were already known; what is new is when L(AB) switches. The value is computed in the current layer, the guard checks the two numbers you started with. <a href="#algebra-explainer">Watch the explainer</a> or <a href="#algebra">learn it step by step</a>.</p>
+        <p class="note" style="margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line)"><b style="color:var(--ink)">New in paper II.</b> Switching on the value sounds unpredictable, but it is not: whatever numbers you feed it, the run is one fixed formula per starting layer, except for exactly five starting states, and they can all be listed. <a href="#numbers-five">Try it</a>.</p>
       </div>
     </div>
   </div>
@@ -839,6 +839,77 @@ if(!RA.length){v.innerHTML=`<b>Both read ${n}.</b> A value-only system would sto
 v.innerHTML=A[0]===B[0]&&A[1]===B[1]?`<b>They have merged.</b> Operand ${b} gave the same state (${A[0]}, ${A[1]}) on both sides, and the difference is gone for good. Operand 1 and then 0 does this to every state: everything ends in (0, S) (Lean: <code>reset_word</code>). The bit can be read, but it can also be erased.`:A[0]===B[0]?`<b>Same value ${A[0]}, still different layers.</b> The difference is hidden again; the next operand will show it.`:`<b>Same start value, same operands, different results: ${A[0]} and ${B[0]}.</b> The value alone was not enough to predict this; the layer was.`}
 sel.onchange=reset;document.getElementById('tw-reset').onclick=reset;reset();
 }
+</script>
+</div>
+<div class="band" id="numbers-five">
+<style>
+#numbers-five h2{font:700 clamp(28px,3.4vw,44px)/1.06 Lexend;letter-spacing:-.02em;margin:6px 0 10px}
+.fv-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start;margin-top:18px}
+.fv-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
+.fv-in input{width:100%;max-width:280px;font:600 17px "JetBrains Mono"}
+.fv-in button,.fv-pre button{font:600 14px Lexend;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.fv-pre{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.fv-map{font:600 16px "JetBrains Mono";padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);margin:6px 0}
+.fv-map.c{border-color:color-mix(in srgb,var(--acc) 55%,transparent)}.fv-map.s{border-color:color-mix(in srgb,var(--s) 55%,transparent)}
+.fv-cells{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;margin:6px 0 14px}
+.fv-cells div{text-align:center;font:600 13px "JetBrains Mono";padding:7px 0;border-radius:8px;border:1px solid var(--line);color:var(--mute)}
+.fv-cells div.ex{border-color:transparent;color:var(--ink)}
+.fv-cells div.ex.hit{background:color-mix(in srgb,var(--s) 70%,transparent);color:#fff}
+.fv-cells div.ex.calm{background:color-mix(in srgb,var(--s) 18%,transparent)}
+.fv-cells.c div.ex.hit{background:color-mix(in srgb,var(--acc) 70%,transparent)}
+.fv-cells.c div.ex.calm{background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.fv-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
+.fv-key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:900px){.fv-grid{grid-template-columns:minmax(0,1fr)}.fv-cells div{font-size:11px;padding:6px 0}}
+</style>
+<div class="wrap">
+  <span class="kicker">Level 3 · new research result · paper II</span>
+  <h2>Only five starting states ever surprise you</h2>
+  <p class="lead" style="max-width:72ch">The switch looks at the value, so you might expect long runs to become chaotic. They do not. Pick any list of numbers to feed in. For almost every start, the whole run is one formula <b>a·x + β</b> per starting layer. Only five starting states can ever behave differently: 0 in layer C, and −3, −2, 0, 1 in layer S.</p>
+  <div class="fv-grid">
+    <div class="panel">
+      <b>1. Choose the numbers to feed in</b>
+      <div class="fv-in"><input id="fv-w" value="-2, -3, -2, -3" aria-label="numbers to feed in"><button id="fv-go">Run</button></div>
+      <div class="fv-pre"><button data-w="-2,-3,-2,-3">the sharp path</button><button data-w="5,7,3">5, 7, 3</button><button data-w="2,-1,4">2, −1, 4</button><button data-w="random">random</button></div>
+      <b>2. The formula for almost every start</b>
+      <div class="fv-map c" id="fv-mc"></div>
+      <div class="fv-map s" id="fv-ms"></div>
+      <p class="note" id="fv-sum" aria-live="polite"></p>
+    </div>
+    <div class="panel">
+      <b>3. Every start from −6 to 6, checked by really running it</b>
+      <p class="note" style="margin:4px 0 8px">Grey: the real run gives exactly what the formula says. Coloured: one of the five exceptional starts. Dark colour means this path made it leave the formula.</p>
+      <div style="font:600 14px Lexend;color:var(--acc)">Start in layer C</div><div class="fv-cells c" id="fv-cc"></div>
+      <div style="font:600 14px Lexend;color:var(--s)">Start in layer S</div><div class="fv-cells" id="fv-cs"></div>
+      <div class="fv-key"><span><i style="background:var(--line)"></i>follows the formula</span><span><i style="background:color-mix(in srgb,var(--s) 70%,transparent)"></i>exceptional, left the formula</span><span><i style="background:color-mix(in srgb,var(--s) 18%,transparent)"></i>exceptional, but not triggered by this path</span></div>
+      <p class="note" id="fv-far" style="margin-top:10px"></p>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:16px"><span class="tag t-k">Kernel-checked in Lean</span>
+    <p class="note" style="margin:8px 0 0;max-width:90ch">Normal form and sharpness: <code>LAB95.normaalvorm_C</code>, <code>normaalvorm_S</code>, <code>scherpte_uitzonderingen</code>, <code>LAB103.LAB_pad_activeert_alle_vijf</code>. The path −2, −3, −2, −3 makes all five leave the formula at once, and among the related systems x·b + ℓ(x+b) + r(r−1) L(AB) is the only one where a single path can do that (<code>LAB103.LAB_uniek</code>). The page above only runs the rules in your browser. It illustrates the theorem; it does not prove it. <a href="#publications-two">Read about paper II</a>.</p></div>
+</div>
+<script>
+(()=>{const $=id=>document.getElementById(id);
+const step=(x,l,b)=>{const nx=x*b+l*(x+b);const nl=l===0n?((x===0n||b===0n)?1n:0n):((x===1n||b===1n)?0n:1n);return [nx,nl]};
+const run=(x,l,w)=>{for(const b of w)[x,l]=step(x,l,b);return [x,l]};
+const EX={C:[0n],S:[-3n,-2n,0n,1n]};
+const fmt=(a,b)=>{let t=a===0n?'':(a===1n?'x':(a===-1n?'−x':String(a).replace('-','−')+'·x'));if(t==='')return String(b).replace('-','−');return b===0n?t:t+(b<0n?' − '+String(-b):' + '+b)};
+function go(){let txt=$('fv-w').value;const w=txt.split(/[\s,;]+/).filter(Boolean).map(t=>t.replace('−','-')).filter(t=>/^-?\d{1,6}$/.test(t)).map(t=>BigInt(t)).slice(0,12);
+ if(!w.length){$('fv-sum').textContent='Type one or more whole numbers.';return}
+ $('fv-w').value=w.map(String).join(', ');let hits=0;
+ for(const [L,lv,el,mel] of [['C',0n,'fv-cc','fv-mc'],['S',1n,'fv-cs','fv-ms']]){
+  const X0=100003n,[y0,l0]=run(X0,lv,w),[y1]=run(X0+1n,lv,w),a=y1-y0,beta=y0-a*X0;
+  $(mel).innerHTML=`start (x, ${L}) → (${fmt(a,beta)}, ${l0===0n?'C':'S'})`;
+  let h='';for(let x=-6n;x<=6n;x++){const [y,l]=run(x,lv,w);const ok=y===a*x+beta&&l===l0;const ex=EX[L].includes(x);if(!ok)hits++;
+   h+=`<div class="${ex?'ex '+(ok?'calm':'hit'):''}" title="(${x}, ${L}) ends at (${y}, ${l===0n?'C':'S'})">${String(x).replace('-','−')}</div>`;
+   if(!ok&&!ex)console.error('outside the five',x,L)}
+  $(el).innerHTML=h}
+ $('fv-sum').innerHTML=`<b>${hits} of the 5</b> exceptional starts leave the formula on this path. Every other start follows it.`;
+ let bad=0;for(let i=0;i<400;i++){const x=BigInt(Math.floor(Math.random()*2e6)-1e6);for(const [L,lv] of [['C',0n],['S',1n]]){if(EX[L].includes(x))continue;const X0=100003n,[y0,l0]=run(X0,lv,w),[y1]=run(X0+1n,lv,w),a=y1-y0,beta=y0-a*X0;const [y,l]=run(x,lv,w);if(y!==a*x+beta||l!==l0)bad++}}
+ $('fv-far').textContent=`Also tried 800 random starts between −1,000,000 and 1,000,000 on this path: ${bad} left the formula.`}
+$('fv-go').onclick=go;$('fv-w').onkeydown=e=>{if(e.key==='Enter')go()};
+document.querySelectorAll('#numbers-five .fv-pre button').forEach(b=>b.onclick=()=>{$('fv-w').value=b.dataset.w==='random'?Array.from({length:3+Math.floor(Math.random()*4)},()=>Math.floor(Math.random()*13)-6).join(', '):b.dataset.w;go()});
+go()})();
 </script>
 </div>
 <div class="band astep alt" id="algebra-8"><div class="wrap">
@@ -1356,6 +1427,7 @@ x⊗b = x + b + xb = (x+1)(b+1) − 1</pre>
       <b>Not counted:</b> one native-model file, LabText, does not compile; it was never part of this count.</span></div>
       <p class="note" style="max-width:80ch;margin-top:12px">How duplicates were removed: by Lean name, plus a statement-level comparison for the Riemann line. Four short names (associator, reset_word, one_collision, run_append) appear both in a fresh set and in the register under another module; they are counted separately until compared statement by statement, so the total is between 1,127 and 1,131. All 723 register names were found in a source file and checked by name in the Lean audit.</p>
     </div>
+    <div class="panel" style="margin:14px 0;border-color:color-mix(in srgb,var(--s) 55%,transparent)"><span class="tag t-k">Kernel-checked 11 Dec</span> <b>Paper II, version 2.0:</b> <span class="note">108 theorems in 8 files, Lean 4.19.0 without external libraries, rebuilt from scratch with 0 errors and 0 sorry; axioms only propext, Quot.sound and Classical.choice. Not yet added to the 1,131 above, because part of it overlaps with the December research set. Statement by statement: <a href="#publications-two">paper II</a>.</span></div>
     <div class="stats" id="pstats"></div>
     <div class="ctrl" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
       <div><label for="pq">Search by name or meaning</label><input id="pq" placeholder="for example reset, atom, ambiguity"></div>
@@ -1392,6 +1464,27 @@ x⊗b = x + b + xb = (x+1)(b+1) − 1</pre>
       <div class="cta" style="margin:6px 0 18px"><a class="btn pri" href="https://zenodo.org/records/24979973">Read the paper on Zenodo</a><a class="btn" href="https://doi.org/10.5281/zenodo.24979973">DOI 10.5281/zenodo.24979973</a></div>
       <p class="note">Addendum since publication: for A = {2, 3} the decomposition is unique; see <a href="#numbers-unique">Number theory</a>.</p>
     </div>
+  </div>
+</div>
+<div class="band" id="publications-two">
+  <div class="wrap">
+    <span class="status" style="color:var(--s)">New · preprint version 2.0 · 11 December 2026 · not peer reviewed</span>
+    <h2 style="margin-top:8px">L(AB) II: State Law, Layer Defect, and a Divisor Normal Form for Guarded Two-Layer Arithmetic</h2>
+    <p>Pepeyn Velthuyse, 2026. The paper is finished and builds on the first publication (DOI 10.5281/zenodo.24979973). It has not been uploaded to Zenodo yet; the link appears here once it is.</p>
+    <p style="max-width:80ch">The first paper showed that the value alone does not decide what L(AB) does next. This paper decides it completely. In plain words:</p>
+    <div class="grid2" style="margin-top:14px">
+      <div class="panel"><span class="tag t-k">Kernel-checked</span><h3 style="margin-top:10px">Foundation: the state law and the layer defect</h3><p class="note">Shift the value by its layer, u = x + ℓ, and every step becomes a multiplication followed by a fixed shift: u′ = (b + ℓ)·u − D, with the <b>layer defect</b> D = ℓ(ℓ − 1). For L(AB) both layers have D = 0. The defect alone decides whether a layer is associative and whether order matters, and a law of this type has at most two defect-free layers unless all its layers are defect-free. Parts of this match a known classification of associative polynomial operations; the paper does not claim those parts as new.</p></div>
+      <div class="panel"><span class="tag t-k">Kernel-checked</span><h3 style="margin-top:10px">Main result 1: a sharp normal form with five exceptions</h3><p class="note">Feed L(AB) any list of numbers, of any length. From every start in layer C except 0, and every start in layer S except −3, −2, 0 and 1, the run ends at a·x + β in a fixed layer. Five exceptions, never more, and the path −2, −3, −2, −3 triggers all five at once. <a href="#numbers-five">Try it on Learn</a>.</p></div>
+      <div class="panel"><span class="tag t-k">Kernel-checked</span><h3 style="margin-top:10px">Main result 2: the divisor theorem</h3><p class="note">For the family x·b + ℓ(x + b) + r(r − 1), with layers r and 1 − r, the exceptional starts of layer ℓ are u = 0 when ℓ = 0, and otherwise exactly the divisors of 2ℓ. Every divisor is really needed. The core is a small arithmetic fact: a layer switch lets only u = 1 and u = 2 through.</p></div>
+      <div class="panel"><span class="tag t-k">Kernel-checked</span><h3 style="margin-top:10px">Uniqueness of L(AB)</h3><p class="note">L(AB) has the fewest exceptional starts in its family: five, against at least eight for every other member. It is also the only member in which one single path activates every exceptional start.</p></div>
+      <div class="panel"><span class="tag t-p">Written proof from kernel-checked lemmas</span><h3 style="margin-top:10px">Divisor count against prime factors</h3><p class="note">The full exception set of a layer has 2τ(|2ℓ|) elements (τ counts divisors), but one path can activate at most 2(Ω(|2ℓ|) + 1) + 2 of them (Ω counts prime factors). The lemmas are in Lean; the counting step is a written proof. The counting formula K(r) and two observations are only tested numerically, and are marked so in the paper.</p></div>
+      <div class="panel"><span class="tag t-k">Kernel-checked</span><h3 style="margin-top:10px">The limit</h3><p class="note">A layer with a defect has infinitely many exceptional starts. A finite normal form is therefore a property of defect-free layers, like the two layers of L(AB).</p></div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <div class="stats" style="margin:0 0 12px"><div class="stat"><b>108</b><span>theorems in Lean 4.19.0, no external libraries</span></div><div class="stat"><b>0</b><span>errors, 0 sorry, rebuilt from scratch</span></div><div class="stat"><b>3</b><span>axioms used: propext, Quot.sound, Classical.choice</span></div></div>
+      <p class="note" style="max-width:90ch;margin:0">Every statement in the paper carries one label: <b>kernel-checked</b> (accepted by the Lean kernel), <b>written proof</b>, or <b>numerically tested</b> (a check on a finite range, never presented as a proof). Every Lean name cited in the paper was looked up in the sources automatically, and all were found. A verification dossier with build logs and a per-theorem axiom audit comes with the paper. These 108 theorems are not yet added to the total in the <a href="#proofs">proof register</a>, because some of them overlap with the December research set and have not been deduplicated.</p>
+    </div>
+    <div class="panel" style="margin-top:16px"><h3 style="margin-top:0">What appears to be new, and what is not claimed</h3><p class="note" style="max-width:90ch">To the best of our knowledge, from a limited literature search, these have not appeared before: the sharp normal form with exactly five exceptional states, the divisor theorem with its arithmetic core, the extremality and uniqueness of L(AB), and the split between the divisor count τ and the prime-factor count Ω. This is not a claim of priority. The search has not been confirmed by specialists, the results use only elementary number theory, and equivalent statements may exist in other language. The circle operation and associative polynomial operations are classical. The paper has not been peer reviewed.</p></div>
   </div>
 </div>
 <div class="band alt">
