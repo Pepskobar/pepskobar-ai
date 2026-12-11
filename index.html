@@ -354,6 +354,33 @@ h3{font-size:clamp(18px,1.6vw,22px)}
     </div>
   </div>
 </div>
+<div class="band alt" id="home-rules">
+<style>
+.hr-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);align-items:center}
+.hr-lay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.hr-lay div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}
+.hr-lay div.s{border-color:color-mix(in srgb,var(--s) 55%,transparent)}
+.hr-lay b{display:block;font:600 14px Lexend;margin-bottom:4px}.hr-lay code{font:600 16px "JetBrains Mono";white-space:nowrap}
+.hr-t td,.hr-t th{padding:9px 10px}.hr-t td:first-child,.hr-t td:last-child{font-weight:700}
+@media(max-width:860px){.hr-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <div class="wrap"><div class="hr-grid">
+    <div>
+      <span class="kicker">The transition laws</span>
+      <h2 style="margin:6px 0 8px">Two ways to multiply, one rule to switch</h2>
+      <p class="note" style="margin:0">Both operations were already known. What is new in L(AB) is when it switches: the value is computed in the current layer, and the guard checks the two numbers you started with.</p>
+      <div class="hr-lay"><div><b style="color:var(--acc)">Layer C</b><code>x × b = xb</code></div><div class="s"><b style="color:var(--s)">Layer S</b><code>x ⊗ b = xb + x + b</code></div></div>
+    </div>
+    <div class="panel">
+      <table class="hr-t"><thead><tr><th>Active layer</th><th>Condition</th><th>Next layer</th></tr></thead><tbody>
+      <tr><td style="color:var(--acc)">C</td><td>x = 0 or b = 0</td><td style="color:var(--s)">S</td></tr>
+      <tr><td style="color:var(--acc)">C</td><td>otherwise</td><td style="color:var(--acc)">C</td></tr>
+      <tr><td style="color:var(--s)">S</td><td>x = 1 or b = 1</td><td style="color:var(--acc)">C</td></tr>
+      <tr><td style="color:var(--s)">S</td><td>otherwise</td><td style="color:var(--s)">S</td></tr></tbody></table>
+      <p class="note" style="margin:10px 0 0">Step by step with examples: <a href="#algebra-4">Learn L(AB)</a>.</p>
+    </div>
+  </div></div>
+</div>
 <div class="band" id="home-progress">
 <style>
 .pg-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 30px;margin-bottom:22px}
