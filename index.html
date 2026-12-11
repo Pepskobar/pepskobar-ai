@@ -386,13 +386,12 @@ h3{font-size:clamp(18px,1.6vw,22px)}
       <li><strong>Structure laws</strong><span>What a state remembers: normal form, one-bit control, selective information, order decoder</span></li>
       <li><strong>Control and certificates</strong><span>Self-steering, the edge of universality, stop certificates, proof-carrying answers</span></li>
       <li><strong>Every Lean statement re-checked</strong><span>All 1,131 passed the kernel again from source, 8 to 11 December</span></li>
-      <li><strong>Paper II, version 2.0</strong><span>State law, layer defect and a divisor normal form; 108 kernel-checked theorems, 0 sorry</span></li>
+      <li><strong>Paper II published on Zenodo</strong><span>State law, layer defect and a divisor normal form; 108 kernel-checked theorems, 0 sorry</span></li>
       <li><strong>Structural learning</strong><span>Facts learned without changing weights; multi-step answers by composition</span></li>
     </ul></div>
     <div class="pg-col now" style="--k:var(--s)"><h3>In progress <b>now</b></h3><ul>
       <li><strong>Question compiler</strong><span>Prototype runs; it now decodes 10²⁴ histories in 0.08 s per question</span></li>
-      <li><strong>Paper II on Zenodo</strong><span>Version 2.0 is finished; the upload is the next step</span></li>
-      <li><strong>Transparent L(AB) AI</strong><span>A prototype answers on its own domain and shows the laws it used</span></li>
+            <li><strong>Transparent L(AB) AI</strong><span>A prototype answers on its own domain and shows the laws it used</span></li>
     </ul></div>
     <div class="pg-col next" style="--k:var(--mute)"><h3>Next <b>planned</b></h3><ul>
       <li><strong>Native language layer</strong><span>Trained from zero on the same algebra; hands the compiler a structured question</span></li>
@@ -415,7 +414,7 @@ h3{font-size:clamp(18px,1.6vw,22px)}
     <div class="hp-grid">
       <div><h3 style="margin:0 0 12px;font:600 20px Lexend">Papers</h3><div class="hp-papers"><a class="card" href="https://zenodo.org/records/24979973" target="_blank" rel="noopener"><span class="k" style="color:var(--acc)">Published · Zenodo · 2026</span><b style="display:block;font:600 16px Lexend;margin-bottom:6px">Growth, capacity and ambiguity in a guarded switching arithmetic</b><p>Three exact theorems about how rich L(AB) is. DOI 10.5281/zenodo.24979973.</p></a>
       <a class="card" href="#publications"><span class="k" style="color:var(--mute)">Preprint · not yet public</span><b style="display:block;font:600 16px Lexend;margin-bottom:6px">LAB v1.5: structural laws</b><p>Same value two futures, the probe, the reset word and which states can be reached.</p></a>
-      <a class="card" href="#publications-two" style="border-color:color-mix(in srgb,var(--s) 55%,transparent)"><span class="k" style="color:var(--s)">New · preprint v2.0 · Zenodo upload pending</span><b style="display:block;font:600 16px Lexend;margin-bottom:6px">L(AB) II: state law, layer defect and a divisor normal form</b><p>Any path of any length behaves like one simple formula, except at exactly five starting states. 108 theorems, kernel-checked in Lean.</p></a></div></div>
+      <a class="card" href="https://doi.org/10.5281/zenodo.25105455" target="_blank" rel="noopener" style="border-color:color-mix(in srgb,var(--s) 55%,transparent)"><span class="k" style="color:var(--s)">New · published · Zenodo · v2.0</span><b style="display:block;font:600 16px Lexend;margin-bottom:6px">L(AB) II: state law, layer defect and a divisor normal form</b><p>Any path of any length behaves like one simple formula, except at exactly five starting states. 108 theorems, kernel-checked in Lean. DOI 10.5281/zenodo.25105455.</p></a></div></div>
       <div class="panel"><span class="kicker">What the papers are about · in short</span>
         <h3 style="margin:6px 0 4px;font:600 20px Lexend">Two ways to multiply, one rule to switch</h3>
         <div class="hr-lay"><div><b style="color:var(--acc)">Layer C</b><code>x × b = xb</code></div><div class="s"><b style="color:var(--s)">Layer S</b><code>x ⊗ b = xb + x + b</code></div></div>
@@ -1468,9 +1467,10 @@ x⊗b = x + b + xb = (x+1)(b+1) − 1</pre>
 </div>
 <div class="band" id="publications-two">
   <div class="wrap">
-    <span class="status" style="color:var(--s)">New · preprint version 2.0 · 11 December 2026 · not peer reviewed</span>
+    <span class="status" style="color:var(--s)">New · published on Zenodo · version 2.0 · 11 December 2026 · preprint, not peer reviewed</span>
     <h2 style="margin-top:8px">L(AB) II: State Law, Layer Defect, and a Divisor Normal Form for Guarded Two-Layer Arithmetic</h2>
-    <p>Pepeyn Velthuyse, 2026. The paper is finished and builds on the first publication (DOI 10.5281/zenodo.24979973). It has not been uploaded to Zenodo yet; the link appears here once it is.</p>
+    <p>Pepeyn Velthuyse, 2026. The paper is finished and builds on the first publication (DOI 10.5281/zenodo.24979973). </p>
+    <div class="cta" style="margin:6px 0 18px"><a class="btn pri" href="https://doi.org/10.5281/zenodo.25105455" target="_blank" rel="noopener">Read paper II on Zenodo</a><a class="btn" href="https://doi.org/10.5281/zenodo.25105455" target="_blank" rel="noopener">DOI 10.5281/zenodo.25105455</a></div>
     <p style="max-width:80ch">The first paper showed that the value alone does not decide what L(AB) does next. This paper decides it completely. In plain words:</p>
     <div class="grid2" style="margin-top:14px">
       <div class="panel"><span class="tag t-k">Kernel-checked</span><h3 style="margin-top:10px">Foundation: the state law and the layer defect</h3><p class="note">Shift the value by its layer, u = x + ℓ, and every step becomes a multiplication followed by a fixed shift: u′ = (b + ℓ)·u − D, with the <b>layer defect</b> D = ℓ(ℓ − 1). For L(AB) both layers have D = 0. The defect alone decides whether a layer is associative and whether order matters, and a law of this type has at most two defect-free layers unless all its layers are defect-free. Parts of this match a known classification of associative polynomial operations; the paper does not claim those parts as new.</p></div>
