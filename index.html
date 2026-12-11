@@ -454,7 +454,7 @@ return cap('Two numbers remember a whole run','In layer ℓ the step is x ⊗ b 
 return cap('A run that proves it will stop','Even: halve. Odd: subtract 2. The value itself steers, and it falls at every step.')+g+`<text x="80" y="870" style="font-size:34px" opacity="${f}">So before it starts, the system knows: at most V(x₀) = 22 steps. It took 6.</text>`}},
 {p:1,d:9000,t:'One stored fact answers many questions',f:t=>{const a=ph(t,.05,.2),q=[['Where was Ada born?','paraphrase'],['Who was born in London?','reversed'],['In which country was Ada born?','composed with London → UK']];return cap('One stored fact answers many questions','Learning by structure: the fact is stored once, as a relation. No weights change.')+`<g opacity="${a}"><rect x="420" y="230" width="760" height="120" rx="60" fill="var(--panel)" stroke="${C}" stroke-width="5"/><text text-anchor="middle" x="800" y="305" style="font-size:46px" font-weight="700">Ada — born in → London</text></g>`+q.map((r,i)=>{const e=ph(t,.25+i*.2,.4+i*.2);return`<g opacity="${e}"><line x1="800" y1="350" x2="${300+i*500}" y2="500" stroke="${LN}" stroke-width="4"/><rect x="${80+i*500}" y="500" width="440" height="190" rx="24" fill="var(--panel)" stroke="${LN}" stroke-width="2"/><text x="${110+i*500}" y="570" style="font-size:30px" font-weight="600">${r[0]}</text><text x="${110+i*500}" y="620" class="sub">${r[1]}</text><text x="${110+i*500}" y="668" style="font-size:30px;fill:${C}" font-weight="700">✓ answered</text></g>`}).join('')+`<text x="80" y="800" class="sub" opacity="${ph(t,.85,.95)}">After 10,000 changed facts it still knows 95% of them; weight-editing methods keep 3 to 32%.</text>`}},
 {p:1,d:9000,t:'Every answer can carry its proof',f:t=>{const a=ph(t,.05,.25),b=ph(t,.3,.5),c=ph(t,.55,.72),d=ph(t,.78,.92);const box=(x,y,w,lab,col,o)=>`<g opacity="${o}"><rect x="${x}" y="${y}" width="${w}" height="130" rx="22" fill="var(--panel)" stroke="${col}" stroke-width="4"/><text text-anchor="middle" x="${x+w/2}" y="${y+78}" style="font-size:40px" font-weight="700">${lab}</text></g>`;
-return cap('Every answer can carry its proof','A short certificate comes with the answer. Anyone can check it, without trusting the system.')+box(90,300,500,'answer + certificate',C,a)+`<line x1="590" x2="${590+130*b}" y1="365" y2="365" stroke="${INK}" stroke-width="6" opacity="${b}"/>`+box(720,300,300,'checker',INK,b)+`<text x="1090" y="350" style="font-size:40px;fill:${C}" font-weight="700" opacity="${c}">✓ 600 of 600 real ones</text><text x="1090" y="410" style="font-size:40px;fill:${S}" font-weight="700" opacity="${c}">✗ 2,400 of 2,400 forged</text><g opacity="${d}"><rect x="120" y="560" width="1360" height="170" rx="28" fill="none" stroke="${C}" stroke-width="4"/><text x="170" y="635" style="font-size:46px" font-weight="700">The laws themselves are checked by the Lean kernel</text><text x="170" y="690" class="sub">1,131 statements, every one re-checked from source, 0 uses of sorry</text></g>`}}
+return cap('Every answer can carry its proof','A short certificate comes with the answer. Anyone can check it, without trusting the system.')+box(90,300,500,'answer + certificate',C,a)+`<line x1="590" x2="${590+130*b}" y1="365" y2="365" stroke="${INK}" stroke-width="6" opacity="${b}"/>`+box(720,300,300,'checker',INK,b)+`<g opacity="${c}"><text x="1070" y="340" style="font-size:44px;fill:${C}" font-weight="700">✓ 600 / 600</text><text x="1070" y="382" class="sub">real certificates accepted</text><text x="1070" y="460" style="font-size:44px;fill:${S}" font-weight="700">✗ 2,400 / 2,400</text><text x="1070" y="502" class="sub">forged certificates rejected</text></g><g opacity="${d}"><rect x="120" y="560" width="1360" height="170" rx="28" fill="none" stroke="${C}" stroke-width="4"/><text x="170" y="635" style="font-size:46px" font-weight="700">The laws themselves are checked by the Lean kernel</text><text x="170" y="690" class="sub">1,131 statements, every one re-checked from source, 0 uses of sorry</text></g>`}}
 ];
 seg.innerHTML=SC.map((s,i)=>(i>0&&s.p!==SC[i-1].p?'<span class="gap"></span>':'')+`<button type="button" aria-label="Scene ${i+1}: ${s.t}"><i></i></button>`).join('');
 const bs=[...seg.querySelectorAll('button')];const parts=document.getElementById('xp-parts');parts.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(SC.findIndex(s=>s.p===+b.dataset.p))});let cur=0,t0=performance.now(),paused=false,el=0,vis=true;
@@ -471,6 +471,40 @@ if(RM){paused=true;playB.textContent='▶';draw(1)}else{draw(0);requestAnimation
 </script>
 </div>
 
+<div class="band" id="home-dynamic">
+<style>
+.dyn-head h2{font:700 clamp(28px,3.4vw,44px)/1.06 Lexend;letter-spacing:-.02em;margin:0 0 10px}
+.dyn-lay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.dyn-lay div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.dyn-lay div.s{border-color:color-mix(in srgb,var(--s) 55%,transparent)}
+.dyn-lay b{display:block;font:600 15px Lexend;margin-bottom:6px}
+.dyn-lay code{font:600 clamp(15px,1.5vw,19px) "JetBrains Mono";white-space:nowrap}
+.dyn-t td:first-child,.dyn-t td:last-child{font-weight:600}
+@media(max-width:600px){.dyn-lay{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <div class="wrap">
+    <div class="dyn-head"><p class="kicker">In words</p><h2>Arithmetic with dynamic algebraic states</h2>
+    <p class="lead">L(AB) combines two established arithmetic operations through a specific system of conditional transition laws.</p></div>
+    <div class="grid2">
+      <div class="panel">
+        <div class="dyn-lay"><div><b style="color:var(--acc)">Layer C · classical multiplication</b><code>x × b = xb</code></div><div class="s"><b style="color:var(--s)">Layer S · circle multiplication</b><code>x ⊗ b = xb + x + b</code></div></div>
+        <p class="note">Neither operation is new in itself. The defining feature of L(AB) is the mechanism that governs the transitions between them.</p>
+        <h3 style="margin-top:20px">Why this matters</h3>
+        <p class="note">The same numerical inputs can produce different results and different next algebraic states. In L(AB), arithmetic is therefore not merely an operation on numbers. It is a dynamic system in which numbers help decide which mathematical law becomes active next.</p>
+        <p class="note">The contribution of L(AB) lies in these transition laws and the mathematics that follows from them, not in the individual operations.</p>
+      </div>
+      <div class="panel">
+        <h3>The transition laws</h3>
+        <table class="dyn-t"><thead><tr><th>Active layer</th><th>Condition</th><th>Next layer</th></tr></thead><tbody>
+        <tr><td style="color:var(--acc)">C</td><td>x = 0 or b = 0</td><td style="color:var(--s)">S</td></tr>
+        <tr><td style="color:var(--acc)">C</td><td>otherwise</td><td style="color:var(--acc)">C</td></tr>
+        <tr><td style="color:var(--s)">S</td><td>x = 1 or b = 1</td><td style="color:var(--acc)">C</td></tr>
+        <tr><td style="color:var(--s)">S</td><td>otherwise</td><td style="color:var(--s)">S</td></tr></tbody></table>
+        <p class="note" style="margin-top:14px">The value is computed with the current layer. The condition is checked on the original operands. The state is the pair of both: a value and an active layer.</p>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="band" id="home-foundation">
 <style>
 .fd-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:26px}
@@ -981,7 +1015,7 @@ x∘b = x + b + xb = (x+1)(b+1) − 1</pre>
     </div>
     <ul>
       <li><b>Not found elsewhere</b>The L(AB) arithmetic and its laws: the one-bit register form, the closed form per layer, the decoding laws and the stop certificate for this family.</li>
-      <li><b>Known methods, applied to L(AB)</b>Ranking functions and finite abstractions from termination analysis, mixed-radix decoding, gcd checks and proof-carrying code, null-space editing (AlphaEdit, OWM), rule mining over a knowledge base.</li>
+      <li><b>Known methods, applied to L(AB)</b>Ranking functions and finite abstractions from termination analysis, including loop termination for generalised Collatz maps (Carelli 2026), mixed-radix decoding, gcd checks and proof-carrying code, null-space editing (AlphaEdit, OWM), rule mining over a knowledge base.</li>
       <li><b>Known results, carried over</b>Universality with fractional layers is Conway's FRACTRAN. The question compiler's selection measure is twice the Gini impurity.</li>
       <li><b>Not compared yet</b>Memory-based knowledge editors (WISE, GRACE, MELLO). Until that is measured, the 95% is only a win over weight editing.</li>
     </ul>
@@ -1157,7 +1191,7 @@ x∘b = x + b + xb = (x+1)(b+1) − 1</pre>
 <div class="band alt">
   <div class="wrap grid2">
     <div class="panel"><h3>Earlier work</h3><ul class="clean"><li>LAB v1.5, structural laws (preprint, not yet public): value obstruction, one probe, reset word, reachable states, linear realisations of dimension 4 and 5.</li><li>Research archive, versions 0.5 to 10.32: shared only after release, file by file.</li></ul></div>
-    <div class="panel"><h3>Originality</h3><p class="note">What is known: the circle operation (Jacobson), synchronising words, affine register automata, Bang–Zsigmondy and S-unit equations. What is new: coupling the two layers through guards with a shared operand, and the exact theorems about it. A targeted literature search did not find these earlier; a systematic search of MathSciNet or zbMATH has not been done yet.</p></div>
+    <div class="panel"><h3>Originality</h3><p class="note">What is known: the circle operation (Jacobson), synchronising words, affine register automata, Bang–Zsigmondy and S-unit equations. What is new: coupling the two layers through guards with a shared operand, and the exact theorems about it. A search of the web and arXiv in December 2026 found no earlier description of this coupling; the closest work found is listed on the Update page.</p></div>
   </div>
 </div>
 </section>
@@ -1322,7 +1356,7 @@ x∘b = x + b + xb = (x+1)(b+1) − 1</pre>
       <div class="panel"><h3>What this is not, yet</h3><ul class="clean note">
         <li>It is not a chatbot. There is no public demo until the language layer matches the standard of the mathematics.</li>
         <li>The gain is structural, not raw speed: as plain arithmetic an L(AB) step costs more than multiply-and-add.</li>
-        <li>Novelty against the wider literature has not yet been checked in a systematic search.</li>
+        <li>Prior art was searched on the web and on arXiv in December 2026. No earlier description of L(AB) itself turned up. Close relatives, such as generalised Collatz loop termination (Carelli 2026) and memory-based knowledge editors (WISE, GRACE), are named on the Update page.</li>
       </ul></div>
       <div class="ai-follow"><h3>Follow the research as it happens</h3><p>New proofs and results are posted on X first.</p><a class="xbtn" href="https://x.com/Pepskobar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8zm-1.1 18h1.7L6.3 3.9H4.5z"/></svg>@Pepskobar on X</a></div>
     </div>
