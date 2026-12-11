@@ -505,6 +505,96 @@ if(RM){paused=true;playB.textContent='▶';draw(1)}else{draw(0);requestAnimation
     </div>
   </div>
 </div>
+<div class="band alt" id="home-two">
+<style>
+#home-two .tw-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:22px}
+#home-two h2{font:700 clamp(30px,3.8vw,50px)/1.04 Lexend;letter-spacing:-.02em;margin:0}
+.tw-hist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tw-col{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.tw-col h3{margin:0 0 12px;font:600 17px Lexend}
+.tw-path{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px}
+.tw-st{display:inline-flex;align-items:center;gap:6px;font:600 17px "JetBrains Mono";padding:6px 12px;border-radius:999px;border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);white-space:nowrap}
+.tw-st.S{border-color:var(--s);background:color-mix(in srgb,var(--s) 12%,transparent)}
+.tw-st.end{box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 12%,transparent)}
+.tw-ar{display:inline-flex;flex-direction:column;align-items:center;font:500 12px Inter;color:var(--mute);padding:0 4px;min-width:58px;text-align:center}
+.tw-ar b{font:600 14px "JetBrains Mono";color:var(--ink)}
+.tw-why{list-style:none;padding:0;margin:12px 0 0;font-size:14px;color:var(--mute)}
+.tw-why li{padding:3px 0}.tw-why code{font:600 13px "JetBrains Mono";color:var(--ink)}
+.tw-ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:20px 0 14px}
+.tw-ctl label{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.tw-ctl select{font:600 15px "JetBrains Mono";padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.tw-ops{display:flex;flex-wrap:wrap;gap:6px}
+.tw-ops button,.tw-reset{font:600 15px "JetBrains Mono";min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tw-ops button:hover{border-color:var(--acc)}
+.tw-reset{font:500 14px Inter;padding:0 14px}
+.tw-run{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tw-run .tw-col{min-height:120px}
+.tw-step{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-top:1px dashed var(--line);font-size:14px;color:var(--mute)}
+.tw-step:first-of-type{border-top:0}
+.tw-step code{font:600 14px "JetBrains Mono";color:var(--ink)}
+.tw-verdict{margin-top:14px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-size:15.5px}
+.tw-verdict b{font-family:Lexend}
+.tw-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.tw-three div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14.5px;color:var(--mute)}
+.tw-three b{display:block;font:600 16px Lexend;color:var(--ink);margin-bottom:4px}
+.tw-lean{margin-top:22px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
+.tw-lean pre{margin:0;padding:16px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font:500 13px/1.55 "JetBrains Mono";overflow:auto;white-space:pre}
+.tw-lean ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--mute)}.tw-lean li{margin:5px 0}.tw-lean code{font:600 13px "JetBrains Mono";color:var(--ink)}
+@media(max-width:860px){#home-two .tw-head,.tw-hist,.tw-run,.tw-three,.tw-lean{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <div class="wrap">
+    <div class="tw-head">
+      <div><p class="kicker">Try it · The Problem of Two</p><h2>Same number, different mathematical state</h2></div>
+      <p class="note">The circle operation x ⊗ b = xb + x + b was already known (Jacobson). What L(AB) adds are the guarded transitions C → S and S → C. Because of them, one start state can reach the same value along two paths, and the two copies of that value behave differently from then on.</p>
+    </div>
+    <div class="tw-ctl"><label>Target value n <select id="tw-n"></select></label><span class="note" style="margin:0">Both histories start at <code>(1, C)</code>.</span></div>
+    <div class="tw-hist">
+      <div class="tw-col"><h3>History A</h3><div class="tw-path" id="tw-pa"></div><ul class="tw-why" id="tw-wa"></ul></div>
+      <div class="tw-col"><h3>History B</h3><div class="tw-path" id="tw-pb"></div><ul class="tw-why" id="tw-wb"></ul></div>
+    </div>
+    <div class="tw-ctl"><span style="font-size:14px;color:var(--mute)">Apply the same operand to both:</span><div class="tw-ops" id="tw-ops"></div><button type="button" class="tw-reset" id="tw-reset">Start again</button></div>
+    <div class="tw-run">
+      <div class="tw-col"><h3>A from here</h3><div id="tw-ra"></div></div>
+      <div class="tw-col"><h3>B from here</h3><div id="tw-rb"></div></div>
+    </div>
+    <div class="tw-verdict" id="tw-verdict" aria-live="polite"></div>
+    <div class="tw-three">
+      <div><b>Numerical equality</b>Both states show the same number n.</div>
+      <div><b>Structural equality</b>The full states (n, C) and (n, S) are different: the layer differs.</div>
+      <div><b>Operational equivalence</b>Two histories behave the same under every future operand only if they reach the same full state. Here they do not.</div>
+    </div>
+    <div class="tw-lean">
+      <pre>theorem no_value_only_rule :
+  ¬ ∃ f : ℕ → ℕ → ℕ, ∀ (w : List ℕ) (b : ℕ),
+    f (F (2, C) w) b = F (2, C) (w ++ [b])</pre>
+      <div><h3 style="margin-top:0">What is already proven in Lean</h3><ul>
+        <li><code>no_value_only_rule</code>: no rule that only looks at the value can predict the next value. Both histories read 2, but the same operand 2 then gives 4 and 8.</li>
+        <li><code>two_states_per_value</code> and <code>states_over_value</code>: from a positive start in C, every n ≥ 2 is reached as both (n, C) and (n, S). The exceptions are 0, only reached as (0, S), and 1, only reached as (1, C).</li>
+        <li><code>one_probe_identifies</code>: one extra bit, the layer, is enough. A single operand 1 reveals it: C keeps n, S gives 2n + 1.</li>
+        <li><code>operational_equivalence</code>: two histories have the same future for every operand exactly when they reach the same value and layer.</li>
+      </ul><p class="note" style="margin-top:10px">All kernel-checked, 0 sorry; see <a href="#proofs">Proofs</a>.</p></div>
+    </div>
+  </div>
+<script>
+{
+const st=(x,l,b)=>l==='C'?[x*b,(x===0||b===0)?'S':'C']:[x*b+x+b,(x===1||b===1)?'C':'S'];
+const chip=(x,l,e)=>`<span class="tw-st ${l}${e?' end':''}">(${x}, ${l})</span>`;
+const why=(x,l,b,nx,nl)=>l==='C'?(nl==='S'?`<li><code>(${x}, C) · ${b}</code> = ${nx}; ${x===0?'x = 0':'b = 0'} fires the guard, so C → S</li>`:`<li><code>(${x}, C) · ${b}</code> = ${nx}; x ≠ 0 and b ≠ 0, so it stays in C</li>`):(nl==='C'?`<li><code>(${x}, S) ⊗ ${b}</code> = ${nx}; ${x===1?'x = 1':'b = 1'} fires the guard, so S → C</li>`:`<li><code>(${x}, S) ⊗ ${b}</code> = ${nx}; x ≠ 1 and b ≠ 1, so it stays in S</li>`);
+const sel=document.getElementById('tw-n');for(let n=2;n<=12;n++)sel.add(new Option(n,n));
+const ops=document.getElementById('tw-ops');[0,1,2,3,4,5].forEach(b=>{const k=document.createElement('button');k.type='button';k.textContent=b;k.setAttribute('aria-label','Apply operand '+b);k.onclick=()=>apply(b);ops.appendChild(k)});
+let A,B,RA,RB;
+function path(words){let s=[1,'C'],h=chip(1,'C'),w='';words.forEach((b,i)=>{const [nx,nl]=st(s[0],s[1],b);w+=why(s[0],s[1],b,nx,nl);h+=`<span class="tw-ar"><b>${b}</b>${s[1]==='C'?'·':'⊗'}</span>`+chip(nx,nl,i===words.length-1);s=[nx,nl]});return [h,w,s]}
+function reset(){const n=+sel.value;const a=path([n]),b=path([0,n]);document.getElementById('tw-pa').innerHTML=a[0];document.getElementById('tw-wa').innerHTML=a[1];document.getElementById('tw-pb').innerHTML=b[0];document.getElementById('tw-wb').innerHTML=b[1];A=a[2];B=b[2];RA=[];RB=[];render()}
+function apply(b){if(RA.length>=6){RA.shift();RB.shift()}const [ax,al]=st(A[0],A[1],b),[bx,bl]=st(B[0],B[1],b);RA.push([A,b,[ax,al]]);RB.push([B,b,[bx,bl]]);A=[ax,al];B=[bx,bl];render(b)}
+const row=([q,b,r])=>`<div class="tw-step">${chip(q[0],q[1])}<code>${q[1]==='C'?'·':'⊗'} ${b}</code>→ ${chip(r[0],r[1])}</div>`;
+function render(b){const n=+sel.value;document.getElementById('tw-ra').innerHTML=RA.length?RA.map(row).join(''):`<div class="tw-step">${chip(A[0],A[1])}<span>pick an operand above</span></div>`;document.getElementById('tw-rb').innerHTML=RB.length?RB.map(row).join(''):`<div class="tw-step">${chip(B[0],B[1])}<span>pick an operand above</span></div>`;
+const v=document.getElementById('tw-verdict');
+if(!RA.length){v.innerHTML=`<b>Both read ${n}.</b> A value-only system would store just “${n}” for both and could not tell them apart. Apply an operand to see what that loses.`;return}
+v.innerHTML=A[0]===B[0]&&A[1]===B[1]?`<b>They have merged.</b> Operand ${b} gave the same state (${A[0]}, ${A[1]}) on both sides. Some operands erase the difference; before that, the futures were different.`:A[0]===B[0]?`<b>Same value ${A[0]}, still different layers.</b> The difference is hidden again; the next operand will show it.`:`<b>Same start value, same operands, different results: ${A[0]} and ${B[0]}.</b> The value alone was not enough to predict this; the layer was.`}
+sel.onchange=reset;document.getElementById('tw-reset').onclick=reset;reset();
+}
+</script>
+</div>
 <div class="band" id="home-foundation">
 <style>
 .fd-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:26px}
