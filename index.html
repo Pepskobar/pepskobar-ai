@@ -564,7 +564,7 @@ if(RM){paused=true;playB.textContent='▶';draw(1)}else{draw(0);requestAnimation
     <div class="tw-three tw-four">
       <div><b>The gap is exactly n + b</b>Layer S gives n·b + n + b, layer C gives n·b. For every natural operand and n ≥ 2 that gap is at least 2, so any operand shows the difference. <code>laagverschil</code></div>
       <div><b>Two shifted number lines</b>C multiplies n itself. S multiplies n + 1: n ⊗ b + 1 = (n + 1)(b + 1). The value 2 does not say whether you stand at coordinate 2 or 3. <code>coordinaat_C</code>, <code>coordinaat_S</code></div>
-      <div><b>A divisibility fingerprint</b>From (n, C) the next value is a multiple of n. From (n, S) it is one less than a multiple of n + 1. From 2, one step in C gives an even number and one step in S a number that is 2 mod 3. After a layer switch this no longer has to hold. <code>signatuur_C</code>, <code>signatuur_S</code></div>
+      <div><b>A divisibility fingerprint</b>From (n, C) the next value is a multiple of n. From (n, S) it is one less than a multiple of n + 1. From 2, one step in C gives an even number and one step in S a number that is 2 mod 3. After a layer switch this no longer holds: (2, C) with 0 gives (0, S), and then 3 gives (3, S). <code>signatuur_C</code>, <code>signatuur_S</code>, <code>signatuur_gebroken_C</code></div>
       <div><b>One bit, read back exactly</b>When the operand b is known, one step gives the layer back as (y − n·b) / (n + b). With two layers, exactly one bit is needed and enough. From the result alone it is not always possible: from 2, C with 4 and S with 2 both give 8. <code>decoder</code>, <code>laag_uniek</code></div>
     </div>
     <div class="tw-three">
@@ -599,7 +599,7 @@ const row=([q,b,r])=>`<div class="tw-step">${chip(q[0],q[1])}<code>${q[1]==='C'?
 function render(b){const n=+sel.value;document.getElementById('tw-ra').innerHTML=RA.length?RA.map(row).join(''):`<div class="tw-step">${chip(A[0],A[1])}<span>pick an operand above</span></div>`;document.getElementById('tw-rb').innerHTML=RB.length?RB.map(row).join(''):`<div class="tw-step">${chip(B[0],B[1])}<span>pick an operand above</span></div>`;
 const v=document.getElementById('tw-verdict');
 if(!RA.length){v.innerHTML=`<b>Both read ${n}.</b> A value-only system would store just “${n}” for both and could not tell them apart. Apply an operand to see what that loses.`;return}
-v.innerHTML=A[0]===B[0]&&A[1]===B[1]?`<b>They have merged.</b> Operand ${b} gave the same state (${A[0]}, ${A[1]}) on both sides. Some operands erase the difference; before that, the futures were different.`:A[0]===B[0]?`<b>Same value ${A[0]}, still different layers.</b> The difference is hidden again; the next operand will show it.`:`<b>Same start value, same operands, different results: ${A[0]} and ${B[0]}.</b> The value alone was not enough to predict this; the layer was.`}
+v.innerHTML=A[0]===B[0]&&A[1]===B[1]?`<b>They have merged.</b> Operand ${b} gave the same state (${A[0]}, ${A[1]}) on both sides, and the difference is gone for good. Operand 1 and then 0 does this to every state: everything ends in (0, S) (Lean: <code>reset_word</code>). The bit can be read, but it can also be erased.`:A[0]===B[0]?`<b>Same value ${A[0]}, still different layers.</b> The difference is hidden again; the next operand will show it.`:`<b>Same start value, same operands, different results: ${A[0]} and ${B[0]}.</b> The value alone was not enough to predict this; the layer was.`}
 sel.onchange=reset;document.getElementById('tw-reset').onclick=reset;reset();
 }
 </script>
