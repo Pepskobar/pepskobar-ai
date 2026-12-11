@@ -536,11 +536,13 @@ if(RM){paused=true;playB.textContent='▶';draw(1)}else{draw(0);requestAnimation
 .tw-verdict b{font-family:Lexend}
 .tw-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
 .tw-three div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14.5px;color:var(--mute)}
+.tw-four{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0}.tw-four code{font:600 12px "JetBrains Mono";color:var(--ink)}
 .tw-three b{display:block;font:600 16px Lexend;color:var(--ink);margin-bottom:4px}
 .tw-lean{margin-top:22px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
 .tw-lean pre{margin:0;padding:16px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font:500 13px/1.55 "JetBrains Mono";overflow:auto;white-space:pre}
 .tw-lean ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--mute)}.tw-lean li{margin:5px 0}.tw-lean code{font:600 13px "JetBrains Mono";color:var(--ink)}
-@media(max-width:860px){#home-two .tw-head,.tw-hist,.tw-run,.tw-three,.tw-lean{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.tw-four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){#home-two .tw-head,.tw-hist,.tw-run,.tw-three,.tw-four,.tw-lean{grid-template-columns:minmax(0,1fr)}}
 </style>
   <div class="wrap">
     <div class="tw-head">
@@ -558,6 +560,13 @@ if(RM){paused=true;playB.textContent='▶';draw(1)}else{draw(0);requestAnimation
       <div class="tw-col"><h3>B from here</h3><div id="tw-rb"></div></div>
     </div>
     <div class="tw-verdict" id="tw-verdict" aria-live="polite"></div>
+    <h3 style="margin:26px 0 10px">What the hidden bit decides, for one next step from n</h3>
+    <div class="tw-three tw-four">
+      <div><b>The gap is exactly n + b</b>Layer S gives n·b + n + b, layer C gives n·b. For every natural operand and n ≥ 2 that gap is at least 2, so any operand shows the difference. <code>laagverschil</code></div>
+      <div><b>Two shifted number lines</b>C multiplies n itself. S multiplies n + 1: n ⊗ b + 1 = (n + 1)(b + 1). The value 2 does not say whether you stand at coordinate 2 or 3. <code>coordinaat_C</code>, <code>coordinaat_S</code></div>
+      <div><b>A divisibility fingerprint</b>From (n, C) the next value is a multiple of n. From (n, S) it is one less than a multiple of n + 1. From 2: C gives even numbers, S gives numbers that are 2 mod 3. <code>signatuur_C</code>, <code>signatuur_S</code></div>
+      <div><b>One bit, read back exactly</b>From one step the layer is decoded as (y − n·b) / (n + b). With two layers, exactly one bit is needed and enough. <code>decoder</code>, <code>laag_uniek</code></div>
+    </div>
     <div class="tw-three">
       <div><b>Numerical equality</b>Both states show the same number n.</div>
       <div><b>Structural equality</b>The full states (n, C) and (n, S) are different: the layer differs.</div>
@@ -572,7 +581,7 @@ if(RM){paused=true;playB.textContent='▶';draw(1)}else{draw(0);requestAnimation
         <li><code>two_states_per_value</code> and <code>states_over_value</code>: from a positive start in C, every n ≥ 2 is reached as both (n, C) and (n, S). The exceptions are 0, only reached as (0, S), and 1, only reached as (1, C).</li>
         <li><code>one_probe_identifies</code>: one extra bit, the layer, is enough. A single operand 1 reveals it: C keeps n, S gives 2n + 1.</li>
         <li><code>operational_equivalence</code>: two histories have the same future for every operand exactly when they reach the same value and layer.</li>
-      </ul><p class="note" style="margin-top:10px">All kernel-checked, 0 sorry; see <a href="#proofs">Proofs</a>.</p></div>
+      <li>New this round: <code>laagverschil</code>, <code>coordinaat_S</code>, <code>signatuur_C</code>, <code>signatuur_S</code>, <code>decoder</code> and <code>laag_uniek</code> make the gap, the shifted number line and the one-bit decoder exact.</li></ul><p class="note" style="margin-top:10px">All kernel-checked, 0 sorry; see <a href="#proofs">Proofs</a>.</p></div>
     </div>
   </div>
 <script>
