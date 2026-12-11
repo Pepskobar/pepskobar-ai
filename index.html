@@ -440,6 +440,15 @@ const ALL=[
 {p:0,d:10000,t:'0 and 1 switch the layer',f:t=>{const W=[3,0,2,1,3];let x=2,l='C';const pts=[[x,l]];W.forEach(b=>{[x,l]=step(x,l,b);pts.push([x,l])});const k=cl(t*1.2*W.length,0,W.length),i=Math.floor(k),fr=k-i;const X=j=>260+j*250,Y=v=>740-v*26;
 let g=`<line x1="200" x2="1500" y1="740" y2="740" stroke="${LN}" stroke-width="3"/>`;for(let j=0;j<pts.length;j++){if(j>i+(fr>.5?1:0))break;const [v,L]=pts[j];if(j>0){const pl=pts[j-1][1],b=W[j-1],sw=b===0||b===1;g+=`<line x1="${X(j-1)}" y1="${Y(pts[j-1][0])}" x2="${X(j)}" y2="${Y(v)}" stroke="${L==='C'?C:S}" stroke-width="8" stroke-linecap="round"/><text class="mono" text-anchor="middle" x="${X(j)-125}" y="800" style="font-size:38px;fill:${pl==='C'?C:S}">${pl==='C'?'·':'⊗'} ${b}</text>`+(sw?`<text text-anchor="middle" x="${X(j)-125}" y="846" style="font-size:24px;fill:${INK}">switch</text>`:'')}g+=`<circle cx="${X(j)}" cy="${Y(v)}" r="16" fill="${L==='C'?C:S}"/><text class="mono" text-anchor="middle" x="${X(j)}" y="${Y(v)-30}" style="font-size:34px">${v}</text>`}
 const cur=pts[Math.min(i+(fr>.5?1:0),pts.length-1)];return cap('0 and 1 switch the layer','In C a 0 sends the number to S; in S a 1 sends it back to C.')+g+tok(1380,290,cur[0],cur[1],80)}},
+{p:1,d:9000,t:'Every number lives two lives',f:t=>{const a=ph(t,.03,.3),b=ph(t,.35,.6),c=ph(t,.65,.85),e=ph(t,.88,.97);const pr=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
+let g=`<text x="100" y="300" style="font-size:36px;fill:${C}" font-weight="700" opacity="${a}">layer C</text><text x="100" y="560" style="font-size:36px;fill:${S}" font-weight="700" opacity="${b}">layer S</text>`;
+for(let n=0;n<=12;n++){const x=330+n*96;const ac=pr(n),as=pr(n+1);g+=`<g opacity="${a}"><rect x="${x-40}" y="240" width="80" height="90" rx="14" fill="${ac?C:'var(--panel)'}" fill-opacity="${ac?.3:1}" stroke="${ac?C:LN}" stroke-width="${ac?5:2}"/><text class="mono" text-anchor="middle" x="${x}" y="300" style="font-size:40px">${n}</text></g><g opacity="${b}"><rect x="${x-40}" y="500" width="80" height="90" rx="14" fill="${as?S:'var(--panel)'}" fill-opacity="${as?.3:1}" stroke="${as?S:LN}" stroke-width="${as?5:2}"/><text class="mono" text-anchor="middle" x="${x}" y="560" style="font-size:40px">${n}</text></g>`}
+g+=`<text x="100" y="385" class="sub" opacity="${a}">Atoms of C (cannot be split as a · b with a, b ≥ 2): the primes 2, 3, 5, 7, 11</text><text x="100" y="645" class="sub" opacity="${b}">Atoms of S (cannot be split as a ⊗ b with a, b ≥ 1): n + 1 is prime, so 1, 2, 4, 6, 10, 12</text><g opacity="${c}"><rect x="${330+2*96-50}" y="228" width="100" height="114" rx="20" fill="none" stroke="${INK}" stroke-width="4" stroke-dasharray="10 8"/><rect x="${330+2*96-50}" y="488" width="100" height="114" rx="20" fill="none" stroke="${INK}" stroke-width="4" stroke-dasharray="10 8"/></g><text x="100" y="740" style="font-size:40px" font-weight="700" opacity="${e}">Only 2 is an atom in both layers.</text>`;
+return cap('Every number lives two lives','The same numbers, read in each layer. Highlighted: the numbers that cannot be split.')+g}},
+{p:1,d:8000,t:'0 and 1 swap their roles',f:t=>{const a=ph(t,.05,.3),b=ph(t,.35,.6),c=ph(t,.65,.85);const row=(y,col,l,txt,o)=>`<g opacity="${o}"><text x="140" y="${y}" style="font-size:40px;fill:${col}" font-weight="700">${l}</text><text class="mono" x="420" y="${y}" style="font-size:44px">${txt}</text></g>`;
+return cap('0 and 1 swap their roles','The special numbers of ordinary multiplication behave differently in the circle layer.')+row(300,C,'in C','x · 1 = x     1 is the identity',a)+row(380,C,'','x · 0 = 0     0 swallows everything',a)+row(530,S,'in S','x ⊗ 0 = x     0 is the identity',b)+row(610,S,'','1 ⊗ 1 = 3     and nothing swallows',b)+`<text x="140" y="760" style="font-size:38px" font-weight="700" opacity="${c}">That is why 0 and 1 are the numbers that switch the layer.</text>`}},
+{p:1,d:9000,t:'Splitting a number in each layer',f:t=>{const ns=[3,4,5,6];let g='';ns.forEach((n,i)=>{const o=ph(t,.05+i*.2,.2+i*.2),x=150+i*360;const cs={3:'atom',4:'2 · 2',5:'atom',6:'2 · 3'}[n],ss={3:'1 ⊗ 1',4:'atom',5:'1 ⊗ 2',6:'atom'}[n];g+=`<g opacity="${o}"><text class="mono" x="${x+130}" text-anchor="middle" y="290" style="font-size:96px" font-weight="700">${n}</text><text x="${x}" y="400" style="font-size:30px;fill:${C}" font-weight="700">in C</text><text class="mono" x="${x}" y="450" style="font-size:38px">${cs}</text><text x="${x}" y="560" style="font-size:30px;fill:${S}" font-weight="700">in S</text><text class="mono" x="${x}" y="610" style="font-size:38px">${ss}</text></g>`});
+return cap('Splitting a number in each layer','In S, a ⊗ b = n exactly when (a + 1)(b + 1) = n + 1. So S splits n + 1, not n.')+g+`<text x="140" y="760" style="font-size:36px" font-weight="700" opacity="${ph(t,.86,.97)}">3 and 5 are prime in C but split in S; 4 and 6 split in C but are atoms in S.</text>`}},
 {p:1,d:9000,t:'Two roads to the number 2',f:t=>{const a=ph(t,.05,.25),b=ph(t,.3,.5),c=ph(t,.52,.72),e=ph(t,.78,.92);
 const ar=(x1,x2,y,lab,col,o)=>`<g opacity="${o}"><line x1="${x1}" x2="${x1+(x2-x1)*o}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="7"/><text class="mono" text-anchor="middle" x="${(x1+x2)/2}" y="${y-22}" style="font-size:34px">${lab}</text></g>`;
 return cap('Two roads to the number 2','Both start at (1, C). The guards send one road through layer S.')+tok(220,520,1,'C',80)+`<path d="M300 500 C360 330 420 330 480 330" fill="none" stroke="${C}" stroke-width="7" opacity="${a}"/><path d="M300 540 C360 710 420 710 480 710" fill="none" stroke="${C}" stroke-width="7" opacity="${a}"/>`+ar(480,1120,330,'· 2',C,a)+tok(1220,330,2,'C',80,a)+`<text x="560" y="410" class="sub" opacity="${a}">x = 1, b = 2: no guard fires, stays in C</text>`+ar(480,700,710,'· 0',C,b)+tok(800,710,0,'S',80,b)+`<text x="440" y="800" class="sub" opacity="${b}">b = 0 fires the guard: C → S</text>`+ar(880,1120,710,'⊗ 2',S,c)+tok(1220,710,2,'S',80,c)+`<text x="880" y="800" class="sub" opacity="${c}">x = 0, b = 2: stays in S</text><text text-anchor="middle" x="1220" y="535" style="font-size:44px" font-weight="700" opacity="${e}">both read 2</text>`}},
@@ -994,11 +1003,50 @@ x∘b = x + b + xb = (x+1)(b+1) − 1</pre>
 
 <section class="page" data-page="numbers" data-group="learn" id="pg-numbers">
 <div class="band xp-band" id="numbers-explainer"><div class="wrap">
-  <div class="xp-head"><h2>Properties of numbers in L(AB)</h2><p class="note" style="margin:0;max-width:46ch">About a minute. Why the same number can be two different mathematical states, starting from the Problem of Two. Tap a segment to jump.</p></div>
+  <div class="xp-head"><h2>Properties of numbers in L(AB)</h2><p class="note" style="margin:0;max-width:46ch">About a minute and a half. What each number is in layer C and in layer S, and why the same number can be two different mathematical states. Tap a segment to jump.</p></div>
   <div class="xp" role="region" aria-label="Animated explainer of number properties in L(AB)">
     <svg id="xq-svg" viewBox="0 0 1600 900" role="img" aria-live="polite"></svg>
-    <div class="xp-bar"><button type="button" id="xq-prev" aria-label="Previous scene">‹</button><button type="button" class="pl" id="xq-play" aria-label="Pause">❚❚</button><button type="button" id="xq-next" aria-label="Next scene">›</button><div class="xp-seg" id="xq-seg"></div><span class="xp-n" id="xq-n">1 / 6</span></div>
+    <div class="xp-bar"><button type="button" id="xq-prev" aria-label="Previous scene">‹</button><button type="button" class="pl" id="xq-play" aria-label="Pause">❚❚</button><button type="button" id="xq-next" aria-label="Next scene">›</button><div class="xp-seg" id="xq-seg"></div><span class="xp-n" id="xq-n">1 / 9</span></div>
   </div>
+  <div class="panel" id="numbers-pick" style="margin-top:18px">
+    <style>
+    .np-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px}
+    .np-top input{font:600 20px "JetBrains Mono";width:7.5ch;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+    .np-top button{font:600 15px "JetBrains Mono";min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+    .np-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .np-grid>div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+    .np-grid>div.s{border-color:color-mix(in srgb,var(--s) 55%,transparent)}
+    .np-grid h4{margin:0 0 8px;font:600 16px Lexend}
+    .np-grid ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--mute)}.np-grid li{margin:4px 0}.np-grid code{font:600 14px "JetBrains Mono";color:var(--ink)}
+    .np-both{grid-column:1/-1}
+    @media(max-width:700px){.np-grid{grid-template-columns:minmax(0,1fr)}}
+    </style>
+    <div class="np-top"><h3 style="margin:0">Pick any number</h3><input id="np-n" type="number" min="0" max="100000" value="4" aria-label="Number"><span id="np-quick"></span></div>
+    <div class="np-grid" id="np-out" aria-live="polite"></div>
+    <p class="note" style="margin-top:10px">Lean, kernel-checked: <code>catom_iff_prime</code>, <code>satom_iff_prime</code>, <code>shared_atom</code>, <code>shift_iso</code>, <code>classical_identity</code>, <code>shifted_identity</code>, <code>states_over_value</code>, <code>one_probe_identifies</code>.</p>
+  </div>
+  <script>
+  {
+  const inp=document.getElementById('np-n'),out=document.getElementById('np-out'),q=document.getElementById('np-quick');
+  [0,1,2,3,4,5,6,7,8,9,10,12].forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>{inp.value=n;show()};q.appendChild(b);q.append(' ')});
+  const fac=n=>{const f=[];let m=n;for(let d=2;d*d<=m;d++)while(m%d===0){f.push(d);m/=d}if(m>1)f.push(m);return f};
+  const pow=f=>{const c={};f.forEach(p=>c[p]=(c[p]||0)+1);return Object.keys(c).map(p=>c[p]>1?p+'<sup>'+c[p]+'</sup>':p).join(' · ')};
+  function show(){let n=Math.floor(+inp.value);if(!(n>=0)){n=0}if(n>100000)n=100000;inp.value=n;
+    let C='',S='',B='';
+    if(n===0)C='<li><code>0</code> swallows everything: x · 0 = 0.</li><li>Not an atom.</li>';
+    else if(n===1)C='<li><code>1</code> is the identity: x · 1 = x.</li><li>Not an atom.</li>';
+    else{const f=fac(n);C=f.length===1?`<li><b>Atom</b>: ${n} is prime, it cannot be split as a · b with a, b ≥ 2.</li>`:`<li>Splits as <code>${pow(f)}</code>.</li>`}
+    if(n===0)S='<li><code>0</code> is the identity: x ⊗ 0 = x.</li><li>Not an atom.</li>';
+    else{const m=n+1,f=fac(m);if(f.length===1)S=`<li><b>Atom</b>: ${n} + 1 = ${m} is prime, so ${n} cannot be split as a ⊗ b with a, b ≥ 1.</li>`;else{const d=f[0],e=m/d;S=`<li>Splits as <code>${d-1} ⊗ ${e-1}</code>, because ${n} + 1 = ${m} = ${d} · ${e}.</li><li>In S the number behaves like ${m} = ${pow(f)} on a shifted number line.</li>`}}
+    if(n===1)S+='<li>1 ⊗ 1 = 3, not 1.</li>';
+    if(n===0)B='<li>Reachable from (1, C) only as <code>(0, S)</code>: there is one state with value 0.</li>';
+    else if(n===1)B='<li>Reachable from (1, C) only as <code>(1, C)</code>: there is one state with value 1.</li>';
+    else B=`<li>Two states share the value ${n}: <code>(${n}, C)</code> by the road [${n}] and <code>(${n}, S)</code> by the road [0, ${n}].</li><li>With the same next operand b, layer S lands exactly ${n} + b higher. Operand 1 shows it at once: C gives ${n}, S gives ${2*n+1}.</li>`;
+    if(n===2)B+='<li>2 is the only number that is an atom in both layers.</li>';
+    out.innerHTML=`<div><h4 style="color:var(--acc)">${n} in layer C</h4><ul>${C}</ul></div><div class="s"><h4 style="color:var(--s)">${n} in layer S</h4><ul>${S}</ul></div><div class="np-both"><h4>${n} as a state</h4><ul>${B}</ul></div>`}
+  inp.addEventListener('input',show);show();
+  }
+  </script>
   <p class="note" style="margin-top:12px">Read it step by step in <a href="#algebra-two">The Problem of Two</a>, or try it yourself in the <a href="#home-two">demo</a>.</p>
 </div></div>
 <div class="band fieldband" id="numbers-decompose">
