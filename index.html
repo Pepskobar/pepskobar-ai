@@ -1126,11 +1126,94 @@ x⊗b = x + b + xb = (x+1)(b+1) − 1</pre>
 </section>
 
 <section class="page" data-page="lab" data-group="learn" id="pg-lab">
+<div class="band uhead" id="lab-intro"><div class="wrap">
+<span class="kicker">Learn · level 3 · research</span>
+<h2 style="margin:0 0 10px">The research, one idea at a time.</h2>
+<p class="lead" style="margin:0;max-width:62ch">Five ideas from the research, each with something you can move. The first two are proven and checked by Lean. The last three are research concepts: models, not proven laws, and labelled as such.</p>
+<div class="lx-idx"><a href="#lab-defect"><b>1</b>The layer defect<small>proven</small></a><a href="#lab-divisor"><b>2</b>The divisor theorem<small>proven</small></a><a href="#lab-root"><b>3</b>The root with a filter<small>concept</small></a><a href="#lab-v"><b>4</b>The V geometry<small>model</small></a><a href="#lab-atom"><b>5</b>Atom network<small>model</small></a></div>
+</div></div>
+<style>
+.lx-idx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:26px}
+.lx-idx a{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.1);text-decoration:none;color:#fff;font:700 15px Red Hat Display;transition:background .2s,transform .2s}
+.lx-idx a:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}.lx-idx b{font:900 24px Red Hat Display}.lx-idx small{font:500 13px Red Hat Text;opacity:.8}
+.lx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3.5vw,48px);align-items:start}
+.lx h2{margin:0 0 12px}.lx p{color:var(--mute)}.lx p b{color:var(--ink)}
+.lx-plate{border:1px solid var(--line);border-radius:22px;background:var(--field);padding:clamp(14px,2vw,24px);box-shadow:var(--sh)}
+@media(max-width:600px){.lx-row input{width:64px!important}}.lx-row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:12px 0}
+.lx-row label{margin:0;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:10px}
+.lx-row input[type=range]{width:220px}
+.lx-out{font:500 16px/1.7 "JetBrains Mono",monospace;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;overflow-x:auto}
+.lx-badge{display:inline-block;padding:4px 12px;border-radius:999px;font:700 13px Red Hat Text}
+.lx-badge.ok{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}.lx-badge.no{background:color-mix(in srgb,var(--s) 15%,transparent);color:var(--chipS)}
+.lx-line{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0}
+.lx-line i{font:600 13px "JetBrains Mono";font-style:normal;min-width:38px;text-align:center;padding:8px 4px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:var(--mute);transition:background .35s,color .35s,transform .35s}
+.lx-line i.on{background:var(--s);border-color:var(--s);color:#fff;transform:translateY(-3px)}
+.lx-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.lx-nums div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px}.lx-nums b{display:block;font:900 30px/1 Red Hat Display;color:var(--acc)}.lx-nums div:nth-child(2) b{color:var(--s)}.lx-nums span{font-size:13.5px;color:var(--mute)}
+.lx-src{font-size:14px;color:var(--mute);margin-top:12px}
+#lx-dsvg circle.pt{transition:cx .4s cubic-bezier(.3,1.2,.5,1),cy .4s cubic-bezier(.3,1.2,.5,1)}
+@media(max-width:900px){.lx,.lx-idx{grid-template-columns:minmax(0,1fr)}.lx-idx{grid-template-columns:repeat(2,minmax(0,1fr))}.lx-nums{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.lx-line i,#lx-dsvg circle.pt{transition:none}}
+</style>
+<div class="band" id="lab-defect"><div class="wrap lx">
+<div><span class="kicker">1 · proven, paper II</span><h2>The layer defect</h2>
+<p>Layers C and S are two members of one family: <b>x ⊗<sub>ℓ</sub> b = xb + ℓ(x + b)</b>. Layer C is ℓ = 0, layer S is ℓ = 1, and you can try any other whole number ℓ.</p>
+<p>Shift the value by its layer, u = x + ℓ, and every step becomes a multiplication followed by a fixed shift: <b>u′ = (b + ℓ)·u − D</b>. The shift D = ℓ(ℓ − 1) is the <b>layer defect</b>.</p>
+<p>D decides everything about a layer: when D = 0 the layer is associative and the order of operands does not matter; otherwise both fail, by exactly D. Only ℓ = 0 and ℓ = 1 have D = 0. That is why L(AB) uses those two layers.</p>
+<p class="lx-src"><span class="tag t-k">Kernel-checked</span> LAB96.dynamische_coordinaatwet, LAB52.associativiteitsdefect, ordedefect, hoogstens_twee_lagen</p></div>
+<div class="lx-plate">
+<div class="lx-row"><label for="lx-l">Layer ℓ <input type="range" id="lx-l" min="-3" max="4" value="2"></label><b id="lx-lv" style="font:900 28px Red Hat Display"></b><span id="lx-badge" class="lx-badge"></span></div>
+<svg id="lx-dsvg" viewBox="0 0 560 220" role="img" aria-label="The defect D equals l times l minus 1, a parabola that is zero only at l equals 0 and 1."></svg>
+<div class="lx-row"><label for="lx-a">a <input id="lx-a" type="number" value="3" style="width:80px"></label><label for="lx-b">b <input id="lx-b" type="number" value="5" style="width:80px"></label><label for="lx-c">c <input id="lx-c" type="number" value="2" style="width:80px"></label></div>
+<div class="lx-out" id="lx-out" aria-live="polite"></div>
+</div></div></div>
+<div class="band alt" id="lab-divisor"><div class="wrap lx">
+<div><span class="kicker">2 · proven, paper II</span><h2>The divisor theorem</h2>
+<p>When does the switch ever react to the value itself? Only from a few starting points, and you can name them in advance: in a layer ℓ ≠ 0, the exceptional starts have coordinate u = x + ℓ equal to a <b>divisor of 2ℓ</b>, positive or negative. Each one is really needed.</p>
+<p>For L(AB), ℓ = 1: the divisors of 2 are ±1 and ±2, which gives the four exceptional starts −3, −2, 0, 1 in layer S. With 0 in layer C that makes <b>five</b>, the fewest in the whole family.</p>
+<p>A single path can trigger at most 2(Ω + 1) + 2 of them, where Ω counts prime factors, while the full set has 2τ divisors. So the full set grows with τ, one path only with Ω.</p>
+<p class="lx-src"><span class="tag t-k">Kernel-checked</span> LAB101.delernormaalvorm, getuige_een_stap, kern, LAB_uniek · <span class="tag t-p">Written proof</span> the bound with Ω</p></div>
+<div class="lx-plate">
+<div class="lx-row"><label for="lx-dl">Layer ℓ <input type="range" id="lx-dl" min="1" max="30" value="1"></label><b id="lx-dlv" style="font:900 28px Red Hat Display"></b><span class="lx-src" style="margin:0">coordinates u from −2ℓ to 2ℓ</span></div>
+<div class="lx-line" id="lx-line"></div>
+<div class="lx-nums"><div><b id="lx-n1"></b><span>exceptional starts in this layer, 2τ(|2ℓ|)</span></div><div><b id="lx-n2"></b><span>at most this many from one single path, 2(Ω+1)+2</span></div><div><b id="lx-n3"></b><span>in values x = u − ℓ</span></div></div>
+</div></div></div>
+<script>
+{const $=id=>document.getElementById(id);
+const ns='http://www.w3.org/2000/svg';
+const sv=$('lx-dsvg');
+const X=l=>60+(l+3)*62,Y=d=>180-d*7;
+let g='<line x1="40" y1="180" x2="540" y2="180" stroke="var(--line)" stroke-width="2"/>';
+let path='';for(let t=-3.2;t<=4.2;t+=.05){const d=t*t-t;if(d>21)continue;path+=(path?'L':'M')+X(t).toFixed(1)+' '+Y(d).toFixed(1)}
+g+=`<path d="${path}" fill="none" stroke="var(--acc)" stroke-width="3"/>`;
+for(let l=-3;l<=4;l++){g+=`<text x="${X(l)}" y="205" text-anchor="middle" font-size="14" style="fill:var(--mute);stroke:none">${l}</text>`;const d=l*l-l;g+=`<circle cx="${X(l)}" cy="${Y(d)}" r="4" fill="${d===0?'var(--acc)':'var(--mute)'}"/>`}
+g+='<text x="40" y="22" font-size="14" style="fill:var(--mute);stroke:none">defect D = ℓ(ℓ − 1)</text><circle class="pt" id="lx-pt" r="11" fill="var(--s)" stroke="var(--panel)" stroke-width="3"/>';
+sv.innerHTML=g;
+const op=(l,x,y)=>x*y+l*(x+y);
+function d1(){const l=+$('lx-l').value,D=l*l-l,a=+$('lx-a').value||0,b=+$('lx-b').value||0,c=+$('lx-c').value||0;
+$('lx-lv').textContent='ℓ = '+l+(l===0?' (layer C)':l===1?' (layer S)':'');
+const p=$('lx-pt');p.setAttribute('cx',X(l));p.setAttribute('cy',Y(D));
+const B=$('lx-badge');B.textContent=D===0?'defect-free: D = 0':'defect D = '+D;B.className='lx-badge '+(D===0?'ok':'no');
+const L=op(l,op(l,a,b),c),R=op(l,a,op(l,b,c)),O=op(l,op(l,a,c),b);
+$('lx-out').innerHTML=`(a ⊗ b) ⊗ c = ${L}<br>a ⊗ (b ⊗ c) = ${R}<br>difference = ${L-R} = D·(a − c) = ${D}·${a-c}<br>swap b and c: ${L} vs ${O}, difference ${L-O} = D·(b − c)`}
+['lx-l','lx-a','lx-b','lx-c'].forEach(id=>$(id).addEventListener('input',d1));d1();
+const divs=n=>{const r=[];for(let k=1;k<=n;k++)if(n%k===0)r.push(k);return r};
+const Om=n=>{let c=0;for(let p=2;p*p<=n;p++)while(n%p===0){n/=p;c++}return c+(n>1?1:0)};
+let tm=[];
+function d2(){const l=+$('lx-dl').value,n=2*l,ds=divs(n),set=new Set([...ds,...ds.map(x=>-x)]);
+$('lx-dlv').textContent='ℓ = '+l+(l===1?' (layer S of L(AB))':'');
+const line=$('lx-line');line.innerHTML='';tm.forEach(clearTimeout);tm=[];
+const vals=[];for(let u=-n;u<=n;u++)vals.push(u);
+const show=vals.length>61?vals.filter(u=>set.has(u)||Math.abs(u)<=6):vals;
+let prev=null;show.forEach(u=>{if(prev!==null&&u-prev>1){const e=document.createElement('i');e.textContent='…';e.style.border='0';e.style.background='none';line.appendChild(e)}const e=document.createElement('i');e.textContent=u;line.appendChild(e);prev=u;if(set.has(u))tm.push(setTimeout(()=>e.classList.add('on'),matchMedia('(prefers-reduced-motion: reduce)').matches?0:80+tm.length*90))});
+$('lx-n1').textContent=set.size;$('lx-n2').textContent=Math.min(set.size,2*(Om(n)+1)+2);
+const xs=[...set].sort((a,b)=>a-b).map(u=>u-l);$('lx-n3').textContent=xs.length<=8?xs.join(', '):xs.slice(0,4).join(', ')+' …'}
+$('lx-dl').addEventListener('input',d2);d2();}
+</script>
 <div class="band" id="lab-root">
   <div class="wrap">
-    <span class="kicker">Level 3 · research concepts</span>
+    <span class="kicker">3 · research concept, not a proven law</span>
     <h2>The root with a filter</h2>
-    <div class="sub"><a href="#lab-root">Root</a><a href="#lab-v">V geometry</a><a href="#lab-atom">Atom network and connector</a></div>
     <div class="two w48">
       <div>
         <p>From one central point, the reset state (0, S), grows the network of everything five operands from {0, 1, 2, 3} can reach. The question acts as a filter: only what matters lights up.</p>
@@ -1153,6 +1236,7 @@ x⊗b = x + b + xb = (x+1)(b+1) − 1</pre>
 <div class="band alt" id="lab-v">
   <div class="wrap two">
     <div>
+      <span class="kicker">4 · model, plain geometry</span>
       <h2>The V geometry</h2>
       <p>A V with width W and height H has opening angle θ = 2·arctan(W / 2H). Conversely the width follows from the angle: W = 2H·tan(θ/2). Turn the V and it becomes a &gt; or &lt;: the same shape with a different direction.</p>
       <div class="ctrl" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
@@ -1170,6 +1254,7 @@ x⊗b = x + b + xb = (x+1)(b+1) − 1</pre>
 <div class="band" id="lab-atom">
   <div class="wrap two">
     <div>
+      <span class="kicker">5 · abstract model, not a proven law</span>
       <h2>Atom network and connector</h2>
       <p>An abstract model: the unit disc is the reach of an atom, the small point is the question and the blue zone is the active connector with radius r. A question at offset a, scale b and height difference h lands at distance d from the centre, with</p>
       <div class="formula">d² = ((b − a)² + h²) / ((b + a)² + h²)</div>
@@ -1826,14 +1911,14 @@ const aiRO=new ResizeObserver(all);['ai-run','ai-ph','ai-pg','ai-cert','ai-par']
 <section class="page" data-page="programs" data-group="about" id="pg-programs">
 <div class="band">
   <div class="wrap">
-    <span class="kicker">Research programme · updated 11 December 2026</span>
+    <span class="kicker">Research programme · updated 16 December 2026</span>
     <h2>What we are working on now</h2>
-    <p style="max-width:72ch">The work is now one programme: a single definition of L(AB) as the foundation, and an AI that is transparent because it is built from that foundation. The four lines below are running now. Their results go into the next paper first and appear here once it is out, so this section names the questions, not the answers.</p>
+    <p style="max-width:72ch">The work is one programme: a single definition of L(AB) as the foundation, and later an AI that is transparent because it is built from that foundation. Three of the four lines below are now answered in <a href="#publications-paper2">paper II</a>. The fourth is still being built.</p>
     <div class="grid2" style="margin-top:22px">
-      <div class="panel" id="programs-foundation"><span class="tag t-h">In progress</span><h3 style="margin-top:10px">The general foundation</h3><p>L(AB) as one member of a family of layered operations. Which classical structures follow from the same single definition, and what that lets us derive that was not visible before.</p></div>
-      <div class="panel" id="programs-dynamic"><span class="tag t-h">In progress</span><h3 style="margin-top:10px">Dynamic layer theory</h3><p>What happens when the layer changes during a run instead of staying fixed, and what the layer transitions themselves carry.</p></div>
-      <div class="panel" id="programs-defect"><span class="tag t-h">In progress</span><h3 style="margin-top:10px">Defect theory</h3><p>How far a layer is from ordinary multiplication, measured as one quantity, and which properties of the system that quantity controls.</p></div>
-      <div class="panel" id="programs-ai"><span class="tag t-h">In progress</span><h3 style="margin-top:10px">Intrinsically transparent AI</h3><p>An L(AB) system that answers questions on its own domain and shows the laws it used for every answer. A prototype runs; its measured results come with the paper.</p></div>
+      <div class="panel" id="programs-foundation"><span class="tag t-k">Published · paper II</span><h3 style="margin-top:10px">The general foundation</h3><p>L(AB) is one member of a family of layered operations x ⊗<sub>ℓ</sub> b = xb + ℓ(x + b). Layer C is ℓ = 0, layer S is ℓ = 1. <a href="#lab-defect">Try it in Learn</a>.</p></div>
+      <div class="panel" id="programs-dynamic"><span class="tag t-k">Published · paper II</span><h3 style="margin-top:10px">Dynamic layer theory</h3><p>The state law: shifted by its layer, every step is a multiplication followed by a fixed shift. The divisor theorem names exactly which starts make the layer switch react, five in total for L(AB). <a href="#lab-divisor">Try it in Learn</a>.</p></div>
+      <div class="panel" id="programs-defect"><span class="tag t-k">Published · paper II</span><h3 style="margin-top:10px">Defect theory</h3><p>One number, the layer defect D = ℓ(ℓ − 1), decides associativity and order: both fail by exactly D. Only layers C and S have D = 0.</p></div>
+      <div class="panel" id="programs-ai"><span class="tag t-h">In progress</span><h3 style="margin-top:10px">Intrinsically transparent AI</h3><p>An L(AB) system that answers questions on its own domain and shows the laws it used for every answer. First a complete model with a language side is needed; nothing is shown here until it works.</p></div>
     </div>
     <h3 style="margin-top:40px">Big open questions, without claiming a solution</h3>
     <p class="note" style="max-width:72ch">L(AB) touches these problems. In each case the honest status is a reformulation or a model, not progress on the problem itself.</p>
@@ -1848,19 +1933,46 @@ const aiRO=new ResizeObserver(all);['ai-run','ai-ph','ai-pg','ai-cert','ai-par']
 </section>
 
 <section class="page" data-page="about" data-group="about" id="pg-about">
+<div class="band uhead">
+  <div class="wrap">
+    <span class="kicker">About · updated 16 December 2026</span>
+    <h2>One author, one definition, every claim checked.</h2>
+    <p style="max-width:70ch">PEPSKOBAR AI is the open lab of the L(AB) research project. Everything on this site comes from two published papers and a public register of proofs.</p>
+  </div>
+</div>
 <div class="band">
   <div class="wrap two">
     <div>
-      <h2>About</h2>
-      <p><b>Pepeyn Velthuyse</b> is the creator and author of L(AB) and the initiator of the research project. PEPSKOBAR AI is the project's open lab.</p>
-      <p>The method: an idea becomes a definition, the definition a theorem, the theorem a proof that passes the Lean kernel, and where possible an external test against existing methods. Negative outcomes are shown as clearly as positive ones.</p>
+      <h3>Who</h3>
+      <p><b>Pepeyn Velthuyse</b> is the creator and author of L(AB) and the initiator of the research project.</p>
+      <h3 style="margin-top:28px">How the work is done</h3>
+      <ol class="ab-steps">
+        <li><b>Idea.</b> A question about the two-layer operation.</li>
+        <li><b>Definition.</b> The idea is written down exactly.</li>
+        <li><b>Theorem.</b> A precise statement that can be true or false.</li>
+        <li><b>Proof.</b> Checked by the Lean kernel where possible, otherwise marked as a written proof.</li>
+        <li><b>Test.</b> Where it applies, compared against existing methods. Negative outcomes are shown as clearly as positive ones.</li>
+      </ol>
     </div>
-    <div class="panel">
-      <h3>Authorship and AI assistance</h3>
-      <p class="note">The research was carried out with AI assistance. Earlier versions of the archive were written with ChatGPT (OpenAI). Checks, benchmarks, the Lean re-check and this website were made with Claude (Anthropic). Ideas, choices and final responsibility rest with the author. Project attribution says nothing about legal inventorship or independent novelty.</p>
+    <div>
+      <div class="panel">
+        <h3>Where it stands</h3>
+        <ul class="ab-list">
+          <li><b>Paper I</b> · Growth, capacity and ambiguity · Zenodo, 8 December 2026 · <a href="https://doi.org/10.5281/zenodo.24979973" target="_blank" rel="noopener">doi:10.5281/zenodo.24979973</a></li>
+          <li><b>Paper II</b> · State law, layer defect and a divisor normal form · Zenodo, 11 December 2026 · <a href="https://doi.org/10.5281/zenodo.25105455" target="_blank" rel="noopener">doi:10.5281/zenodo.25105455</a></li>
+          <li><b>1,239</b> Lean statements in the register, 0 uses of sorry · <a href="#proofs">see the register</a></li>
+          <li><b>Next:</b> a complete model with a language side, before any AI demo goes on this site · <a href="#programs">research programme</a></li>
+        </ul>
+      </div>
+      <div class="panel" style="margin-top:18px">
+        <h3>Authorship and AI assistance</h3>
+        <p class="note">The research was carried out with AI assistance. Earlier versions of the archive were written with ChatGPT (OpenAI). Checks, benchmarks, the Lean re-check and this website were made with Claude (Anthropic). Ideas, choices and final responsibility rest with the author. Project attribution says nothing about legal inventorship or independent novelty.</p>
+      </div>
+      <p style="margin-top:18px">Contact: <a href="https://x.com/Pepskobar" target="_blank" rel="noopener">@Pepskobar on X</a></p>
     </div>
   </div>
 </div>
+<style>.ab-steps{padding-left:1.2em;margin:10px 0 0}.ab-steps li{margin:8px 0;padding-left:4px}.ab-list{list-style:none;padding:0;margin:10px 0 0}.ab-list li{padding:10px 0;border-top:1px solid var(--line,#e3e6f3)}.ab-list li:first-child{border-top:0}</style>
 </section>
 
 <!-- ============ ALGEBRA ============ -->
