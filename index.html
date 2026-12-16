@@ -297,6 +297,42 @@ h3{font-size:clamp(18px,1.6vw,22px)}
 .emb{max-width:440px;margin-inline:auto}
 .hstats b,.up-stats b,.up-card .big{font-size:clamp(24px,2.4vw,32px)!important}
 </style>
+<style id="pro">
+/* PRO layer: calmer neutral ground, one accent, quieter shapes, consistent rhythm */
+:root{--bg:#0b0e17;--bg2:#0e121d;--panel:#131826;--field:#111729;--ink:#eef0f6;--mute:#98a1b3;--line:#222a3b;--acc:#7d8cff;--s:#ff6a45;--glow:#1b2a8a;--chipS:#ffb39f;--r:14px;--sh:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px -18px rgba(0,0,0,.6)}
+:root[data-pk=light]{--bg:#fbfbfa;--bg2:#f3f3f1;--panel:#ffffff;--field:#f1f3fb;--ink:#101218;--mute:#5b606c;--line:#e3e4e8;--acc:#3346e8;--s:#e8481f;--glow:#e6e9ff;--chipS:#a52800;--sh:0 1px 2px rgba(16,18,24,.04),0 8px 24px -16px rgba(16,18,24,.18)}
+body{font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{letter-spacing:-.025em;font-weight:600}
+section.page h2{letter-spacing:-.03em}
+.kicker,.k{text-transform:uppercase;letter-spacing:.1em!important;font:600 11.5px Inter,sans-serif!important}
+.kicker{color:var(--acc);margin-bottom:12px}
+.lead{color:var(--mute);line-height:1.6}
+nav{padding-top:12px;padding-bottom:12px;background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom-color:color-mix(in srgb,var(--line) 70%,transparent)}
+nav a.l{font-size:14.5px;font-weight:500}
+nav a.l.on{border-bottom-color:transparent;position:relative}
+nav a.l.on::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:var(--acc)}
+.btn{border-radius:10px;min-height:42px;padding:0 16px;font-size:14.5px;border-width:1px;transition:border-color .2s,background .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.pri{background:var(--acc);border-color:var(--acc);box-shadow:0 6px 18px -8px color-mix(in srgb,var(--acc) 70%,transparent)}
+.panel,.card,.up-card,.pa-hero,.pa-tile,.pa-oth,.tw-col,.rule,.stat,.hp-row,.pa-tabs button,.pp{border-radius:var(--r);box-shadow:var(--sh)}
+.panel,.card{border-color:var(--line)}
+.card:hover,.up-card:hover{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+.hero{background:radial-gradient(60% 60% at 22% 40%,color-mix(in srgb,var(--glow) 32%,transparent) 0%,transparent 70%),radial-gradient(40% 40% at 95% 100%,color-mix(in srgb,var(--s) 8%,transparent) 0%,transparent 70%)}
+.fieldband{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.tag{font-size:12px;font-weight:500;padding:3px 9px}
+.alt{background:var(--bg2)}
+.band+.band.alt,.band.alt+.band{border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+footer{border-top:1px solid var(--line)}
+table th{text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;font-weight:600}
+/* reveal on scroll */
+@media (prefers-reduced-motion:no-preference){
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+section.page.on{animation:pgin .45s ease both}
+@keyframes pgin{from{opacity:0}to{opacity:1}}
+}
+.jump{margin-top:18px}.jump>summary{cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:500 14px Inter;color:var(--mute);padding:8px 14px;border:1px solid var(--line);border-radius:10px;list-style:none}.jump>summary::-webkit-details-marker{display:none}.jump>summary::after{content:"▾";font-size:11px}.jump[open]>summary{color:var(--ink)}.jump .aidx{margin-top:12px}
+</style>
 </head>
 <body>
 <nav aria-label="Main menu">
@@ -329,7 +365,7 @@ h3{font-size:clamp(18px,1.6vw,22px)}
         <li data-i="2"><b>The filter</b><span>The V and its mirror image light up: only the relevant structure becomes active.</span></li>
         <li data-i="3"><b>The reach</b><span>The orbit around the sphere stays whole: the full network remains available, including what is not needed right now.</span></li>
       </ol>
-      <div class="cta"><a class="btn pri" href="#algebra-explainer">Watch L(AB) in 90 seconds</a><a class="btn" href="#results">See the results</a><a class="btn" href="#solutions">The AI programme</a><a class="btn" href="#algebra">Learn L(AB) step by step</a></div>
+      <div class="cta"><a class="btn pri" href="#algebra-steps">Learn L(AB) in 12 small steps</a><a class="btn" href="#publications">See what is proven</a></div><p class="note" style="margin-top:12px;font-size:14px">Or <a href="#algebra-explainer">watch the 90-second explainer</a> · <a href="#solutions">the AI programme</a></p>
     </div>
   </div>
 </header>
@@ -447,15 +483,104 @@ h3{font-size:clamp(18px,1.6vw,22px)}
 <section class="page" data-page="algebra" data-group="learn" id="pg-algebra">
 <header class="band fieldband">
   <div class="wrap">
-    <span class="kicker">Level 1 · the basics · no background needed</span>
-    <h2>The algebra of L(AB), step by step</h2>
-    <p class="lead">Start with the 90-second animated explainer below, or skip to the steps. If you can multiply, you can follow this page. It has three levels: <b>the basics</b> (short steps with an example and something to try), <b>the formal version</b>, and <b>the research</b>. Stop wherever you like.</p>
-    <ol class="aidx">
+    <span class="kicker">Learn · level 1 · no background needed</span>
+    <h2>Learn L(AB), one small step at a time</h2>
+    <p class="lead">If you can multiply, you can follow this. Start with <a href="#algebra-steps">12 small steps</a>, one idea each. Then watch the explainer, and try every step yourself further down. Stop wherever you like.</p>
+    <details class="jump"><summary>Jump to a topic</summary><ol class="aidx">
       <li><a href="#algebra-1">Multiplication</a></li><li><a href="#algebra-2">The shifted operation</a></li><li><a href="#algebra-3">The hidden layer</a></li><li><a href="#algebra-4">Switching on 0 and 1</a></li><li><a href="#algebra-5">Same value, two futures</a></li><li><a href="#algebra-two">The Problem of Two</a></li><li><a href="#algebra-6">The probe</a></li><li><a href="#algebra-7">The reset</a></li><li><a href="#algebra-8">The bigger laws</a></li>
-    </ol>
+    </ol></details>
   </div>
 </header>
 
+<div class="band" id="algebra-steps">
+<style>
+#algebra-steps{background:var(--bg)}
+.ls{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3.5vw,48px);align-items:center}
+.ls-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;margin-bottom:22px}
+.ls-head h2{margin:0}
+.ls-prog{display:flex;gap:5px;align-items:center}
+.ls-prog button{width:26px;height:6px;border-radius:3px;border:0;padding:0;background:var(--line);cursor:pointer;transition:background .3s,width .3s}
+.ls-prog button.done{background:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.ls-prog button.on{background:var(--acc);width:40px}
+.ls-txt{min-height:300px;display:flex;flex-direction:column}
+.ls-n{font:600 12px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.ls-txt h3{font:600 clamp(24px,2.6vw,34px)/1.12 Lexend;letter-spacing:-.025em;margin:10px 0 14px}
+.ls-txt p{font-size:17px;line-height:1.65;color:var(--mute);margin:0 0 12px}
+.ls-txt p b{color:var(--ink);font-weight:600}
+.ls-nav{display:flex;gap:10px;margin-top:auto;padding-top:18px;align-items:center}
+.ls-nav .btn[disabled]{opacity:.4;pointer-events:none}
+.ls-nav small{color:var(--mute);font-size:13px;margin-left:6px}
+.ls-stage{position:relative;border:1px solid var(--line);border-radius:18px;background:radial-gradient(90% 90% at 50% 0%,color-mix(in srgb,var(--acc) 7%,var(--panel)),var(--panel));box-shadow:var(--sh);overflow:hidden}
+.ls-stage svg{display:block;width:100%;height:auto}
+.ls-stage text{font-family:Lexend,Inter,sans-serif;fill:var(--ink);stroke:none;paint-order:normal}
+.ls-stage .m{fill:var(--mute)}.ls-stage .mono{font-family:"JetBrains Mono",monospace}
+.ls-replay{position:absolute;right:12px;bottom:12px;font:500 12.5px Inter;color:var(--mute);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer}
+.ls-a{opacity:0;animation:lsin .6s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s);transform-box:fill-box;transform-origin:center}
+.ls-p{opacity:0;animation:lspop .5s cubic-bezier(.3,1.4,.5,1) forwards;animation-delay:var(--d,0s);transform-box:fill-box;transform-origin:center}
+.ls-draw{stroke-dasharray:400;stroke-dashoffset:400;animation:lsdraw .8s ease forwards;animation-delay:var(--d,0s)}
+.ls-move{animation:lsmove var(--t,1s) cubic-bezier(.5,0,.3,1) forwards;animation-delay:var(--d,0s)}
+@keyframes lsin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes lspop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes lsdraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.ls-a,.ls-p{animation:none;opacity:1}.ls-draw{animation:none;stroke-dashoffset:0}}
+.ls-nav .btn{white-space:nowrap}
+@media(max-width:860px){.ls-nav small{display:none}.ls-replay{top:8px;bottom:auto;right:8px;padding:3px 8px;font-size:11.5px}.ls{grid-template-columns:minmax(0,1fr)}.ls-txt{min-height:0}.ls-stage{order:-1}.ls-prog button{width:16px}.ls-prog button.on{width:26px}}
+</style>
+<div class="wrap">
+  <div class="ls-head"><div><span class="kicker">Start here · no background needed</span><h2>L(AB) in 12 small steps</h2></div><div class="ls-prog" id="ls-prog" role="tablist" aria-label="Steps"></div></div>
+  <div class="ls">
+    <div class="ls-txt" aria-live="polite"><span class="ls-n" id="ls-n"></span><h3 id="ls-t"></h3><div id="ls-b"></div>
+      <div class="ls-nav"><button class="btn" id="ls-prev" type="button">← Back</button><button class="btn pri" id="ls-next" type="button">Next step →</button><small>or use the arrow keys</small></div></div>
+    <div class="ls-stage"><svg id="ls-svg" viewBox="0 0 640 380" role="img" aria-label="Animation for this step"></svg><button class="ls-replay" id="ls-replay" type="button">↻ Replay</button></div>
+  </div>
+</div>
+<script>
+(()=>{const C='var(--acc)',S='var(--s)',col=l=>l==='C'?C:S;
+const A=(d,cls='ls-a')=>`class="${cls}" style="--d:${d}s"`;
+const chip=(x,y,v,l,d=0,w=128)=>`<g ${A(d,'ls-p')}><rect x="${x-w/2}" y="${y-34}" width="${w}" height="68" rx="14" fill="var(--bg)" stroke="${col(l)}" stroke-width="2.5"/><text x="${x-8}" y="${y+12}" text-anchor="middle" font-size="32" font-weight="600">${v}</text><circle cx="${x+w/2-20}" cy="${y-14}" r="12" fill="${col(l)}"/><text x="${x+w/2-20}" y="${y-9}" text-anchor="middle" font-size="13" font-weight="700" style="fill:#fff">${l}</text></g>`;
+const arrow=(x1,y1,x2,y2,lab,d=0,c='var(--mute)')=>{const mx=(x1+x2)/2,my=(y1+y2)/2;return `<path ${A(d,'ls-draw')} d="M${x1} ${y1} L${x2} ${y2}" stroke="${c}" stroke-width="2.5" fill="none" marker-end="url(#lsar)"/>`+(lab?`<g ${A(d+.2)}><rect x="${mx-36}" y="${my-34}" width="72" height="26" rx="8" fill="var(--panel)" stroke="var(--line)"/><text x="${mx}" y="${my-16}" text-anchor="middle" font-size="14" class="mono">${lab}</text></g>`:'')};
+const T=(x,y,s,d=0,o='')=>`<text x="${x}" y="${y}" ${A(d)} ${o}>${s}</text>`;
+const dots=(x0,y0,r,c,n,colr,d0,step=.03)=>{let h='';for(let i=0;i<r;i++)for(let j=0;j<c;j++){const k=i*c+j;if(k>=n)break;h+=`<circle cx="${x0+j*24}" cy="${y0+i*24}" r="8" fill="${colr}" ${A(d0+k*step,'ls-p')}/>`}return h};
+const lane=(y,l)=>`<text x="24" y="${y+5}" font-size="13" font-weight="600" style="fill:${col(l)}">LAYER ${l}</text><line x1="96" y1="${y}" x2="616" y2="${y}" stroke="${col(l)}" stroke-opacity=".25" stroke-width="2" stroke-dasharray="4 6"/>`;
+const ST=[
+{t:'Every number lives in a layer',b:'<p>In ordinary arithmetic a number is just a value. In L(AB) every number also sits in one of two <b>layers</b>: <b style="color:var(--acc)">C</b> or <b style="color:var(--s)">S</b>.</p><p>So 3 in layer C and 3 in layer S look the same, but they are not the same thing. Keep that in mind; the rest follows from it.</p>',
+ s:()=>lane(120,'C')+lane(270,'S')+chip(330,120,3,'C',.2)+chip(330,270,3,'S',.7)+T(330,200,'same value · different layer',1.3,'text-anchor="middle" font-size="16" class="m"')},
+{t:'Layer C multiplies, as usual',b:'<p>In layer <b style="color:var(--acc)">C</b> a step is plain multiplication. Feed the number 3 the operand 4, and you get <b>3 × 4 = 12</b>.</p><p>Picture it as 3 rows of 4 dots.</p>',
+ s:()=>chip(110,190,3,'C',.1)+arrow(180,190,270,190,'× 4',.5,C)+dots(300,130,3,4,12,C,.9)+T(520,198,'= 12',1.5,'font-size="34" font-weight="600"')},
+{t:'Layer S multiplies with a twist',b:'<p>In layer <b style="color:var(--s)">S</b> a step adds both numbers on top: <b>3 ⊗ 4 = 3·4 + 3 + 4 = 19</b>.</p><p>The 12 dots of the product, plus 3 more, plus 4 more.</p>',
+ s:()=>chip(100,190,3,'S',.1)+arrow(168,190,240,190,'⊗ 4',.5,S)+dots(262,110,3,4,12,'var(--mute)',.9,.02)+dots(262,190,1,3,3,S,1.3,.08)+dots(262,230,1,4,4,'var(--chipS)',1.6,.08)+T(380,140,'12',1.2,'font-size="18" class="m"')+T(350,197,'+ 3',1.5,'font-size="18" class="m"')+T(374,237,'+ 4',1.8,'font-size="18" class="m"')+T(500,198,'= 19',2.1,'font-size="34" font-weight="600"')},
+{t:'The twist is a hidden shift',b:'<p>There is a neat way to see layer S: add 1 to both numbers, multiply, and take 1 off again.</p><p><b>(3 + 1) × (4 + 1) − 1 = 20 − 1 = 19</b>. Same answer. Layer S is ordinary multiplication, shifted by one.</p>',
+ s:()=>dots(150,100,4,5,20,S,.2,.03)+`<circle cx="246" cy="172" r="12" fill="none" stroke="var(--ink)" stroke-width="2" ${A(1.1,'ls-p')}/><line x1="236" y1="162" x2="256" y2="182" stroke="var(--ink)" stroke-width="2.5" ${A(1.3)}/>`+T(150,240,'4 × 5 = 20',.9,'font-size="20" class="mono"')+T(150,272,'20 − 1 = 19',1.5,'font-size="20" class="mono"')+T(400,150,'(x+1)(b+1) − 1',1.9,'font-size="22" class="mono" style="fill:var(--s)"')+T(400,184,'= x·b + x + b',2.2,'font-size="22" class="mono"')},
+{t:'A 0 moves you from C to S',b:'<p>Now the part that makes L(AB) special: the layer can <b>switch</b>.</p><p>In layer C, when a <b>0</b> shows up, either as the number or as the operand, you drop into layer S. Here: 5 in C, operand 0, gives 0 in S.</p>',
+ s:()=>lane(110,'C')+lane(280,'S')+chip(180,110,5,'C',.1)+`<path ${A(.6,'ls-draw')} d="M250 120 C 340 120, 360 280, 430 280" stroke="var(--s)" stroke-width="2.5" fill="none" marker-end="url(#lsar)"/>`+`<g ${A(.9)}><rect x="300" y="178" width="60" height="26" rx="8" fill="var(--panel)" stroke="var(--line)"/><text x="330" y="196" text-anchor="middle" font-size="14" class="mono">× 0</text></g>`+chip(500,280,0,'S',1.4)},
+{t:'A 1 moves you from S back to C',b:'<p>The way back mirrors it. In layer S, when a <b>1</b> shows up, you return to layer C.</p><p>Here: 5 in S, operand 1. The value is 5·1 + 5 + 1 = <b>11</b>, and it lands in C.</p>',
+ s:()=>lane(110,'C')+lane(280,'S')+chip(180,280,5,'S',.1)+`<path ${A(.6,'ls-draw')} d="M250 270 C 340 270, 360 110, 430 110" stroke="var(--acc)" stroke-width="2.5" fill="none" marker-end="url(#lsar)"/>`+`<g ${A(.9)}><rect x="300" y="178" width="60" height="26" rx="8" fill="var(--panel)" stroke="var(--line)"/><text x="330" y="196" text-anchor="middle" font-size="14" class="mono">⊗ 1</text></g>`+chip(500,110,11,'C',1.4)},
+{t:'First compute, then switch',b:'<p>Order matters, so here is the exact rule. First the value is computed <b>in the layer you are in</b>. Then the switch looks at the <b>two numbers you started with</b>.</p><p>That is the whole of L(AB): two ways to multiply, and one rule for when to change.</p>',
+ s:()=>{const r=(y,a,b,c,d)=>`<g ${A(d)}><rect x="70" y="${y-24}" width="500" height="44" rx="10" fill="var(--bg)" stroke="var(--line)"/><text x="94" y="${y+5}" font-size="15" font-weight="600" style="fill:${a==='C'?C:S}">${a}</text><text x="130" y="${y+5}" font-size="15" class="mono">${b}</text><text x="545" y="${y+5}" text-anchor="end" font-size="15" font-weight="600" style="fill:${c==='C'?C:S}">→ ${c}</text></g>`;return T(70,60,'LAYER',.1,'font-size="12" font-weight="600" class="m"')+T(130,60,'IF THE STEP HAS',.1,'font-size="12" font-weight="600" class="m"')+T(545,60,'NEXT LAYER',.1,'font-size="12" font-weight="600" class="m" text-anchor="end"')+r(100,'C','x = 0 or b = 0','S',.3)+r(160,'C','otherwise','C',.6)+r(220,'S','x = 1 or b = 1','C',.9)+r(280,'S','otherwise','S',1.2)+T(320,345,'value first · switch checks the starting numbers',1.6,'text-anchor="middle" font-size="15" class="m"')}},
+{t:'Watch a short run',b:'<p>Start at 2 in layer C and feed it 3, 0, 4 and 1, one at a time.</p><p>× 3 gives 6. × 0 gives 0 and switches to S. ⊗ 4 gives 0·4 + 0 + 4 = 4. ⊗ 1 gives 4 + 4 + 1 = 9 and switches back to C.</p>',
+ s:()=>{const P=[[2,'C'],[6,'C'],[0,'S'],[4,'S'],[9,'C']],O=['× 3','× 0','⊗ 4','⊗ 1'];let h=lane(110,'C')+lane(280,'S');P.forEach((p,i)=>{const x=140+i*112,y=p[1]==='C'?110:280;if(i){const q=P[i-1],x0=140+(i-1)*112,y0=q[1]==='C'?110:280;h+=`<path ${A(i*.8-.3,'ls-draw')} d="M${x0+38} ${y0} L${x-40} ${y}" stroke="var(--mute)" stroke-width="2" fill="none" marker-end="url(#lsar)"/>`+T((x0+x)/2,(y0+y)/2-12,O[i-1],i*.8-.1,'text-anchor="middle" font-size="14" class="mono"')}h+=chip(x,y,p[0],p[1],i*.8,72)});return h}},
+{t:'Same value, two futures',b:'<p>Take the value 2 twice: once in C, once in S. Give both the operand 3.</p><p>In C you get <b>6</b>, in S you get <b>11</b>. The value alone did not tell you what would happen next. The layer did.</p>',
+ s:()=>chip(140,120,2,'C',.1)+chip(140,270,2,'S',.3)+arrow(210,120,370,120,'× 3',.7,C)+arrow(210,270,370,270,'⊗ 3',.9,S)+chip(450,120,6,'C',1.3)+chip(450,270,11,'S',1.5)+T(140,200,'both read “2”',.5,'text-anchor="middle" font-size="15" class="m"')},
+{t:'One test reveals the layer',b:'<p>If the layer is hidden, can you find it? Yes, with one test: feed the operand <b>1</b>.</p><p>In C the number stays the same (6 stays 6). In S it becomes 2x + 1 (6 becomes 13). One look at the result tells you which layer it was.</p>',
+ s:()=>chip(130,120,6,'C',.1)+chip(130,270,6,'S',.1)+arrow(200,120,370,120,'× 1',.5,C)+arrow(200,270,370,270,'⊗ 1',.7,S)+chip(450,120,6,'C',1.1)+chip(450,270,13,'C',1.3)+T(575,126,'same',1.6,'font-size="15" class="m"')+T(575,276,'2x + 1',1.8,'font-size="15" class="m"')},
+{t:'One word resets everything',b:'<p>Feed <b>1</b> and then <b>0</b>, and every state ends up in the same place: <b>0 in layer S</b>.</p><p>It does not matter where you started. That short word works like a reset button, and it is the shortest one there is.</p>',
+ s:()=>{const st=[[7,'C',80],[7,'S',190],[1,'S',300]],mid=[[7,'C'],[15,'C'],[3,'C']];let h='';st.forEach((p,i)=>{h+=chip(90,p[2],p[0],p[1],.1+i*.15,84)+arrow(140,p[2],230,p[2],i?'':'1',.6+i*.1)+chip(280,p[2],mid[i][0],mid[i][1],1+i*.1,84)+`<path ${A(1.5+i*.1,'ls-draw')} d="M330 ${p[2]} C 400 ${p[2]}, 420 190, 470 190" stroke="var(--s)" stroke-width="2" fill="none" marker-end="url(#lsar)"/>`});return h+T(400,140,'0',1.5,'font-size="15" class="mono"')+chip(540,190,0,'S',2.1)}},
+{t:'Long runs stay simple',b:'<p>You might expect long runs of switching to become chaotic. They do not.</p><p>Whatever numbers you feed in, the end result is <b>one simple formula, a·x + β</b>, for almost every start. Only <b>five</b> starting states can behave differently, and we know exactly which. <a href="#numbers-five">Try it yourself</a>.</p>',
+ s:()=>{let h=T(40,60,'START IN LAYER C',.1,'font-size="12" font-weight="600" style="fill:var(--acc)"')+T(40,210,'START IN LAYER S',.1,'font-size="12" font-weight="600" style="fill:var(--s)"');for(let k=0;k<13;k++){const x=-6+k,xs=44+k*44;const exC=x===0,exS=[-3,-2,0,1].includes(x);h+=`<g ${A(.3+k*.06,'ls-p')}><rect x="${xs}" y="80" width="38" height="44" rx="9" fill="${exC?'var(--acc)':'var(--bg)'}" stroke="var(--line)"/><text x="${xs+19}" y="108" text-anchor="middle" font-size="14" class="mono" style="fill:${exC?'#fff':'var(--mute)'}">${x}</text></g><g ${A(.5+k*.06,'ls-p')}><rect x="${xs}" y="230" width="38" height="44" rx="9" fill="${exS?'var(--s)':'var(--bg)'}" stroke="var(--line)"/><text x="${xs+19}" y="258" text-anchor="middle" font-size="14" class="mono" style="fill:${exS?'#fff':'var(--mute)'}">${x}</text></g>`}return h+T(320,330,'grey: follows a·x + β · coloured: the five exceptions',1.6,'text-anchor="middle" font-size="15" class="m"')}}];
+const svg=document.getElementById('ls-svg'),prog=document.getElementById('ls-prog');if(!svg)return;let i=0;
+ST.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Step '+(k+1)+': '+s.t);b.onclick=()=>go(k);prog.appendChild(b)});
+const defs='<defs><marker id="lsar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs>';
+function go(k){i=Math.max(0,Math.min(ST.length-1,k));const s=ST[i];document.getElementById('ls-n').textContent='Step '+(i+1)+' of '+ST.length;document.getElementById('ls-t').textContent=s.t;document.getElementById('ls-b').innerHTML=s.b;svg.innerHTML=defs+s.s();
+[...prog.children].forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('done',k<i);b.setAttribute('aria-current',k===i?'step':'false')});
+document.getElementById('ls-prev').disabled=i===0;const n=document.getElementById('ls-next');n.textContent=i===ST.length-1?'On to the explainer →':'Next step →'}
+document.getElementById('ls-prev').onclick=()=>go(i-1);
+document.getElementById('ls-next').onclick=()=>{if(i===ST.length-1){location.hash='algebra-explainer';return}go(i+1)};
+document.getElementById('ls-replay').onclick=()=>go(i);
+addEventListener('keydown',e=>{const pg=document.getElementById('pg-algebra');if(!pg||!pg.classList.contains('on')||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;const r=document.getElementById('algebra-steps').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==='ArrowRight'){go(i+1)}else if(e.key==='ArrowLeft'){go(i-1)}});
+let tx=null;svg.parentNode.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});svg.parentNode.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(i+(d<0?1:-1));tx=null});
+window.lsGo=go;go(0)})();
+</script>
+</div>
 <div class="band xp-band" id="algebra-explainer">
 <style>
 .xp-band{background:var(--bg2)}
@@ -556,6 +681,7 @@ const xqRun=()=>XP('xq',ALL.filter(s=>s.p===1).map(s=>({...s,p:0})));if(document
 </script>
 </div>
 
+<div class="band" id="algebra-try" style="padding-bottom:0"><div class="wrap"><span class="kicker">Try it yourself</span><h2 style="margin:0 0 8px">Now do it with your own numbers</h2><p class="lead" style="margin-top:0">The same ideas again, each with a small calculator. Change the numbers and watch what happens.</p></div></div>
 <div class="band astep" id="algebra-1"><div class="wrap two">
   <div>
     <span class="anum">1</span><h3>Start with ordinary multiplication</h3>
@@ -2243,5 +2369,10 @@ route();
 const run=p=>{if(RM)return;document.querySelectorAll('section.page[data-page="'+p+'"] [data-count]').forEach(el=>{const n=+el.dataset.count,t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/900),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString('en');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})};
 window.pkOnPage.push(run);run(window.pkCur());}
 </script>
+<script id="reveal">(()=>{if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const sel='section.page h2,section.page .lead,.panel,.card,.up-card,.pa-hero,.pa-tabs,.hp-row,.astep .wrap>*,.stat,.rule,.tw-col,.up-stats,.ls-stage';
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+const arm=()=>document.querySelectorAll('section.page.on '+sel.split(',').join(',section.page.on ')).forEach((el,i)=>{if(el.dataset.rv)return;if(el.closest('.rv:not(.in)')&&el.closest('.rv')!==el)return;el.dataset.rv=1;const r=el.getBoundingClientRect();if(r.top<innerHeight*0.92&&r.bottom>0){return}el.classList.add('rv');io.observe(el)});
+addEventListener('hashchange',()=>setTimeout(arm,60));addEventListener('load',()=>setTimeout(arm,60));setTimeout(arm,300)})();</script>
 </body>
 </html>
